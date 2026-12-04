@@ -1,0 +1,304 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { AlertCircle, CheckCircle2, MoveRight } from "lucide-react";
+import { kotakError, tombolKedua } from "@/components/ui";
+import {
+  catatanWajib,
+  HASIL_AKSI,
+  LABEL_AKSI,
+  pesanErrorAksi,
+  PETUNJUK_CATATAN,
+  type AksiPetugas,
+} from "@/lib/aksi";
+import { LABEL_JENIS } from "@/lib/idTabung";
+import { formatKodeLokasi } from "@/lib/lokasi";
+import { petaDariJson, type PetaTerisi } from "@/lib/penempatan";
+import {
+  bacaPilihan,
+  STATUS_DI_FREEZER,
+  susunIsiBox,
+  urlPeta,
+  type PilihanPeta,
+  type SelWell,
+  type TabungDiWell,
+  type WellLamaDiWell,
+} from "@/lib/peta";
+import { createClient } from "@/lib/supabase/client";
+import { DialogKonfirmasi } from "./DialogKonfirmasi";
+import { GridBox } from "./GridBox";
+import { KartuRingkasan } from "./KartuRingkasan";
+import { PanelDetail } from "./PanelDetail";
+import { PanelStruktur } from "./PanelStruktur";
+import { kunciBox, type PropsPeta, type Ringkasan } from "./tipe";
+
+type Dialog =
+  | { jenis: "aksi"; aksi: AksiPetugas; tabung: TabungDiWell }
+  | { jenis: "pindah"; tabung: TabungDiWell; boxId: number; well: number; kode: string }
+  | { jenis: "kosongkan"; wellLama: WellLamaDiWell; kode: string };
+
+type Pindah = { tabung: TabungDiWell; shelf: number; asal: string };
+
+const KOLOM_TABUNG =
+  "id, no_sampel, tahun, penyakit, jenis, status, beku_cair, hasil, subtipe, bulan_terima, kode_lokasi, well";
+
+export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const pilihan = bacaPilihan(params);
+
+  const idBox = useMemo(
+    () => new Map(boxes.map((b) => [kunciBox(b.shelf, b.rak, b.slot, b.no_box), b.id])),
+    [boxes],
+  );
+  const freezer = boxes[0]?.freezer ?? "C2";
+  const boxId = idBox.get(kunciBox(pilihan.shelf, pilihan.rak, pilihan.slot, pilihan.box)) ?? null;
+
+  const [versi, setVersi] = useState(0);
+  const [ringkasan, setRingkasan] = useState<Ringkasan | null>(null);
+  const [terisi, setTerisi] = useState<PetaTerisi>(new Map());
+  const [isi, setIsi] = useState<{ boxId: number; sel: SelWell[] } | null>(null);
+  const [errorMuat, setErrorMuat] = useState<string | null>(null);
+  const [dialog, setDialog] = useState<Dialog | null>(null);
+  const [pindah, setPindah] = useState<Pindah | null>(null);
+  const [pesan, setPesan] = useState<string | null>(null);
+
+  // Ringkasan dan jumlah terisi per box: dimuat saat awal dan setelah setiap aksi.
+  useEffect(() => {
+    let batal = false;
+    (async () => {
+      const supabase = createClient();
+      const [r, t] = await Promise.all([supabase.rpc("ringkasan_freezer"), supabase.rpc("peta_terisi")]);
+      if (batal) return;
+      if (r.error || t.error) {
+        setErrorMuat(pesanErrorAksi((r.error ?? t.error)?.message));
+        return;
+      }
+      setRingkasan(r.data as unknown as Ringkasan);
+      setTerisi(petaDariJson(t.data));
+    })();
+    return () => {
+      batal = true;
+    };
+  }, [versi]);
+
+  // Isi box yang sedang dibuka.
+  useEffect(() => {
+    if (boxId === null) return;
+    let batal = false;
+    (async () => {
+      const supabase = createClient();
+      const [t, w] = await Promise.all([
+        supabase
+          .from("v_tabung")
+          .select(KOLOM_TABUNG)
+          .eq("shelf", pilihan.shelf)
+          .eq("rak", pilihan.rak)
+          .eq("slot", pilihan.slot)
+          .eq("no_box", pilihan.box)
+          .in("status", STATUS_DI_FREEZER),
+        supabase.from("well_lama").select("id, well, kode_lama").eq("box_id", boxId).is("dikosongkan_at", null),
+      ]);
+      if (batal) return;
+      if (t.error || w.error) {
+        setErrorMuat(pesanErrorAksi((t.error ?? w.error)?.message));
+        return;
+      }
+      setErrorMuat(null);
+      setIsi({ boxId, sel: susunIsiBox(t.data as TabungDiWell[], w.data ?? []) });
+    })();
+    return () => {
+      batal = true;
+    };
+  }, [boxId, versi, pilihan.shelf, pilihan.rak, pilihan.slot, pilihan.box]);
+
+  const selBox = isi && isi.boxId === boxId ? isi.sel : null;
+  const selDipilih = selBox && pilihan.well ? selBox[pilihan.well - 1] : null;
+  const kode = (well: number | null) =>
+    well
+      ? formatKodeLokasi({ freezer, shelf: pilihan.shelf, rak: pilihan.rak, slot: pilihan.slot, no_box: pilihan.box, well })
+      : null;
+
+  const pilih = (ubah: Partial<PilihanPeta>) => {
+    const baru = { ...pilihan, well: null, ...ubah };
+    router.replace(urlPeta(baru), { scroll: false });
+  };
+
+  const klikWell = (well: number) => {
+    if (pindah && boxId !== null) {
+      setDialog({ jenis: "pindah", tabung: pindah.tabung, boxId, well, kode: kode(well)! });
+      return;
+    }
+    setPesan(null);
+    pilih({ well });
+  };
+
+  const selesai = (teks: string) => {
+    setDialog(null);
+    setPesan(teks);
+    setVersi((v) => v + 1);
+  };
+
+  async function jalankan(d: Dialog, catatan: string): Promise<string | null> {
+    const supabase = createClient();
+    try {
+      if (d.jenis === "aksi") {
+        const { error } = await supabase.rpc("aksi_tabung", {
+          p_ids: [d.tabung.id],
+          p_aksi: d.aksi,
+          p_catatan: catatan || null,
+        });
+        if (error) {
+          setVersi((v) => v + 1);
+          return pesanErrorAksi(error.message);
+        }
+        selesai(`${HASIL_AKSI[d.aksi]}: ${d.tabung.no_sampel} ${LABEL_JENIS[d.tabung.jenis]} (${d.tabung.kode_lokasi}).`);
+        return null;
+      }
+      if (d.jenis === "pindah") {
+        const { error } = await supabase.rpc("pindah_tabung", {
+          p_id: d.tabung.id,
+          p_box_id: d.boxId,
+          p_well: d.well,
+          p_catatan: catatan,
+        });
+        if (error) return pesanErrorAksi(error.message);
+        setPindah(null);
+        selesai(`Dipindahkan: ${d.tabung.no_sampel} ${LABEL_JENIS[d.tabung.jenis]} dari ${d.tabung.kode_lokasi} ke ${d.kode}. Pindahkan juga tabung fisiknya.`);
+        pilih({ well: d.well });
+        return null;
+      }
+      const { error } = await supabase.rpc("kosongkan_well_lama", { p_id: d.wellLama.id, p_catatan: catatan });
+      if (error) return pesanErrorAksi(error.message);
+      selesai(`Well ${d.kode} ditandai kosong.`);
+      return null;
+    } catch (e) {
+      return pesanErrorAksi(e instanceof Error ? e.message : undefined);
+    }
+  }
+
+  const judulBox = `Shelf ${pilihan.shelf} / Rak ${pilihan.rak} / Slot ${pilihan.slot} / Box ${pilihan.box}`;
+
+  return (
+    <div className="space-y-6">
+      <KartuRingkasan data={ringkasan} />
+
+      {errorMuat && (
+        <p role="alert" className={kotakError}>
+          <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
+          {errorMuat}
+        </p>
+      )}
+
+      {pindah && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-apel/40 bg-apel/5 px-4 py-3 text-sm">
+          <p className="flex items-center gap-2 text-es">
+            <MoveRight className="size-4 text-apel" aria-hidden />
+            Pindah {pindah.tabung.no_sampel} {LABEL_JENIS[pindah.tabung.jenis]} dari{" "}
+            <span className="font-mono">{pindah.asal}</span>. Pilih well kosong di Shelf {pindah.shelf}.
+          </p>
+          <button type="button" onClick={() => setPindah(null)} className={tombolKedua}>
+            Batal pindah
+          </button>
+        </div>
+      )}
+
+      {pesan && !pindah && (
+        <p role="status" className="flex items-start gap-2 text-sm text-es">
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-apel" aria-hidden />
+          {pesan}
+        </p>
+      )}
+
+      <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_19rem]">
+        <PanelStruktur
+          pilihan={pilihan}
+          penyakit={penyakit}
+          ringkasan={ringkasan}
+          terisi={terisi}
+          idBox={idBox}
+          kunciShelf={pindah?.shelf ?? null}
+          saatPilih={pilih}
+        />
+        <GridBox
+          key={`${pathname}-${boxId}`}
+          judul={judulBox}
+          sel={selBox}
+          dipilih={pindah ? null : pilihan.well}
+          modePindah={
+            pindah
+              ? { wellAsal: pindah.asal === kode(pindah.tabung.well) ? pindah.tabung.well : null }
+              : null
+          }
+          saatPilih={klikWell}
+        />
+        <div className="lg:col-span-2 xl:col-span-1">
+          <PanelDetail
+            kode={kode(pilihan.well)}
+            sel={selDipilih}
+            peran={peran}
+            saatAksi={(aksi, tabung) => {
+              setPesan(null);
+              if (aksi === "PINDAH") {
+                setPindah({ tabung, shelf: pilihan.shelf, asal: tabung.kode_lokasi ?? "" });
+                return;
+              }
+              setDialog({ jenis: "aksi", aksi, tabung });
+            }}
+            saatKosongkan={(w) => setDialog({ jenis: "kosongkan", wellLama: w, kode: kode(w.well)! })}
+          />
+        </div>
+      </div>
+
+      {dialog && (
+        <DialogKonfirmasi
+          key={dialog.jenis + (dialog.jenis === "kosongkan" ? dialog.wellLama.id : dialog.tabung.id)}
+          judul={
+            dialog.jenis === "aksi"
+              ? `${LABEL_AKSI[dialog.aksi]} tabung?`
+              : dialog.jenis === "pindah"
+                ? "Pindahkan tabung?"
+                : "Kosongkan well lama?"
+          }
+          isi={
+            dialog.jenis === "kosongkan" ? (
+              <>
+                Well <span className="font-mono text-es">{dialog.kode}</span> (kode lama{" "}
+                {dialog.wellLama.kode_lama ?? "-"}) akan ditandai kosong dan bisa dipakai tabung baru.
+              </>
+            ) : dialog.jenis === "pindah" ? (
+              <>
+                {dialog.tabung.no_sampel} {LABEL_JENIS[dialog.tabung.jenis]} dari{" "}
+                <span className="font-mono text-es">{dialog.tabung.kode_lokasi}</span> ke{" "}
+                <span className="font-mono text-es">{dialog.kode}</span>.
+              </>
+            ) : (
+              <>
+                Sampel {dialog.tabung.no_sampel}/{dialog.tabung.tahun} {LABEL_JENIS[dialog.tabung.jenis]} di{" "}
+                <span className="font-mono text-es">{dialog.tabung.kode_lokasi}</span>.
+                {dialog.aksi === "PINJAM" && " Jumlah beku-cair akan bertambah satu."}
+                {dialog.aksi === "MUSNAH" && " Tindakan ini tidak bisa dibatalkan."}
+              </>
+            )
+          }
+          labelTombol={
+            dialog.jenis === "aksi" ? LABEL_AKSI[dialog.aksi] : dialog.jenis === "pindah" ? "Pindah" : "Kosongkan"
+          }
+          petunjukCatatan={
+            dialog.jenis === "aksi"
+              ? PETUNJUK_CATATAN[dialog.aksi]
+              : dialog.jenis === "pindah"
+                ? PETUNJUK_CATATAN.PINDAH
+                : "Alasan, misalnya tabung lama sudah dibuang."
+          }
+          catatanWajib={dialog.jenis === "aksi" ? catatanWajib(dialog.aksi) : true}
+          bahaya={(dialog.jenis === "aksi" && dialog.aksi === "MUSNAH") || dialog.jenis === "kosongkan"}
+          saatKonfirmasi={(catatan) => jalankan(dialog, catatan)}
+          saatTutup={() => setDialog(null)}
+        />
+      )}
+    </div>
+  );
+}

@@ -50,3 +50,15 @@ with batch as (
 delete from sampel where id in (select sampel_id from batch);  -- tabung & mutasi ikut terhapus (cascade)
 commit;
 ```
+
+## Tahap 3
+
+| File | Isi |
+|---|---|
+| `20261206000005_peta.sql` | Aksi tabung (simpan, pinjam, kembali, distribusi, musnah), pindah, ringkasan freezer, kosongkan well lama |
+
+Pemeriksaan:
+
+```sql
+select ringkasan_freezer();   -- berisi tersimpan, dipinjam, beku_cair_3, terisi, kapasitas, per_shelf
+```

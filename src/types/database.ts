@@ -212,6 +212,7 @@ export type Database = {
           kode_lama: string | null;
           dikosongkan_at: string | null;
           dikosongkan_oleh: string | null;
+          catatan_kosongkan: string | null;
         };
         Insert: {
           id?: number;
@@ -220,6 +221,7 @@ export type Database = {
           kode_lama?: string | null;
           dikosongkan_at?: string | null;
           dikosongkan_oleh?: string | null;
+          catatan_kosongkan?: string | null;
         };
         Update: {
           id?: number;
@@ -228,6 +230,7 @@ export type Database = {
           kode_lama?: string | null;
           dikosongkan_at?: string | null;
           dikosongkan_oleh?: string | null;
+          catatan_kosongkan?: string | null;
         };
         Relationships: [
           {
@@ -273,6 +276,16 @@ export type Database = {
       };
       tabung_batch_import: { Args: { p_waktu: string }; Returns: Json };
       daftar_batch_import: { Args: { p_batas?: number }; Returns: Json };
+      aksi_tabung: {
+        Args: { p_ids: string[]; p_aksi: AksiMutasi; p_catatan: string | null };
+        Returns: Json;
+      };
+      pindah_tabung: {
+        Args: { p_id: string; p_box_id: number; p_well: number; p_catatan: string };
+        Returns: Json;
+      };
+      ringkasan_freezer: { Args: never; Returns: Json };
+      kosongkan_well_lama: { Args: { p_id: number; p_catatan: string }; Returns: Json };
     };
     Enums: {
       jenis_tabung: JenisTabung;

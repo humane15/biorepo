@@ -23,6 +23,11 @@
 
   --color-bahaya: #ff8f87;
 
+  /* Status well (makna dari prompt: abu, kuning, merah, biru), nada untuk latar gelap */
+  --color-st-menunggu: #f2c14e;
+  --color-st-tersimpan: #ef5b5b;
+  --color-st-dipinjam: #5aa9ff;
+
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
