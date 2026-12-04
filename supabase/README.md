@@ -1,0 +1,52 @@
+# Migrasi database
+
+Skema awal ada di `docs/schema_biorepo.sql`. Perubahan sesudahnya ada di folder `migrations/`
+dan dijalankan **berurutan sesuai nama file**, satu kali saja.
+
+## Cara menjalankan
+
+1. Buka Supabase Dashboard → **SQL Editor** → **New query**.
+2. Salin seluruh isi satu file migrasi, tempel, klik **Run**.
+3. Ulangi untuk file berikutnya.
+
+| File | Isi |
+|---|---|
+| `20261205000001_sampel_unik_per_tahun.sql` | Nomor sampel unik per tahun |
+| `20261205000002_well_lama.sql` | Tabel posisi well yang sudah terisi sebelum aplikasi dipakai |
+| `20261205000003_well_lama_data.sql` | 1.101 posisi lama (tanpa data pasien) |
+| `20261205000004_import.sql` | Fungsi import, cek duplikat, peta terisi, daftar batch |
+
+## Pemeriksaan setelah menjalankan
+
+```sql
+select count(*) from well_lama;                    -- 1101
+select peta_terisi() is not null;                  -- true
+select conname from pg_constraint
+ where conrelid = 'sampel'::regclass and contype = 'u';  -- sampel_no_sampel_tahun_key
+```
+
+## Membuat ulang data well lama
+
+`20261205000003_well_lama_data.sql` dibuat oleh skrip dari `docs/KODE BIOREPO.xlsx`
+(file itu tidak ada di git karena berisi data pasien). Skrip hanya membaca kolom kode lokasi
+dan kode lama:
+
+```bash
+node scripts/buat-migrasi-well-lama.mjs
+```
+
+## Menghapus satu batch import (misalnya data uji coba)
+
+Hanya untuk batch yang tabungnya masih berstatus MENUNGGU. Ganti nilai waktu dengan
+`waktu` batch dari halaman Import Sampel atau dari `select daftar_batch_import(10);`.
+
+```sql
+begin;
+with batch as (
+  select t.id as tabung_id, t.sampel_id
+  from mutasi m join tabung t on t.id = m.tabung_id
+  where m.aksi = 'IMPORT' and m.created_at = '2026-12-05T10:00:00.000000+00:00'
+)
+delete from sampel where id in (select sampel_id from batch);  -- tabung & mutasi ikut terhapus (cascade)
+commit;
+```

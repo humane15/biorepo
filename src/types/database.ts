@@ -204,6 +204,41 @@ export type Database = {
           },
         ];
       };
+      well_lama: {
+        Row: {
+          id: number;
+          box_id: number;
+          well: number;
+          kode_lama: string | null;
+          dikosongkan_at: string | null;
+          dikosongkan_oleh: string | null;
+        };
+        Insert: {
+          id?: number;
+          box_id: number;
+          well: number;
+          kode_lama?: string | null;
+          dikosongkan_at?: string | null;
+          dikosongkan_oleh?: string | null;
+        };
+        Update: {
+          id?: number;
+          box_id?: number;
+          well?: number;
+          kode_lama?: string | null;
+          dikosongkan_at?: string | null;
+          dikosongkan_oleh?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "well_lama_box_id_fkey";
+            columns: ["box_id"];
+            isOneToOne: false;
+            referencedRelation: "box";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       v_tabung: {
@@ -229,7 +264,16 @@ export type Database = {
         Relationships: [];
       };
     };
-    Functions: Record<string, never>;
+    Functions: {
+      peta_terisi: { Args: never; Returns: Json };
+      cek_duplikat: { Args: { p_tahun: number; p_nomor: string[] }; Returns: string[] };
+      import_sampel: {
+        Args: { p_tahun: number; p_catatan: string; p_sampel: Json };
+        Returns: Json;
+      };
+      tabung_batch_import: { Args: { p_waktu: string }; Returns: Json };
+      daftar_batch_import: { Args: { p_batas?: number }; Returns: Json };
+    };
     Enums: {
       jenis_tabung: JenisTabung;
       status_tabung: StatusTabung;
@@ -248,3 +292,23 @@ export type Tabung = Public["Tables"]["tabung"]["Row"];
 export type Profil = Public["Tables"]["profil"]["Row"];
 export type Mutasi = Public["Tables"]["mutasi"]["Row"];
 export type VTabung = Public["Views"]["v_tabung"]["Row"];
+export type WellLama = Public["Tables"]["well_lama"]["Row"];
+
+/** Satu tabung dari fungsi tabung_batch_import. */
+export type TabungBatch = {
+  id: string;
+  no_sampel: string;
+  tahun: number;
+  jenis: JenisTabung;
+  penyakit: string;
+  kode_lokasi: string;
+  status: StatusTabung;
+};
+
+/** Satu baris dari fungsi daftar_batch_import. */
+export type BatchImport = {
+  waktu: string;
+  catatan: string | null;
+  jumlah_tabung: number;
+  jumlah_sampel: number;
+};
