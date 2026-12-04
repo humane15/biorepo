@@ -29,7 +29,10 @@ export function ImportWizard() {
   const [namaFile, setNamaFile] = useState<string | null>(null);
   const [sheets, setSheets] = useState<HasilSheet[]>([]);
   const [dipilih, setDipilih] = useState<Set<string>>(new Set());
-  const [tahun, setTahun] = useState(() => new Date().getFullYear());
+  // null = tahun berjalan. Tidak dihitung saat render awal karena halaman ini ikut
+  // di-prerender; tahun dibaca saat file sudah dipilih (hanya di browser).
+  const [tahunDipilih, setTahun] = useState<number | null>(null);
+  const tahunSekarang = () => tahunDipilih ?? new Date().getFullYear();
   const [gabung, setGabung] = useState<HasilGabung | null>(null);
   const [pratinjau, setPratinjau] = useState<DataPratinjau | null>(null);
   const [hasil, setHasil] = useState<Hasil | null>(null);
@@ -76,7 +79,7 @@ export function ImportWizard() {
       supabase.from("penyakit").select("kode, nama, shelf"),
       supabase.from("box").select("id, freezer, shelf, rak, slot, no_box"),
       supabase.rpc("peta_terisi"),
-      supabase.rpc("cek_duplikat", { p_tahun: tahun, p_nomor: g.sampel.map((s) => s.no_sampel) }),
+      supabase.rpc("cek_duplikat", { p_tahun: tahunSekarang(), p_nomor: g.sampel.map((s) => s.no_sampel) }),
     ]);
     const gagal = [penyakit, box, terisi, duplikat].find((r) => r.error);
     if (gagal?.error) throw gagal.error;
@@ -115,7 +118,7 @@ export function ImportWizard() {
     const supabase = createClient();
     try {
       const { data, error: err } = await supabase.rpc("import_sampel", {
-        p_tahun: tahun,
+        p_tahun: tahunSekarang(),
         p_catatan: `Import ${namaFile} (${[...dipilih].join(", ")})`,
         p_sampel: dataSimpan(pratinjau.siap) as unknown as Json,
       });
@@ -168,7 +171,7 @@ export function ImportWizard() {
         />
       ) : pratinjau && gabung ? (
         <Pratinjau
-          tahun={tahun}
+          tahun={tahunSekarang()}
           gabung={gabung}
           data={pratinjau}
           info={info}
@@ -195,7 +198,7 @@ export function ImportWizard() {
               return baru;
             })
           }
-          tahun={tahun}
+          tahun={tahunSekarang()}
           saatUbahTahun={setTahun}
           saatLanjut={lihatPratinjau}
           saatGantiFile={mulaiUlang}

@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { supabaseEnv } from "@/env";
@@ -20,7 +21,11 @@ export type Pengguna = {
  * (peran petugas) saat login pertama. Hasilnya di-cache per request.
  */
 export const ambilPengguna = cache(async (): Promise<Pengguna> => {
-  await cookies(); // tandai dinamis sebelum pemeriksaan apa pun
+  await cookies();
+  // io(): kode sesudahnya tidak ikut prerender, termasuk prerender untuk prefetch
+  // (saat itu cookie sudah tersedia). Supabase memanggil Date.now() untuk memeriksa
+  // masa berlaku token, dan itu hanya boleh terjadi saat request sungguhan.
+  await io();
   // Konfigurasi belum diisi: halaman login yang menampilkan pesannya.
   if (!supabaseEnv().ok) redirect("/login");
 
