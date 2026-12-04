@@ -9,7 +9,7 @@ export function DaftarMenu({ saatPilih }: { saatPilih?: () => void }) {
 
   return (
     <nav aria-label="Menu utama">
-      <ul className="space-y-1">
+      <ul className="space-y-0.5">
         {MENU.map(({ href, label, ikon: Ikon }) => {
           const aktif = menuAktif(href, pathname);
           return (
@@ -18,14 +18,16 @@ export function DaftarMenu({ saatPilih }: { saatPilih?: () => void }) {
                 href={href}
                 onClick={saatPilih}
                 aria-current={aktif ? "page" : undefined}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] transition ${
+                className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] transition-colors ${
                   aktif
-                    ? "bg-sidebar-aktif font-medium text-white"
-                    : "text-slate-300 hover:bg-white/5 hover:text-white"
+                    ? "bg-grafit-naik font-medium text-es"
+                    : "text-es-redup hover:bg-grafit-naik/60 hover:text-es"
                 }`}
               >
-                <Ikon className="size-5 shrink-0" aria-hidden />
-                {label}
+                <Ikon className="size-[18px] shrink-0" aria-hidden />
+                <span className="flex-1">{label}</span>
+                {/* Penanda aktif: satu "well" menyala */}
+                {aktif && <span className="size-2 rounded-full bg-apel" aria-hidden />}
               </Link>
             </li>
           );

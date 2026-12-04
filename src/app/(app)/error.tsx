@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, RotateCcw } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 
 export default function ErrorAplikasi({
   error,
@@ -10,25 +10,24 @@ export default function ErrorAplikasi({
   reset: () => void;
 }) {
   return (
-    <div className="mx-auto max-w-lg rounded-xl bg-white p-6 shadow-sm ring-1 ring-red-200">
+    <div className="max-w-lg rounded-xl border border-bahaya/30 bg-grafit-naik p-6">
       <div className="flex items-start gap-3">
-        <AlertTriangle className="mt-0.5 size-6 shrink-0 text-red-600" aria-hidden />
-        <div className="space-y-2">
-          <h2 className="text-lg font-semibold text-slate-900">Terjadi kesalahan</h2>
-          <p className="text-sm text-slate-600">
-            Halaman ini gagal dimuat. Coba muat ulang. Jika masalah berulang, laporkan ke admin
-            beserta kode di bawah.
+        <AlertTriangle className="mt-0.5 size-5 shrink-0 text-bahaya" aria-hidden />
+        <div>
+          <h1 className="font-semibold text-es">Halaman gagal dimuat</h1>
+          <p className="mt-2 text-sm text-es-redup">
+            Muat ulang halaman ini. Jika masalah berulang, laporkan ke admin beserta kode di
+            bawah.
           </p>
           {error.digest && (
-            <p className="font-mono text-xs text-slate-400">Kode: {error.digest}</p>
+            <p className="mt-2 font-mono text-xs text-es-samar">Kode: {error.digest}</p>
           )}
           <button
             type="button"
             onClick={reset}
-            className="mt-2 inline-flex items-center gap-2 rounded-lg bg-aksen px-4 py-2 text-sm font-medium text-white hover:bg-aksen-tua"
+            className="mt-5 rounded-lg bg-apel px-4 py-2 text-sm font-semibold text-grafit hover:bg-apel-tekan"
           >
-            <RotateCcw className="size-4" aria-hidden />
-            Coba lagi
+            Muat ulang
           </button>
         </div>
       </div>

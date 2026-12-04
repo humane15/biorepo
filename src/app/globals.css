@@ -1,25 +1,69 @@
 @import "tailwindcss";
 
-/* Warna mengikuti mockup SIGAP-BIO */
+/*
+ * Palet SIGAP-BIO, aturan 60-30-10
+ *  60%  Raven Graphite #1F2024  latar, kartu, sidebar
+ *  30%  Glacier Blue   #C2D4E0  teks utama, angka besar, ikon, garis, data sekunder
+ *  10%  Sour Apple     #C6FF1A  hanya hal terpenting: tombol utama, status aktif, sorotan, angka kunci
+ * Warna lain hanya untuk makna (error, dan status well di Tahap 3).
+ */
 @theme {
-  --color-sidebar: #0f3d4c;
-  --color-sidebar-aktif: #1b5566;
-  --color-sidebar-garis: #1a4b5b;
-  --color-header: #0f2438;
-  --color-latar: #eef2f5;
-  --color-aksen: #0e7c86;
-  --color-aksen-tua: #0b646c;
-  --color-aksen-muda: #e0f2f3;
+  --color-grafit: #1f2024;
+  --color-grafit-naik: #26282d; /* permukaan sedikit terangkat: kartu, input */
+  --color-grafit-turun: #1a1b1e; /* permukaan tenggelam: kolom input, latar sidebar mobile */
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-es: #c2d4e0;
+  --color-es-redup: rgb(194 212 224 / 0.62);
+  --color-es-samar: rgb(194 212 224 / 0.38);
+  --color-garis: rgb(194 212 224 / 0.12);
+  --color-garis-kuat: rgb(194 212 224 / 0.22);
+
+  --color-apel: #c6ff1a;
+  --color-apel-tekan: #b2e817;
+
+  --color-bahaya: #ff8f87;
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--color-latar);
-  color: var(--color-slate-900);
+  background: var(--color-grafit);
+  color: var(--color-es);
+}
+
+::selection {
+  background: var(--color-apel);
+  color: var(--color-grafit);
+}
+
+/* Fokus keyboard selalu terlihat, memakai warna aksen. */
+:focus-visible {
+  outline: 2px solid var(--color-apel);
+  outline-offset: 2px;
+}
+
+/* Satu-satunya gerak otomatis: well berikutnya "berdenyut" pelan di halaman login. */
+@keyframes denyut-well {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(198 255 26 / 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgb(198 255 26 / 0);
+  }
+}
+
+.well-menyala {
+  animation: denyut-well 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .well-menyala {
+    animation: none;
+  }
 }

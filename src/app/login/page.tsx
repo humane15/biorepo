@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Settings } from "lucide-react";
+import { GridWell } from "@/components/GridWell";
 import { Logo } from "@/components/Logo";
 import { supabaseEnv } from "@/env";
 import { LoginForm } from "./LoginForm";
@@ -11,40 +12,50 @@ export default function HalamanLogin() {
   const env = supabaseEnv();
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-header px-4 py-10">
-      <div className="w-full max-w-sm">
-        <div className="mb-6 flex flex-col items-center gap-2 text-center text-white">
-          <Logo ukuran="besar" />
-          <p className="text-sm text-slate-300">
-            Biorepositori Labkesmas · Freezer C2 (-80°C)
+    <main className="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
+      {/* Sisi kiri: satu box freezer sebagai identitas visual */}
+      <section className="flex flex-col justify-between gap-10 border-b border-garis px-6 py-8 sm:px-10 lg:border-b-0 lg:border-r lg:px-14 lg:py-12">
+        <Logo />
+        <div className="max-w-md">
+          <h1 className="text-3xl font-semibold leading-tight tracking-tight text-es sm:text-4xl">
+            Biorepositori Freezer C2
+          </h1>
+          <p className="mt-3 text-es-redup">
+            Setiap tabung punya alamat. Catat, tempatkan, dan telusuri sampel Labkesmas Banda
+            Aceh pada suhu −80 °C.
           </p>
+          <GridWell terisi={38} className="mt-10 hidden w-full max-w-xs sm:block xl:max-w-sm" />
         </div>
+        <p className="hidden text-sm text-es-samar lg:block">Labkesmas Banda Aceh</p>
+      </section>
 
-        <div className="rounded-2xl bg-white p-6 shadow-xl">
-          <h1 className="mb-1 text-lg font-semibold text-slate-900">Masuk</h1>
-          <p className="mb-5 text-sm text-slate-500">
-            Gunakan akun yang diberikan admin.
+      {/* Sisi kanan: formulir */}
+      <section className="flex items-center justify-center px-6 py-12 sm:px-10">
+        <div className="w-full max-w-sm">
+          <h2 className="text-xl font-semibold text-es">Masuk</h2>
+          <p className="mt-1 mb-8 text-sm text-es-redup">
+            Gunakan akun yang diberikan admin Labkesmas.
           </p>
 
           {!env.ok && (
             <p
               role="alert"
-              className="mb-4 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-sm text-amber-800"
+              className="mb-6 flex items-start gap-2.5 rounded-lg border border-bahaya/30 bg-bahaya/10 px-3.5 py-3 text-sm text-bahaya"
             >
               <Settings className="mt-0.5 size-4 shrink-0" aria-hidden />
               {env.pesan}
             </p>
           )}
 
-          <Suspense fallback={<div className="h-56 animate-pulse rounded-lg bg-slate-100" />}>
+          <Suspense fallback={<div className="h-64 rounded-lg bg-grafit-naik" />}>
             <LoginForm />
           </Suspense>
-        </div>
 
-        <p className="mt-4 text-center text-xs text-slate-400">
-          Belum punya akun atau lupa kata sandi? Hubungi admin Labkesmas.
-        </p>
-      </div>
+          <p className="mt-8 text-sm text-es-samar">
+            Belum punya akun atau lupa kata sandi? Hubungi admin.
+          </p>
+        </div>
+      </section>
     </main>
   );
 }

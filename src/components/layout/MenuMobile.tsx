@@ -23,9 +23,9 @@ export function MenuMobile({ bawah }: { bawah: ReactNode }) {
         onClick={() => setBuka(true)}
         aria-label="Buka menu"
         aria-expanded={buka}
-        className="-ml-1 rounded-lg p-2 text-white hover:bg-white/10"
+        className="-ml-2 rounded-lg p-2 text-es hover:bg-grafit-naik"
       >
-        <Menu className="size-6" aria-hidden />
+        <Menu className="size-5" aria-hidden />
       </button>
 
       {buka && (
@@ -34,16 +34,16 @@ export function MenuMobile({ bawah }: { bawah: ReactNode }) {
             type="button"
             aria-label="Tutup menu"
             onClick={() => setBuka(false)}
-            className="absolute inset-0 bg-slate-900/50"
+            className="absolute inset-0 bg-black/60"
           />
-          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-sidebar text-white shadow-2xl">
+          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-garis bg-grafit">
             <div className="flex h-16 items-center justify-between px-5">
               <Logo />
               <button
                 type="button"
                 onClick={() => setBuka(false)}
                 aria-label="Tutup menu"
-                className="rounded-lg p-2 hover:bg-white/10"
+                className="-mr-2 rounded-lg p-2 text-es-redup hover:bg-grafit-naik hover:text-es"
               >
                 <X className="size-5" aria-hidden />
               </button>
@@ -51,7 +51,7 @@ export function MenuMobile({ bawah }: { bawah: ReactNode }) {
             <div className="flex-1 overflow-y-auto px-3 py-4">
               <DaftarMenu saatPilih={() => setBuka(false)} />
             </div>
-            <div className="border-t border-sidebar-garis px-4 py-3">{bawah}</div>
+            <div className="border-t border-garis px-4 py-4">{bawah}</div>
           </aside>
         </div>
       )}

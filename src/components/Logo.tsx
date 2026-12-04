@@ -1,19 +1,33 @@
-import { Dna } from "lucide-react";
-
+/**
+ * Logo SIGAP-BIO: box mini 3x3 well dengan satu well menyala,
+ * motif yang sama dengan grid 9x9 di peta freezer.
+ */
 export function Logo({ ukuran = "normal" }: { ukuran?: "normal" | "besar" }) {
   const besar = ukuran === "besar";
+  const titik = besar ? "size-2" : "size-1.5";
+
   return (
-    <div className="flex items-center gap-2.5">
+    <span className="inline-flex items-center gap-3">
       <span
-        className={`flex items-center justify-center rounded-lg bg-aksen text-white ${
-          besar ? "size-11" : "size-9"
+        aria-hidden
+        className={`grid grid-cols-3 rounded-md border border-garis-kuat ${
+          besar ? "gap-1 p-1.5" : "gap-[3px] p-1"
         }`}
       >
-        <Dna className={besar ? "size-6" : "size-5"} aria-hidden />
+        {Array.from({ length: 9 }, (_, i) => (
+          <span
+            key={i}
+            className={`${titik} rounded-full ${
+              i === 5 ? "bg-apel" : i < 5 ? "bg-es" : "bg-es-samar"
+            }`}
+          />
+        ))}
       </span>
-      <span className={`font-bold tracking-tight ${besar ? "text-2xl" : "text-xl"}`}>
+      <span
+        className={`font-semibold tracking-tight text-es ${besar ? "text-2xl" : "text-lg"}`}
+      >
         SIGAP-BIO
       </span>
-    </div>
+    </span>
   );
 }

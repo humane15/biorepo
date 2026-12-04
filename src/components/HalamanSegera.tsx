@@ -1,5 +1,3 @@
-import { Construction } from "lucide-react";
-
 type Props = {
   judul: string;
   tahap: number;
@@ -9,23 +7,22 @@ type Props = {
 /** Penanda halaman yang fiturnya dibuat di tahap berikutnya. */
 export function HalamanSegera({ judul, tahap, isi }: Props) {
   return (
-    <section className="space-y-4">
-      <h2 className="text-2xl font-semibold text-slate-900">{judul}</h2>
-      <div className="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-        <div className="flex items-start gap-4">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-aksen-muda text-aksen">
-            <Construction className="size-5" aria-hidden />
-          </span>
-          <div className="space-y-2">
-            <p className="font-medium text-slate-800">Halaman ini dibuat di Tahap {tahap}.</p>
-            <ul className="list-inside list-disc space-y-1 text-sm text-slate-600">
-              {isi.map((baris) => (
-                <li key={baris}>{baris}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
+    <section className="max-w-2xl">
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="text-2xl font-semibold tracking-tight text-es sm:text-3xl">{judul}</h1>
+        <span className="rounded-full border border-garis-kuat px-2.5 py-0.5 text-xs text-es-redup">
+          Tahap {tahap}
+        </span>
       </div>
+      <p className="mt-3 text-es-redup">Halaman ini belum aktif. Isinya nanti:</p>
+      <ul className="mt-6 divide-y divide-garis border-y border-garis">
+        {isi.map((baris) => (
+          <li key={baris} className="flex items-start gap-3 py-3.5 text-es">
+            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-es-samar" aria-hidden />
+            {baris}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

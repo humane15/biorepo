@@ -10,23 +10,23 @@ export async function InfoPengguna() {
   return (
     <div className="flex items-center gap-3">
       <span
-        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-slate-200 text-sm font-semibold text-sidebar"
+        className="flex size-9 shrink-0 items-center justify-center rounded-full border border-garis-kuat text-sm font-medium text-es"
         aria-hidden
       >
         {inisial(pengguna.nama)}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm text-white" title={pengguna.nama}>
-          User: {pengguna.nama}
+        <p className="truncate text-sm font-medium text-es" title={pengguna.nama}>
+          {pengguna.nama}
         </p>
-        <p className="text-xs text-slate-400">{LABEL_PERAN[pengguna.peran]}</p>
+        <p className="text-xs text-es-redup">{LABEL_PERAN[pengguna.peran]}</p>
       </div>
       <form action={keluar}>
         <button
           type="submit"
           title="Keluar"
           aria-label="Keluar"
-          className="rounded-lg p-2 text-slate-300 hover:bg-white/10 hover:text-white"
+          className="rounded-lg p-2 text-es-redup transition-colors hover:bg-grafit-naik hover:text-es"
         >
           <LogOut className="size-4" aria-hidden />
         </button>
@@ -38,19 +38,19 @@ export async function InfoPengguna() {
 export function InfoPenggunaMemuat() {
   return (
     <div className="flex items-center gap-3" aria-label="Memuat pengguna">
-      <span className="size-9 animate-pulse rounded-full bg-white/15" />
-      <span className="h-3 w-28 animate-pulse rounded bg-white/15" />
+      <span className="size-9 animate-pulse rounded-full bg-grafit-naik" />
+      <span className="h-3 w-28 animate-pulse rounded bg-grafit-naik" />
     </div>
   );
 }
 
-/** Avatar kecil di header (kanan atas). */
+/** Inisial pengguna di header (kanan atas). */
 export async function AvatarHeader() {
   const pengguna = await ambilPengguna();
   return (
     <span
       title={`${pengguna.nama} (${LABEL_PERAN[pengguna.peran]})`}
-      className="flex size-9 items-center justify-center rounded-full border border-white/30 text-sm font-semibold"
+      className="flex size-9 items-center justify-center rounded-full border border-garis-kuat text-sm font-medium text-es"
     >
       {inisial(pengguna.nama)}
     </span>
