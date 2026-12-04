@@ -1,0 +1,250 @@
+/**
+ * Tipe database SIGAP-BIO, ditulis manual dari docs/schema_biorepo.sql.
+ * Format mengikuti keluaran `supabase gen types` supaya klien Supabase ter-type.
+ * Kalau skema berubah lewat migrasi baru, perbarui file ini juga.
+ */
+
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[];
+
+export type JenisTabung = "DNA_RNA" | "RAW" | "SLIDE";
+export type StatusTabung =
+  | "MENUNGGU"
+  | "TERSIMPAN"
+  | "DIPINJAM"
+  | "DIDISTRIBUSI"
+  | "DIMUSNAHKAN";
+export type AksiMutasi =
+  | "IMPORT"
+  | "SIMPAN"
+  | "PINJAM"
+  | "KEMBALI"
+  | "DISTRIBUSI"
+  | "MUSNAH"
+  | "PINDAH";
+export type Peran = "admin" | "petugas" | "viewer";
+
+export type Database = {
+  public: {
+    Tables: {
+      penyakit: {
+        Row: { id: number; kode: string; nama: string; shelf: number };
+        Insert: { id?: number; kode: string; nama: string; shelf: number };
+        Update: { id?: number; kode?: string; nama?: string; shelf?: number };
+        Relationships: [];
+      };
+      box: {
+        Row: {
+          id: number;
+          freezer: string;
+          shelf: number;
+          rak: number;
+          slot: number;
+          no_box: number;
+          kapasitas: number;
+        };
+        Insert: {
+          id?: number;
+          freezer?: string;
+          shelf: number;
+          rak: number;
+          slot: number;
+          no_box: number;
+          kapasitas?: number;
+        };
+        Update: {
+          id?: number;
+          freezer?: string;
+          shelf?: number;
+          rak?: number;
+          slot?: number;
+          no_box?: number;
+          kapasitas?: number;
+        };
+        Relationships: [];
+      };
+      sampel: {
+        Row: {
+          id: string;
+          no_sampel: string;
+          penyakit_id: number;
+          jenis_pemeriksaan: string | null;
+          bulan_terima: string | null;
+          tahun: number;
+          hasil: string | null;
+          subtipe: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          no_sampel: string;
+          penyakit_id: number;
+          jenis_pemeriksaan?: string | null;
+          bulan_terima?: string | null;
+          tahun?: number;
+          hasil?: string | null;
+          subtipe?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          no_sampel?: string;
+          penyakit_id?: number;
+          jenis_pemeriksaan?: string | null;
+          bulan_terima?: string | null;
+          tahun?: number;
+          hasil?: string | null;
+          subtipe?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sampel_penyakit_id_fkey";
+            columns: ["penyakit_id"];
+            isOneToOne: false;
+            referencedRelation: "penyakit";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      tabung: {
+        Row: {
+          id: string;
+          sampel_id: string;
+          jenis: JenisTabung;
+          box_id: number | null;
+          well: number | null;
+          status: StatusTabung;
+          beku_cair: number;
+          kode_lama: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          sampel_id: string;
+          jenis: JenisTabung;
+          box_id?: number | null;
+          well?: number | null;
+          status?: StatusTabung;
+          beku_cair?: number;
+          kode_lama?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          sampel_id?: string;
+          jenis?: JenisTabung;
+          box_id?: number | null;
+          well?: number | null;
+          status?: StatusTabung;
+          beku_cair?: number;
+          kode_lama?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tabung_sampel_id_fkey";
+            columns: ["sampel_id"];
+            isOneToOne: false;
+            referencedRelation: "sampel";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "tabung_box_id_fkey";
+            columns: ["box_id"];
+            isOneToOne: false;
+            referencedRelation: "box";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      profil: {
+        Row: { id: string; nama: string; peran: Peran };
+        Insert: { id: string; nama: string; peran?: Peran };
+        Update: { id?: string; nama?: string; peran?: Peran };
+        Relationships: [];
+      };
+      mutasi: {
+        Row: {
+          id: number;
+          tabung_id: string;
+          aksi: AksiMutasi;
+          catatan: string | null;
+          user_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: number;
+          tabung_id: string;
+          aksi: AksiMutasi;
+          catatan?: string | null;
+          user_id?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: number;
+          tabung_id?: string;
+          aksi?: AksiMutasi;
+          catatan?: string | null;
+          user_id?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "mutasi_tabung_id_fkey";
+            columns: ["tabung_id"];
+            isOneToOne: false;
+            referencedRelation: "tabung";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+    };
+    Views: {
+      v_tabung: {
+        Row: {
+          id: string;
+          no_sampel: string;
+          penyakit: string;
+          jenis: JenisTabung;
+          status: StatusTabung;
+          beku_cair: number;
+          hasil: string | null;
+          subtipe: string | null;
+          bulan_terima: string | null;
+          tahun: number;
+          freezer: string | null;
+          shelf: number | null;
+          rak: number | null;
+          slot: number | null;
+          no_box: number | null;
+          well: number | null;
+          kode_lokasi: string | null;
+        };
+        Relationships: [];
+      };
+    };
+    Functions: Record<string, never>;
+    Enums: {
+      jenis_tabung: JenisTabung;
+      status_tabung: StatusTabung;
+      aksi_mutasi: AksiMutasi;
+    };
+    CompositeTypes: Record<string, never>;
+  };
+};
+
+type Public = Database["public"];
+
+export type Penyakit = Public["Tables"]["penyakit"]["Row"];
+export type Box = Public["Tables"]["box"]["Row"];
+export type Sampel = Public["Tables"]["sampel"]["Row"];
+export type Tabung = Public["Tables"]["tabung"]["Row"];
+export type Profil = Public["Tables"]["profil"]["Row"];
+export type Mutasi = Public["Tables"]["mutasi"]["Row"];
+export type VTabung = Public["Views"]["v_tabung"]["Row"];

@@ -1,0 +1,60 @@
+"use client";
+
+import { useEffect, useState, type ReactNode } from "react";
+import { Menu, X } from "lucide-react";
+import { Logo } from "@/components/Logo";
+import { DaftarMenu } from "./DaftarMenu";
+
+/** Tombol menu + laci samping untuk tablet dan layar kecil. */
+export function MenuMobile({ bawah }: { bawah: ReactNode }) {
+  const [buka, setBuka] = useState(false);
+
+  useEffect(() => {
+    if (!buka) return;
+    const tutupDenganEsc = (e: KeyboardEvent) => e.key === "Escape" && setBuka(false);
+    window.addEventListener("keydown", tutupDenganEsc);
+    return () => window.removeEventListener("keydown", tutupDenganEsc);
+  }, [buka]);
+
+  return (
+    <div className="lg:hidden">
+      <button
+        type="button"
+        onClick={() => setBuka(true)}
+        aria-label="Buka menu"
+        aria-expanded={buka}
+        className="-ml-1 rounded-lg p-2 text-white hover:bg-white/10"
+      >
+        <Menu className="size-6" aria-hidden />
+      </button>
+
+      {buka && (
+        <div className="fixed inset-0 z-40" role="dialog" aria-modal="true" aria-label="Menu">
+          <button
+            type="button"
+            aria-label="Tutup menu"
+            onClick={() => setBuka(false)}
+            className="absolute inset-0 bg-slate-900/50"
+          />
+          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-sidebar text-white shadow-2xl">
+            <div className="flex h-16 items-center justify-between px-5">
+              <Logo />
+              <button
+                type="button"
+                onClick={() => setBuka(false)}
+                aria-label="Tutup menu"
+                className="rounded-lg p-2 hover:bg-white/10"
+              >
+                <X className="size-5" aria-hidden />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto px-3 py-4">
+              <DaftarMenu saatPilih={() => setBuka(false)} />
+            </div>
+            <div className="border-t border-sidebar-garis px-4 py-3">{bawah}</div>
+          </aside>
+        </div>
+      )}
+    </div>
+  );
+}

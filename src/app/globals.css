@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Warna mengikuti mockup SIGAP-BIO */
+@theme {
+  --color-sidebar: #0f3d4c;
+  --color-sidebar-aktif: #1b5566;
+  --color-sidebar-garis: #1a4b5b;
+  --color-header: #0f2438;
+  --color-latar: #eef2f5;
+  --color-aksen: #0e7c86;
+  --color-aksen-tua: #0b646c;
+  --color-aksen-muda: #e0f2f3;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-latar);
+  color: var(--color-slate-900);
+}
