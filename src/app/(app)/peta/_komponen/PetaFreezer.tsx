@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle, CheckCircle2, MoveRight } from "lucide-react";
 import { kotakError, tombolKedua } from "@/components/ui";
 import {
+  aksiTersedia,
   catatanWajib,
   HASIL_AKSI,
   LABEL_AKSI,
@@ -26,7 +27,7 @@ import {
   type WellLamaDiWell,
 } from "@/lib/peta";
 import { createClient } from "@/lib/supabase/client";
-import { DialogKonfirmasi } from "./DialogKonfirmasi";
+import { DialogKonfirmasi } from "@/components/DialogKonfirmasi";
 import { GridBox } from "./GridBox";
 import { KartuRingkasan } from "./KartuRingkasan";
 import { PanelDetail } from "./PanelDetail";
@@ -62,7 +63,7 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
   const [isi, setIsi] = useState<{ boxId: number; sel: SelWell[] } | null>(null);
   const [errorMuat, setErrorMuat] = useState<string | null>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
-  const [pindah, setPindah] = useState<Pindah | null>(null);
+  const [pindahState, setPindahState] = useState<Pindah | null>(null);
   const [pesan, setPesan] = useState<string | null>(null);
 
   // Ringkasan dan jumlah terisi per box: dimuat saat awal dan setelah setiap aksi.
@@ -121,9 +122,27 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
       ? formatKodeLokasi({ freezer, shelf: pilihan.shelf, rak: pilihan.rak, slot: pilihan.slot, no_box: pilihan.box, well })
       : null;
 
+  // ?pindah=1 (dari halaman Input & Mutasi): langsung mode pindah untuk tabung di well terpilih.
+  const pindahDariUrl: Pindah | null =
+    !pindahState &&
+    params.get("pindah") === "1" &&
+    selDipilih?.tabung &&
+    aksiTersedia(selDipilih.tabung.status, peran).includes("PINDAH")
+      ? { tabung: selDipilih.tabung, shelf: pilihan.shelf, asal: selDipilih.tabung.kode_lokasi ?? "" }
+      : null;
+  const pindah = pindahState ?? pindahDariUrl;
+  const setPindah = setPindahState;
+
   const pilih = (ubah: Partial<PilihanPeta>) => {
+    // Pertahankan mode pindah dari URL saat berpindah box (URL baru tidak membawa ?pindah).
+    if (pindahDariUrl) setPindahState(pindahDariUrl);
     const baru = { ...pilihan, well: null, ...ubah };
     router.replace(urlPeta(baru), { scroll: false });
+  };
+
+  const batalPindah = () => {
+    setPindahState(null);
+    if (params.get("pindah")) router.replace(urlPeta(pilihan), { scroll: false });
   };
 
   const klikWell = (well: number) => {
@@ -199,7 +218,7 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
             Pindah {pindah.tabung.no_sampel} {LABEL_JENIS[pindah.tabung.jenis]} dari{" "}
             <span className="font-mono">{pindah.asal}</span>. Pilih well kosong di Shelf {pindah.shelf}.
           </p>
-          <button type="button" onClick={() => setPindah(null)} className={tombolKedua}>
+          <button type="button" onClick={batalPindah} className={tombolKedua}>
             Batal pindah
           </button>
         </div>

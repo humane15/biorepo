@@ -1,18 +1,28 @@
 import type { Metadata } from "next";
-import { HalamanSegera } from "@/components/HalamanSegera";
+import { Suspense } from "react";
+import { ambilPengguna } from "@/lib/auth";
+import { MutasiMassal } from "./_komponen/MutasiMassal";
 
 export const metadata: Metadata = { title: "Input & Mutasi" };
 
+async function MuatMutasi() {
+  const pengguna = await ambilPengguna();
+  return <MutasiMassal peran={pengguna.peran} />;
+}
+
 export default function HalamanMutasi() {
   return (
-    <HalamanSegera
-      judul="Input & Mutasi"
-      tahap={4}
-      isi={[
-        "Scan atau ketik beberapa kode sekaligus",
-        "Aksi massal: konfirmasi simpan, pinjam, kembalikan, distribusi",
-        "Pindah ke well kosong",
-      ]}
-    />
+    <div className="max-w-5xl space-y-8">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight text-es sm:text-3xl">Input & mutasi</h1>
+        <p className="mt-2 max-w-2xl text-es-redup">
+          Kumpulkan beberapa tabung sekaligus, lalu jalankan satu aksi untuk semuanya. Tabung yang
+          statusnya tidak sesuai otomatis dilewati.
+        </p>
+      </div>
+      <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-grafit-naik" />}>
+        <MuatMutasi />
+      </Suspense>
+    </div>
   );
 }

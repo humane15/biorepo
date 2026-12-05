@@ -62,3 +62,15 @@ Pemeriksaan:
 ```sql
 select ringkasan_freezer();   -- berisi tersimpan, dipinjam, beku_cair_3, terisi, kapasitas, per_shelf
 ```
+
+## Tahap 4
+
+| File | Isi |
+|---|---|
+| `20261206000006_audit.sql` | View `v_audit` (riwayat mutasi + pengosongan well lama), `tabung_batch_import` dilengkapi beku-cair |
+
+Pemeriksaan:
+
+```sql
+select aksi, count(*) from v_audit group by aksi;
+```

@@ -244,6 +244,23 @@ export type Database = {
       };
     };
     Views: {
+      v_audit: {
+        Row: {
+          id: string;
+          waktu: string;
+          aksi: string;
+          catatan: string | null;
+          user_id: string | null;
+          nama_pengguna: string | null;
+          no_sampel: string | null;
+          tahun: number | null;
+          jenis: string | null;
+          penyakit: string | null;
+          kode_lokasi: string | null;
+          kode_lama: string | null;
+        };
+        Relationships: [];
+      };
       v_tabung: {
         Row: {
           id: string;
