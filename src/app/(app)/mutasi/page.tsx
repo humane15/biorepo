@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { TanpaAkses } from "@/components/TanpaAkses";
 import { ambilPengguna } from "@/lib/auth";
+import { bolehMutasi } from "@/lib/peran";
 import { MutasiMassal } from "./_komponen/MutasiMassal";
 
 export const metadata: Metadata = { title: "Input & Mutasi" };
 
 async function MuatMutasi() {
   const pengguna = await ambilPengguna();
+  if (!bolehMutasi(pengguna.peran)) return <TanpaAkses peran={pengguna.peran} untuk="petugas dan admin" />;
   return <MutasiMassal peran={pengguna.peran} />;
 }
 

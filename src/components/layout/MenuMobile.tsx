@@ -3,10 +3,9 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import { DaftarMenu } from "./DaftarMenu";
 
 /** Tombol menu + laci samping untuk tablet dan layar kecil. */
-export function MenuMobile({ bawah }: { bawah: ReactNode }) {
+export function MenuMobile({ menu, bawah }: { menu: ReactNode; bawah: ReactNode }) {
   const [buka, setBuka] = useState(false);
 
   useEffect(() => {
@@ -48,8 +47,12 @@ export function MenuMobile({ bawah }: { bawah: ReactNode }) {
                 <X className="size-5" aria-hidden />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto px-3 py-4">
-              <DaftarMenu saatPilih={() => setBuka(false)} />
+            {/* Menutup laci saat salah satu tautan menu diklik. */}
+            <div
+              className="flex-1 overflow-y-auto px-3 py-4"
+              onClick={(e) => (e.target as HTMLElement).closest("a") && setBuka(false)}
+            >
+              {menu}
             </div>
             <div className="border-t border-garis px-4 py-4">{bawah}</div>
           </aside>

@@ -87,3 +87,24 @@ Pemeriksaan:
 select statistik_dashboard(2026)->'tahun_tersedia';
 select jsonb_array_length(laporan_sampel(2026, null));
 ```
+
+## Tahap 6
+
+| File | Isi |
+|---|---|
+| `20261207000008_peran.sql` | Peran admin/petugas/viewer di RLS; status tabung hanya berubah lewat mutasi; mutasi tidak bisa atas nama orang lain; kelola pengguna (`daftar_pengguna`, `ubah_pengguna`) |
+
+Setelah menjalankan migrasi ini, jadikan akun Anda admin (lihat `docs/DEPLOY.md` langkah 1.5):
+
+```sql
+insert into profil (id, nama, peran)
+select id, 'Nama Admin', 'admin' from auth.users where email = 'admin@contoh.go.id'
+on conflict (id) do update set peran = 'admin';
+```
+
+Pemeriksaan (dijalankan di SQL Editor):
+
+```sql
+select nama, peran from profil order by peran;
+select polname, polcmd from pg_policy where polrelid = 'tabung'::regclass;  -- hanya baca + tambah
+```

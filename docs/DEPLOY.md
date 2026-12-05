@@ -1,0 +1,80 @@
+# Panduan deploy SIGAP-BIO (Supabase + Vercel)
+
+Untuk admin/IT. Dua layanan, keduanya punya paket gratis:
+**Supabase** menyimpan data dan akun, **Vercel** menjalankan aplikasi web.
+Aplikasi hanya memakai *publishable key*; *secret key* Supabase tidak pernah dipakai atau disimpan.
+
+## 1. Siapkan Supabase
+
+1. Buat proyek di [supabase.com](https://supabase.com). Pilih region terdekat (Singapore).
+2. **SQL Editor**, jalankan berurutan, satu file per query, masing-masing satu kali:
+   1. `docs/schema_biorepo.sql`
+   2. semua file di `supabase/migrations/` sesuai urutan nama (0001 sampai 0008).
+
+   Rincian dan query pemeriksaannya ada di `supabase/README.md`.
+3. **Authentication, Sign In / Providers**: matikan **Allow new users to sign up**, lalu Save.
+   Tanpa ini, siapa pun yang tahu alamat proyek bisa membuat akun sendiri.
+4. **Authentication, Users, Add user**: buat akun Anda sendiri, centang **Auto Confirm User**.
+5. Jadikan akun itu **admin pertama** lewat SQL Editor (ganti emailnya):
+
+   ```sql
+   insert into profil (id, nama, peran)
+   select id, 'Nama Admin', 'admin' from auth.users where email = 'admin@contoh.go.id'
+   on conflict (id) do update set peran = 'admin';
+   ```
+
+   Setelah ini, pengguna lain cukup diatur lewat menu **Pengguna** di aplikasi.
+6. **Project Settings, API Keys**: catat **Project URL** dan **Publishable key** (`sb_publishable_…`).
+
+## 2. Simpan kode di GitHub
+
+```bash
+git remote add origin https://github.com/<organisasi>/sigap-bio.git
+git push -u origin main
+```
+
+Pastikan `.env.local` dan `docs/KODE BIOREPO.xlsx` **tidak** ikut. Keduanya sudah ada di `.gitignore`.
+Periksa dengan `git ls-files | grep -E "env.local|KODE BIOREPO"`; hasilnya harus kosong.
+
+## 3. Deploy di Vercel
+
+1. Masuk ke [vercel.com](https://vercel.com) (paket **Hobby**), klik **Add New, Project**, lalu pilih repositori `sigap-bio`.
+2. Framework otomatis terdeteksi **Next.js**. Biarkan perintah build bawaan.
+3. **Environment Variables**, isi untuk Production dan Preview:
+
+   | Nama | Nilai |
+   |---|---|
+   | `NEXT_PUBLIC_SUPABASE_URL` | Project URL dari langkah 1.6 |
+   | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key dari langkah 1.6 |
+
+4. Klik **Deploy**. Setelah selesai, Vercel memberi alamat seperti `https://sigap-bio.vercel.app`.
+
+## 4. Sambungkan alamat ke Supabase
+
+**Supabase, Authentication, URL Configuration**:
+- **Site URL**: alamat Vercel, misalnya `https://sigap-bio.vercel.app`.
+- **Redirect URLs**: tambahkan alamat yang sama.
+
+(Login memakai email dan kata sandi, jadi ini terutama untuk email dari Supabase seperti reset kata sandi.)
+
+## 5. Pemeriksaan setelah deploy
+
+1. Buka alamat Vercel. Halaman login tampil tanpa pesan "Konfigurasi Supabase belum diisi".
+2. Login sebagai admin. Menu **Pengguna** muncul.
+3. **Peta Freezer C2**: Shelf 1 box 1-1-1 berwarna merah gelap (data lama).
+4. **Import Sampel**: unggah file kiriman instalasi, cek pratinjau. Kalau hanya uji coba, jangan simpan,
+   atau hapus batch uji dengan SQL di `supabase/README.md`.
+5. Buat akun viewer, login sebagai viewer: menu Import dan Input & Mutasi tidak ada.
+
+## 6. Memperbarui aplikasi
+
+- **Kode**: `git push` ke `main`; Vercel men-deploy otomatis. Setiap pull request mendapat alamat preview.
+- **Database**: kalau ada file baru di `supabase/migrations/`, jalankan di SQL Editor **sebelum** kode barunya dipakai.
+- **Variabel env** diubah: Vercel, Settings, Environment Variables, lalu **Redeploy** (nilai `NEXT_PUBLIC_*` dibaca saat build).
+
+## Batas paket gratis (perlu diketahui)
+
+- Proyek Supabase gratis **dijeda bila beberapa hari tidak dipakai** (cek ketentuan terbaru di halaman harga Supabase).
+  Kalau aplikasi tidak bisa login setelah libur panjang, buka dashboard Supabase dan klik **Restore project**.
+- Supabase gratis tidak menyimpan backup harian yang bisa diunduh. Sebaiknya ekspor **Laporan** tiap triwulan sebagai arsip,
+  atau pertimbangkan paket berbayar untuk backup otomatis.

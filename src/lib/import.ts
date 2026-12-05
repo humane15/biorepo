@@ -3,6 +3,7 @@
  */
 import type { SampelExcel } from "@/lib/excel/parser";
 import { tempatkan, type BoxPenempatan, type PetaTerisi, type Posisi } from "@/lib/penempatan";
+import { pesanIzin } from "@/lib/peran";
 import type { JenisTabung, Penyakit } from "@/types/database";
 
 export type SampelSiap = SampelExcel & {
@@ -141,6 +142,7 @@ export function pesanErrorImport(pesan: string | undefined): {
     case "TIDAK_LOGIN":
       return { jenis: "lain", teks: "Sesi login berakhir. Muat ulang halaman lalu masuk lagi." };
     default:
+      if (pesanIzin(pesan)) return { jenis: "lain", teks: pesanIzin(pesan)! };
       return {
         jenis: "lain",
         teks: `Gagal menyimpan: ${pesan || "kesalahan tidak diketahui"}. Tidak ada data yang tersimpan.`,

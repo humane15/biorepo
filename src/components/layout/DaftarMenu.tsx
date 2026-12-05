@@ -2,21 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MENU, menuAktif } from "./menu";
+import type { Peran } from "@/types/database";
+import { menuAktif, menuUntuk } from "./menu";
 
-export function DaftarMenu({ saatPilih }: { saatPilih?: () => void }) {
+export function DaftarMenu({ peran }: { peran: Peran }) {
   const pathname = usePathname();
 
   return (
     <nav aria-label="Menu utama">
       <ul className="space-y-0.5">
-        {MENU.map(({ href, label, ikon: Ikon }) => {
+        {menuUntuk(peran).map(({ href, label, ikon: Ikon }) => {
           const aktif = menuAktif(href, pathname);
           return (
             <li key={href}>
               <Link
                 href={href}
-                onClick={saatPilih}
                 aria-current={aktif ? "page" : undefined}
                 className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] transition-colors ${
                   aktif

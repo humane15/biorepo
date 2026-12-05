@@ -5,6 +5,7 @@ import {
   InfoPengguna,
   InfoPenggunaMemuat,
 } from "@/components/layout/InfoPengguna";
+import { MenuPeran } from "@/components/layout/MenuPeran";
 import { Sidebar } from "@/components/layout/Sidebar";
 
 export default function LayoutAplikasi({ children }: LayoutProps<"/">) {
@@ -17,9 +18,10 @@ export default function LayoutAplikasi({ children }: LayoutProps<"/">) {
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar bawah={infoPengguna} />
+      <Sidebar menu={<MenuPeran />} bawah={infoPengguna} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header
+          menu={<MenuPeran />}
           menuBawah={infoPengguna}
           kanan={
             <Suspense fallback={<span className="size-9 rounded-full bg-white/10" />}>

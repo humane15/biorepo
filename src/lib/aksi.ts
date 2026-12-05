@@ -2,6 +2,7 @@
  * Aturan aksi tabung. HARUS sama dengan fungsi aksi_tabung / pindah_tabung
  * di supabase/migrations/20261206000005_peta.sql (database tetap yang memutuskan).
  */
+import { pesanIzin } from "@/lib/peran";
 import type { AksiMutasi, Peran, StatusTabung } from "@/types/database";
 
 /** Aksi yang bisa dipilih petugas dari panel detail. */
@@ -87,7 +88,14 @@ export function pesanErrorAksi(pesan: string | undefined): string {
       return "Data tidak ditemukan atau sudah berubah. Muat ulang halaman.";
     case "TIDAK_LOGIN":
       return "Sesi login berakhir. Muat ulang halaman lalu masuk lagi.";
+    case "ADMIN_TERAKHIR":
+      return "Harus ada minimal satu admin. Jadikan pengguna lain admin lebih dulu.";
+    case "PERAN_TIDAK_VALID":
+      return "Peran tidak dikenal.";
+    case "NAMA_WAJIB":
+      return "Nama wajib diisi.";
     default:
+      if (pesanIzin(pesan)) return pesanIzin(pesan)!;
       if (/fetch|network/i.test(pesan ?? "")) {
         return "Tidak dapat terhubung ke server. Periksa koneksi internet lalu coba lagi.";
       }
