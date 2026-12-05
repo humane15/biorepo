@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Settings } from "lucide-react";
 import { GridWell } from "@/components/GridWell";
 import { Logo } from "@/components/Logo";
+import { LogoBlkm } from "@/components/LogoBlkm";
 import { supabaseEnv } from "@/env";
 import { LoginForm } from "./LoginForm";
 
@@ -26,7 +27,7 @@ export default function HalamanLogin() {
           </p>
           <GridWell terisi={38} className="mt-10 hidden w-full max-w-xs sm:block xl:max-w-sm" />
         </div>
-        <p className="hidden text-sm text-es-samar lg:block">Labkesmas Banda Aceh</p>
+        <LogoBlkm className="h-9 w-auto sm:h-10" prioritas />
       </section>
 
       {/* Sisi kanan: formulir */}

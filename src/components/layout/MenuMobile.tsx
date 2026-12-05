@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/Logo";
+import { LogoBlkm } from "@/components/LogoBlkm";
 
 /** Tombol menu + laci samping untuk tablet dan layar kecil. */
 export function MenuMobile({ menu, bawah }: { menu: ReactNode; bawah: ReactNode }) {
@@ -53,6 +54,9 @@ export function MenuMobile({ menu, bawah }: { menu: ReactNode; bawah: ReactNode 
               onClick={(e) => (e.target as HTMLElement).closest("a") && setBuka(false)}
             >
               {menu}
+            </div>
+            <div className="px-5 pb-4">
+              <LogoBlkm className="h-7 w-auto" />
             </div>
             <div className="border-t border-garis px-4 py-4">{bawah}</div>
           </aside>
