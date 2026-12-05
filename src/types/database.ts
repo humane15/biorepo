@@ -303,6 +303,8 @@ export type Database = {
       };
       ringkasan_freezer: { Args: never; Returns: Json };
       kosongkan_well_lama: { Args: { p_id: number; p_catatan: string }; Returns: Json };
+      statistik_dashboard: { Args: { p_tahun: number }; Returns: Json };
+      laporan_sampel: { Args: { p_tahun: number; p_penyakit?: string | null }; Returns: Json };
     };
     Enums: {
       jenis_tabung: JenisTabung;

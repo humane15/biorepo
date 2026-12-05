@@ -10,7 +10,7 @@ const GAYA: Record<KeadaanWell, string> = {
   menunggu: "bg-st-menunggu",
   tersimpan: "bg-st-tersimpan",
   dipinjam: "bg-st-dipinjam",
-  lama: "bg-st-tersimpan/40",
+  lama: "bg-st-lama",
 };
 
 const LABEL_KEADAAN: Record<KeadaanWell, string> = {
@@ -114,7 +114,7 @@ function Legenda() {
     ["border border-garis-kuat", "Kosong"],
     ["bg-st-menunggu", "Menunggu"],
     ["bg-st-tersimpan", "Tersimpan"],
-    ["bg-st-tersimpan/40", "Data lama"],
+    ["bg-st-lama", "Data lama"],
     ["bg-st-dipinjam", "Dipinjam"],
   ];
   return (

@@ -29,7 +29,7 @@ import {
 import { createClient } from "@/lib/supabase/client";
 import { DialogKonfirmasi } from "@/components/DialogKonfirmasi";
 import { GridBox } from "./GridBox";
-import { KartuRingkasan } from "./KartuRingkasan";
+import { KartuRingkasan } from "@/components/KartuRingkasan";
 import { PanelDetail } from "./PanelDetail";
 import { PanelStruktur } from "./PanelStruktur";
 import { kunciBox, type PropsPeta, type Ringkasan } from "./tipe";

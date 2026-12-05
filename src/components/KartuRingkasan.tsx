@@ -1,4 +1,4 @@
-import type { Ringkasan } from "./tipe";
+import type { Ringkasan } from "@/app/(app)/peta/_komponen/tipe";
 
 const angka = (n: number) => n.toLocaleString("id-ID");
 

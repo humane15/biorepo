@@ -74,3 +74,16 @@ Pemeriksaan:
 ```sql
 select aksi, count(*) from v_audit group by aksi;
 ```
+
+## Tahap 5
+
+| File | Isi |
+|---|---|
+| `20261206000007_laporan.sql` | `statistik_dashboard` (per penyakit, per bulan, tahun tersedia) dan `laporan_sampel` (data ekspor Excel) |
+
+Pemeriksaan:
+
+```sql
+select statistik_dashboard(2026)->'tahun_tersedia';
+select jsonb_array_length(laporan_sampel(2026, null));
+```
