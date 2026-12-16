@@ -93,7 +93,7 @@ export function InputHariIni({ idSaya, versi, dicentang, saatCentang }: Props) {
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-semibold text-teks">
+        <h2>
           Input Anda hari ini {data && <span className="font-normal text-teks-redup">({data.total} sampel)</span>}
         </h2>
         <button type="button" onClick={cetak} disabled={dicentang.size === 0} className={tombolKedua}>
@@ -129,7 +129,7 @@ export function InputHariIni({ idSaya, versi, dicentang, saatCentang }: Props) {
                       checked={semua}
                       onChange={(e) => ubahCentang(baris.map((b) => b.id), e.target.checked)}
                       aria-label="Pilih semua untuk cetak label"
-                      className="size-4 accent-accent"
+                      className="size-4"
                     />
                   </th>
                   <th className="px-4 py-2.5 font-normal">Sampel</th>
@@ -148,7 +148,7 @@ export function InputHariIni({ idSaya, versi, dicentang, saatCentang }: Props) {
                         checked={dicentang.has(b.id)}
                         onChange={(e) => ubahCentang([b.id], e.target.checked)}
                         aria-label={`Cetak label sampel ${b.no_sampel}`}
-                        className="size-4 accent-accent"
+                        className="size-4"
                       />
                     </td>
                     <td className="px-4 py-2.5 text-teks">

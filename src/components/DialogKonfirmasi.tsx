@@ -54,10 +54,10 @@ export function DialogKonfirmasi(p: Props) {
       // Strict Mode menutup lalu langsung membuka lagi; itu bukan penutupan oleh pengguna.
       onClose={() => !ref.current?.open && p.saatTutup()}
       onCancel={(e) => proses && e.preventDefault()}
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-garis-kuat bg-permukaan p-0 text-teks backdrop:bg-navy/60"
+      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-3xl permukaan-awan p-0 shadow-2xl backdrop:bg-tinta/60"
     >
-      <form onSubmit={kirim} className="space-y-5 p-6">
-        <h2 className="text-lg font-semibold">{p.judul}</h2>
+      <form onSubmit={kirim} className="space-y-5 p-6 sm:p-7">
+        <h2>{p.judul}</h2>
         <div className="text-sm text-teks-redup">{p.isi}</div>
 
         <div className="space-y-2">
@@ -71,7 +71,7 @@ export function DialogKonfirmasi(p: Props) {
             rows={3}
             autoFocus
             required={p.catatanWajib}
-            className="w-full rounded-lg border border-garis-kuat bg-permukaan px-3.5 py-2.5 text-teks outline-none placeholder:text-teks-redup focus:border-accent"
+            className="w-full rounded-xl border-2 border-garis-kuat bg-permukaan px-3.5 py-2.5 text-teks outline-none placeholder:text-teks-redup focus:border-merah"
           />
           <p className="text-xs text-teks-redup">{p.petunjukCatatan}</p>
         </div>

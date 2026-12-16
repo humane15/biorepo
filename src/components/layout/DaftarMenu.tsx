@@ -21,16 +21,16 @@ export function MenuTanpaAlamat({ peran, pathname = null }: { peran: Peran; path
               <Link
                 href={href}
                 aria-current={aktif ? "page" : undefined}
-                className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] transition-colors ${
+                className={`group flex items-center gap-3 rounded-full px-4 py-2.5 text-[15px] transition-colors ${
                   aktif
-                    ? "bg-sorot font-medium text-teks"
-                    : "text-teks-redup hover:bg-sorot hover:text-teks"
+                    ? "bg-awan font-semibold text-tinta"
+                    : "font-medium text-teks hover:bg-sorot"
                 }`}
               >
                 <Ikon className="size-[18px] shrink-0" aria-hidden />
                 <span className="flex-1">{label}</span>
                 {/* Penanda aktif: satu "well" menyala */}
-                {aktif && <span className="size-2 rounded-full bg-accent" aria-hidden />}
+                {aktif && <span className="size-2 rounded-full bg-merah" aria-hidden />}
               </Link>
             </li>
           );

@@ -24,7 +24,7 @@ function Baris({ label, children }: { label: string; children: React.ReactNode }
   return (
     <div className="flex justify-between gap-4 py-2">
       <dt className="text-teks-redup">{label}</dt>
-      <dd className="text-right text-teks">{children}</dd>
+      <dd className="text-right font-semibold text-teks">{children}</dd>
     </div>
   );
 }
@@ -34,7 +34,7 @@ const AKSI_UTAMA: AksiPetugas[] = ["SIMPAN", "PINJAM", "KEMBALI"];
 export function PanelDetail({ kode, sel, peran, idSaya, lokasiSeharusnya, saatAksi, saatKosongkan }: Props) {
   if (!sel || !kode) {
     return (
-      <div className="rounded-xl border border-dashed border-garis-kuat p-5 text-sm text-teks-redup">
+      <div className="text-sm text-teks-redup">
         Pilih well untuk melihat isinya. Anda juga bisa mencari nomor sampel atau scan barcode label di
         kotak pencarian atas.
       </div>
@@ -43,7 +43,7 @@ export function PanelDetail({ kode, sel, peran, idSaya, lokasiSeharusnya, saatAk
 
   const judul = (
     <div className="flex items-baseline justify-between gap-3">
-      <h2 className="font-mono text-lg font-medium text-teks">{kode}</h2>
+      <h2 className="font-mono text-lg tracking-normal">{kode}</h2>
       <span className="text-sm text-teks-redup">Well {String(sel.well).padStart(2, "0")}</span>
     </div>
   );
@@ -53,7 +53,7 @@ export function PanelDetail({ kode, sel, peran, idSaya, lokasiSeharusnya, saatAk
     const aksi = aksiTersedia(t.status, peran);
     const peringatan = perluPeringatan(t.beku_cair);
     return (
-      <div className="space-y-4 rounded-xl border border-garis p-5">
+      <div className="space-y-4">
         {judul}
         <dl className="divide-y divide-garis text-sm">
           <Baris label="Nomor sampel">
@@ -76,7 +76,7 @@ export function PanelDetail({ kode, sel, peran, idSaya, lokasiSeharusnya, saatAk
         </dl>
 
         {t.perlu_pindah && (
-          <p className="flex items-start gap-2 rounded-lg bg-bahaya/10 px-3 py-2.5 text-sm text-bahaya">
+          <p className="flex items-start gap-2 rounded-xl border-2 border-merah px-3 py-2.5 text-sm font-medium text-bahaya">
             <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
             <span>
               Rak ini bukan untuk {t.penyakit}.{" "}
@@ -86,7 +86,7 @@ export function PanelDetail({ kode, sel, peran, idSaya, lokasiSeharusnya, saatAk
         )}
 
         {peringatan && (
-          <p className="flex items-start gap-2 rounded-lg bg-bahaya/10 px-3 py-2.5 text-sm text-bahaya">
+          <p className="flex items-start gap-2 rounded-xl border-2 border-merah px-3 py-2.5 text-sm font-medium text-bahaya">
             <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
             Sudah {t.beku_cair} kali beku-cair. Pertimbangkan kualitas sampel sebelum dipinjam lagi.
           </p>
@@ -130,7 +130,7 @@ export function PanelDetail({ kode, sel, peran, idSaya, lokasiSeharusnya, saatAk
   if (sel.wellLama) {
     const w = sel.wellLama;
     return (
-      <div className="space-y-4 rounded-xl border border-garis p-5">
+      <div className="space-y-4">
         {judul}
         <dl className="divide-y divide-garis text-sm">
           <Baris label="Status">Tersimpan (data lama)</Baris>
@@ -151,7 +151,7 @@ export function PanelDetail({ kode, sel, peran, idSaya, lokasiSeharusnya, saatAk
   }
 
   return (
-    <div className="space-y-2 rounded-xl border border-garis p-5">
+    <div className="space-y-2">
       {judul}
       <p className="text-sm text-teks-redup">Well ini kosong.</p>
     </div>

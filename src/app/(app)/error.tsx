@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertTriangle } from "lucide-react";
+import { lembar, tombolUtama } from "@/components/ui";
 
 export default function ErrorAplikasi({
   error,
@@ -10,11 +11,11 @@ export default function ErrorAplikasi({
   reset: () => void;
 }) {
   return (
-    <div className="max-w-lg rounded-xl border border-bahaya/30 bg-permukaan p-6">
+    <div className={`${lembar} max-w-lg`}>
       <div className="flex items-start gap-3">
         <AlertTriangle className="mt-0.5 size-5 shrink-0 text-bahaya" aria-hidden />
         <div>
-          <h1 className="font-semibold text-teks">Halaman gagal dimuat</h1>
+          <h1 className="text-lg">Halaman gagal dimuat</h1>
           <p className="mt-2 text-sm text-teks-redup">
             Muat ulang halaman ini. Jika masalah berulang, laporkan ke admin beserta kode di
             bawah.
@@ -25,7 +26,7 @@ export default function ErrorAplikasi({
           <button
             type="button"
             onClick={reset}
-            className="mt-5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-navy hover:bg-accent-hover"
+            className={`${tombolUtama} mt-5`}
           >
             Muat ulang
           </button>

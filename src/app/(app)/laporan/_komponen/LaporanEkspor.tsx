@@ -25,7 +25,7 @@ type Props = {
 
 const angka = (n: number) => n.toLocaleString("id-ID");
 const gayaPilih =
-  "mt-1 w-full rounded-lg border border-garis-kuat bg-permukaan px-3 py-2 text-sm text-teks outline-none focus:border-accent";
+  "mt-1 w-full rounded-xl border-2 border-garis-kuat bg-permukaan px-3 py-2 text-sm text-teks outline-none focus:border-merah";
 const URUTAN_STATUS: StatusTabung[] = ["TERSIMPAN", "MENUNGGU", "DIPINJAM", "DIDISTRIBUSI", "DIMUSNAHKAN"];
 
 export function LaporanEkspor({ penyakit, tahunTersedia, tahunAwal }: Props) {
@@ -173,7 +173,7 @@ export function LaporanEkspor({ penyakit, tahunTersedia, tahunAwal }: Props) {
         return (
           <section key={sh.kode} className="space-y-3">
             <div>
-              <h2 className="font-semibold text-teks">
+              <h2>
                 Sheet {sh.nama}{" "}
                 <span className="font-normal text-teks-redup">
                   ({angka(sh.sampel.length)} sampel, {angka(jumlahTabung)} tabung)
@@ -185,7 +185,7 @@ export function LaporanEkspor({ penyakit, tahunTersedia, tahunAwal }: Props) {
                   .join(", ")}
               </p>
             </div>
-            <div className="overflow-x-auto rounded-xl border border-garis">
+            <div className="relative overflow-x-auto rounded-xl border border-garis">
               <table className="w-full min-w-[1100px] text-left text-xs">
                 <thead className="text-teks-redup">
                   <tr className="border-b border-garis">

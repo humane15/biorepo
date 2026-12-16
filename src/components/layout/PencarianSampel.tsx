@@ -117,12 +117,12 @@ export function PencarianSampel() {
   }
 
   return (
-    <div ref={kotak} className="relative w-full max-w-md">
+    <div ref={kotak} className="relative w-full max-w-xl">
       <form onSubmit={cari} role="search">
         <label htmlFor="cari-sampel" className="sr-only">
           Cari nomor sampel, kode lokasi, atau scan barcode
         </label>
-        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-teks-redup" aria-hidden />
+        <Search className="pointer-events-none absolute left-4.5 top-1/2 size-4 -translate-y-1/2 text-teks-redup" aria-hidden />
         <input
           ref={input}
           id="cari-sampel"
@@ -137,15 +137,15 @@ export function PencarianSampel() {
           autoComplete="off"
           spellCheck={false}
           placeholder="Cari nomor sampel, kode lokasi, atau scan barcode"
-          className="w-full rounded-lg border border-garis-kuat bg-permukaan py-2 pl-9 pr-9 text-sm text-teks outline-none placeholder:text-teks-redup focus:border-accent"
+          className="w-full rounded-full border-2 border-transparent bg-awan py-2.5 pl-11 pr-11 text-[15px] text-teks outline-none placeholder:text-langit-tua focus:border-merah"
         />
-        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-teks-redup" aria-hidden>
+        <span className="pointer-events-none absolute right-4.5 top-1/2 -translate-y-1/2 text-teks-redup" aria-hidden>
           {proses ? <Loader2 className="size-4 animate-spin" /> : <ScanLine className="size-4" />}
         </span>
       </form>
 
       {(hasil || pesan) && (
-        <div className="absolute inset-x-0 top-full z-40 mt-2 max-h-80 overflow-y-auto rounded-xl border border-garis-kuat bg-permukaan p-1.5 shadow-2xl">
+        <div className="absolute inset-x-0 top-full z-40 mt-2 max-h-80 overflow-y-auto rounded-2xl permukaan-awan p-1.5 shadow-2xl">
           {pesan && <p className="px-3 py-2.5 text-sm text-teks-redup">{pesan}</p>}
           {hasil && (
             <ul>

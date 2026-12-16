@@ -10,7 +10,7 @@ export function GrafikBulan({ data, tahun }: { data: TitikBulan[]; tahun: number
 
   return (
     <figure>
-      <div className="grid grid-cols-[2.5rem_1fr] gap-2">
+      <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2">
         {/* Sumbu Y */}
         <div className="relative h-48 text-right text-xs tabular-nums text-teks-redup" aria-hidden>
           {garis.map((g) => (
@@ -33,13 +33,13 @@ export function GrafikBulan({ data, tahun }: { data: TitikBulan[]; tahun: number
               <div key={d.label} className="group relative flex h-full flex-1 items-end justify-center">
                 {d.jumlah_tabung > 0 && (
                   <span
-                    className="w-[70%] max-w-8 rounded-t bg-main transition-opacity group-hover:opacity-80"
+                    className="w-[70%] max-w-8 rounded-t bg-langit transition-opacity group-hover:opacity-80"
                     style={{ height: `${(d.jumlah_tabung / atas) * 100}%`, minHeight: 2 }}
                   />
                 )}
                 <div
                   role="tooltip"
-                  className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-lg border border-garis-kuat bg-permukaan px-3 py-2 text-xs shadow-xl group-hover:block"
+                  className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-xl border-2 border-garis-kuat bg-permukaan px-3 py-2 text-xs shadow-xl group-hover:block"
                 >
                   <p className="font-medium text-teks">
                     {d.label} {d.bulan ? tahun : ""}
@@ -58,7 +58,7 @@ export function GrafikBulan({ data, tahun }: { data: TitikBulan[]; tahun: number
           )}
         </div>
         <div />
-        <div className="flex gap-[2px] text-center text-xs text-teks-redup" aria-hidden>
+        <div className="flex gap-[2px] text-center text-[0.625rem] text-teks-redup sm:text-xs" aria-hidden>
           {data.map((d) => (
             <span key={d.label} className="flex-1 truncate">
               {d.label}

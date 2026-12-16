@@ -22,7 +22,7 @@ export function HasilImport({
   return (
     <div className="space-y-6">
       <div className="flex items-start gap-3">
-        <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-accent" aria-hidden />
+        <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-merah" aria-hidden />
         <div>
           <h2 className="text-lg font-semibold text-teks">
             {jumlahSampel.toLocaleString("id-ID")} sampel tersimpan

@@ -6,11 +6,11 @@ import { STRUKTUR } from "@/lib/lokasi";
 import { perluPeringatan, type KeadaanWell, type SelWell } from "@/lib/peta";
 
 const GAYA: Record<KeadaanWell, string> = {
-  kosong: "border border-garis-kuat",
-  menunggu: "bg-st-menunggu",
-  tersimpan: "bg-st-tersimpan",
-  dipinjam: "bg-st-dipinjam",
-  lama: "bg-st-lama",
+  kosong: "",
+  menunggu: "titik-menunggu",
+  tersimpan: "titik-tersimpan",
+  dipinjam: "titik-dipinjam",
+  lama: "titik-lama",
 };
 
 const LABEL_KEADAAN: Record<KeadaanWell, string> = {
@@ -61,9 +61,9 @@ export function GridBox({ judul, sel, dipilih, modePindah, saatPilih }: Props) {
 
   return (
     <div>
-      <h2 className="font-semibold text-teks">{judul}</h2>
+      <h2>{judul}</h2>
       <div
-        className="mt-4 grid aspect-square w-full max-w-[34rem] grid-cols-9 gap-[2.2%] rounded-2xl border border-garis p-[3.5%]"
+        className="mt-4 -ml-[1%] grid aspect-square w-full max-w-[34rem] grid-cols-9 gap-[0.6%]"
         aria-label={`${judul}, 81 well`}
         aria-busy={!sel}
       >
@@ -88,23 +88,18 @@ export function GridBox({ judul, sel, dipilih, modePindah, saatPilih }: Props) {
                 aria-label={labelWell(s)}
                 aria-pressed={aktif}
                 title={labelWell(s)}
-                className={`relative flex aspect-square items-center justify-center rounded-full transition-transform ${
-                  sel ? GAYA[s.keadaan] : "animate-pulse bg-sorot"
-                } ${
-                  aktif
-                    ? "ring-2 ring-accent ring-offset-2 ring-offset-permukaan"
-                    : s.tabung?.perlu_pindah
-                      ? "ring-2 ring-bahaya"
-                      : ""
-                } ${
-                  asal ? "outline-2 outline-offset-2 outline-dashed outline-teks" : ""
-                } ${modePindah && s.keadaan !== "kosong" ? "opacity-30" : ""} ${
-                  modePindah?.rakBoleh && s.keadaan === "kosong" ? "hover:border-accent hover:bg-accent-soft" : ""
-                } enabled:hover:scale-110 disabled:cursor-not-allowed`}
+                className={`rounded-lg p-[13%] transition-colors enabled:hover:bg-sorot disabled:cursor-not-allowed ${
+                  aktif ? "bg-sorot ring-[2.5px] ring-tinta ring-inset" : ""
+                } ${asal ? "outline-2 -outline-offset-2 outline-dashed outline-tinta" : ""} ${
+                  modePindah && s.keadaan !== "kosong" ? "opacity-30" : ""
+                } ${modePindah?.rakBoleh && s.keadaan === "kosong" ? "bg-sorot hover:bg-merah/20!" : ""}`}
               >
-                {peringatan && (
-                  <span className="size-[34%] rounded-full bg-navy ring-1 ring-white" aria-hidden />
-                )}
+                <span
+                  className={`titik text-[1.1rem] ${sel ? GAYA[s.keadaan] : "animate-pulse bg-sorot"} ${
+                    peringatan ? "titik-beku-cair" : ""
+                  } ${s.tabung?.perlu_pindah ? "titik-salah-rak" : ""}`}
+                  aria-hidden
+                />
               </button>
             );
           },
@@ -117,30 +112,22 @@ export function GridBox({ judul, sel, dipilih, modePindah, saatPilih }: Props) {
 
 function Legenda() {
   const item: [string, string][] = [
-    ["border border-garis-kuat", "Kosong"],
-    ["bg-st-menunggu", "Menunggu"],
-    ["bg-st-tersimpan", "Tersimpan"],
-    ["bg-st-lama", "Data lama"],
-    ["bg-st-dipinjam", "Dipinjam"],
+    ["", "Kosong"],
+    ["titik-tersimpan", "Tersimpan"],
+    ["titik-lama", "Data lama"],
+    ["titik-menunggu", "Menunggu"],
+    ["titik-dipinjam", "Dipinjam"],
+    ["titik-tersimpan titik-beku-cair", "Beku-cair 3× atau lebih"],
+    ["titik-tersimpan titik-salah-rak", "Perlu dipindah (salah rak)"],
   ];
   return (
-    <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-teks-redup">
+    <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
       {item.map(([gaya, label]) => (
         <li key={label} className="flex items-center gap-2">
-          <span className={`size-3.5 rounded-full ${gaya}`} aria-hidden />
+          <span className={`titik w-4 text-[0.75rem] ${gaya}`} aria-hidden />
           {label}
         </li>
       ))}
-      <li className="flex items-center gap-2">
-        <span className="flex size-3.5 items-center justify-center rounded-full bg-st-tersimpan" aria-hidden>
-          <span className="size-1.5 rounded-full bg-navy ring-1 ring-white" />
-        </span>
-        Beku-cair 3× atau lebih
-      </li>
-      <li className="flex items-center gap-2">
-        <span className="size-3.5 rounded-full bg-st-tersimpan ring-2 ring-bahaya" aria-hidden />
-        Perlu dipindah (salah rak)
-      </li>
     </ul>
   );
 }

@@ -52,11 +52,11 @@ function DialogUbah({ p, idSaya, saatTutup }: { p: BarisPengguna; idSaya: string
     <dialog
       ref={ref}
       onClose={() => saatTutup()}
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-garis-kuat bg-permukaan p-0 text-teks backdrop:bg-navy/60"
+      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-3xl permukaan-awan p-0 shadow-2xl backdrop:bg-tinta/60"
     >
       <form onSubmit={kirim} className="space-y-5 p-6">
         <div>
-          <h2 className="text-lg font-semibold">Ubah pengguna</h2>
+          <h2>Ubah pengguna</h2>
           <p className="mt-1 text-sm text-teks-redup">{p.email}</p>
         </div>
         <label className="block text-sm text-teks">
@@ -66,20 +66,20 @@ function DialogUbah({ p, idSaya, saatTutup }: { p: BarisPengguna; idSaya: string
             onChange={(e) => setNama(e.target.value)}
             required
             maxLength={100}
-            className="mt-1.5 w-full rounded-lg border border-garis-kuat bg-permukaan px-3.5 py-2.5 text-teks outline-none focus:border-accent"
+            className="mt-1.5 w-full rounded-xl border-2 border-garis-kuat bg-permukaan px-3.5 py-2.5 text-teks outline-none focus:border-merah"
           />
         </label>
         <fieldset className="space-y-2">
           <legend className="text-sm text-teks">Peran</legend>
           {PERAN.map((r) => (
-            <label key={r} className="flex cursor-pointer items-start gap-3 rounded-lg border border-garis px-3.5 py-2.5 has-[:checked]:border-accent">
+            <label key={r} className="flex cursor-pointer items-start gap-3 rounded-lg border border-garis px-3.5 py-2.5 has-[:checked]:border-merah">
               <input
                 type="radio"
                 name="peran"
                 value={r}
                 checked={peran === r}
                 onChange={() => setPeran(r)}
-                className="mt-1 accent-accent"
+                className="mt-1"
               />
               <span>
                 <span className="block text-sm text-teks">{LABEL_PERAN[r]}</span>
@@ -121,11 +121,11 @@ export function TabelPengguna({ pengguna, idSaya }: { pengguna: BarisPengguna[];
     <div className="space-y-4">
       {pesan && (
         <p role="status" className="flex items-start gap-2 text-sm text-teks">
-          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-merah" aria-hidden />
           {pesan}
         </p>
       )}
-      <div className="overflow-x-auto rounded-xl border border-garis">
+      <div className="relative overflow-x-auto rounded-xl border border-garis">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="text-teks-redup">
             <tr className="border-b border-garis">

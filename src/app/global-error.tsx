@@ -1,5 +1,6 @@
 "use client";
 
+import { tombolUtama } from "@/components/ui";
 import "./globals.css";
 
 /** Cadangan terakhir bila layout utama gagal; menggantikan seluruh halaman. */
@@ -12,9 +13,9 @@ export default function ErrorGlobal({
 }) {
   return (
     <html lang="id">
-      <body className="flex min-h-screen items-center justify-center bg-bg px-6 font-sans text-teks">
+      <body className="flex min-h-screen items-center justify-center px-6 font-sans text-teks">
         <div className="max-w-md text-center">
-          <h1 className="text-xl font-semibold">SIGAP-BIO gagal dimuat</h1>
+          <h1 className="judul-halaman">SIGAP-BIO gagal dimuat</h1>
           <p className="mt-2 text-teks-redup">
             Periksa koneksi internet lalu muat ulang. Jika masalah berulang, hubungi admin.
           </p>
@@ -24,7 +25,7 @@ export default function ErrorGlobal({
           <button
             type="button"
             onClick={reset}
-            className="mt-6 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-navy"
+            className={`${tombolUtama} mt-6`}
           >
             Muat ulang
           </button>

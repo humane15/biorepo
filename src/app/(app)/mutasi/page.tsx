@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Halaman } from "@/components/Halaman";
 import { TanpaAkses } from "@/components/TanpaAkses";
 import { ambilPengguna } from "@/lib/auth";
 import { bolehMutasi } from "@/lib/peran";
@@ -15,17 +16,19 @@ async function MuatMutasi() {
 
 export default function HalamanMutasi() {
   return (
-    <div className="max-w-5xl space-y-8">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-teks sm:text-3xl">Mutasi tabung</h1>
-        <p className="mt-2 max-w-2xl text-teks-redup">
-          Kumpulkan beberapa tabung sekaligus, lalu jalankan satu aksi untuk semuanya. Tabung yang
-          statusnya tidak sesuai otomatis dilewati.
-        </p>
-      </div>
+    <Halaman
+      judul="Mutasi tabung"
+      keterangan={
+        <>
+          Kumpulkan beberapa tabung sekaligus, lalu jalankan satu aksi untuk semuanya. Tabung yang statusnya
+          tidak sesuai otomatis dilewati.
+        </>
+      }
+      lebar="max-w-5xl"
+    >
       <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-sorot" />}>
         <MuatMutasi />
       </Suspense>
-    </div>
+    </Halaman>
   );
 }

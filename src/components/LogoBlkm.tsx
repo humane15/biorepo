@@ -3,7 +3,7 @@ import logo from "@/assets/logo-blkm.png";
 
 /**
  * Logo resmi Kemenkes Labkesmas Banda Aceh (sumber: docs/BLKM Aceh Warna.png).
- * Warna asli dipertahankan; latarnya transparan dan terbaca di latar putih dan Navy (di atas Cornflower beri latar putih).
+ * Warna asli dipertahankan; latarnya transparan dan terbaca di atas putih; di atas Sky Blue beri latar putih.
  */
 export function LogoBlkm({ className = "h-8 w-auto", prioritas = false }: { className?: string; prioritas?: boolean }) {
   return (

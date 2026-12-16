@@ -34,9 +34,9 @@ export function MenuMobile({ menu, bawah }: { menu: ReactNode; bawah: ReactNode 
             type="button"
             aria-label="Tutup menu"
             onClick={() => setBuka(false)}
-            className="absolute inset-0 bg-navy/60"
+            className="absolute inset-0 bg-tinta/60"
           />
-          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-garis permukaan-navy">
+          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col permukaan-langit">
             <div className="flex h-16 items-center justify-between px-5">
               <Logo />
               <button
@@ -56,9 +56,9 @@ export function MenuMobile({ menu, bawah }: { menu: ReactNode; bawah: ReactNode 
               {menu}
             </div>
             <div className="px-5 pb-4">
-              <LogoBlkm className="h-7 w-auto" />
+              <LogoBlkm className="h-11 w-auto rounded-xl bg-awan px-3 py-2" />
             </div>
-            <div className="border-t border-garis px-4 py-4">{bawah}</div>
+            <div className="px-5 pb-5">{bawah}</div>
           </aside>
         </div>
       )}

@@ -162,7 +162,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
               autoComplete="off"
               spellCheck={false}
               placeholder="Scan barcode, kode lokasi, atau nomor sampel, lalu Enter"
-              className="w-full rounded-lg border border-garis-kuat bg-permukaan py-2.5 pl-9 pr-3 text-teks outline-none placeholder:text-teks-redup focus:border-accent"
+              className="w-full rounded-xl border-2 border-garis-kuat bg-permukaan py-2.5 pl-9 pr-3 text-teks outline-none placeholder:text-teks-redup focus:border-merah"
             />
           </div>
           <button type="submit" disabled={memuat || !kodeScan.trim()} className={tombolKedua}>
@@ -189,7 +189,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
               value={tempel}
               onChange={(e) => setTempel(e.target.value)}
               rows={5}
-              className="w-full rounded-lg border border-garis-kuat bg-permukaan px-3.5 py-2.5 font-mono text-sm text-teks outline-none focus:border-accent"
+              className="w-full rounded-xl border-2 border-garis-kuat bg-permukaan px-3.5 py-2.5 font-mono text-sm text-teks outline-none focus:border-merah"
             />
             <button
               type="button"
@@ -207,7 +207,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
         )}
 
         {tidakDitemukan.length > 0 && (
-          <div className="flex max-w-xl items-start justify-between gap-3 rounded-lg border border-garis-kuat px-3.5 py-3 text-sm">
+          <div className="flex max-w-xl items-start justify-between gap-3 rounded-xl border-2 border-garis-kuat px-3.5 py-3 text-sm">
             <p className="text-teks-redup">
               Tidak ditemukan atau well kosong/data lama:{" "}
               <span className="font-mono text-teks">{tidakDitemukan.join(", ")}</span>
@@ -235,7 +235,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
           {/* Aksi */}
           {bolehAksi.length > 0 && peran !== "viewer" && (
             <section className="space-y-3">
-              <h2 className="font-semibold text-teks">Aksi untuk daftar ini</h2>
+              <h2>Aksi untuk daftar ini</h2>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Pilih aksi">
                 {bolehAksi.map((a) => (
                   <button
@@ -246,8 +246,8 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
                       setAksi(a);
                       setPesan(null);
                     }}
-                    className={`rounded-lg px-3.5 py-2 text-sm transition-colors ${
-                      aksi === a ? "bg-accent font-semibold text-navy" : "border border-garis-kuat text-teks-redup hover:text-teks"
+                    className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                      aksi === a ? "text-teks ring-2 ring-merah ring-inset" : "bg-sorot text-teks hover:bg-langit/25"
                     }`}
                   >
                     {LABEL_AKSI[a]}
@@ -280,7 +280,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
 
           {pesan && (
             <p role="status" className="flex items-start gap-2 text-sm text-teks">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-merah" aria-hidden />
               {pesan}
             </p>
           )}
@@ -288,7 +288,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
           {/* Daftar */}
           <section>
             <div className="mb-3 flex items-baseline justify-between gap-3">
-              <h2 className="font-semibold text-teks">
+              <h2>
                 Daftar tabung <span className="font-normal text-teks-redup">({angka(daftar.length)})</span>
               </h2>
               <button
@@ -303,7 +303,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
                 Kosongkan daftar
               </button>
             </div>
-            <div className="max-h-[32rem] overflow-auto rounded-xl border border-garis">
+            <div className="relative max-h-[32rem] overflow-auto rounded-xl border border-garis">
               <table className="w-full min-w-[720px] text-left text-sm">
                 <thead className="sticky top-0 z-10 bg-permukaan text-teks-redup">
                   <tr className="border-b border-garis">

@@ -10,7 +10,7 @@ export async function InfoPengguna() {
   return (
     <div className="flex items-center gap-3">
       <span
-        className="flex size-9 shrink-0 items-center justify-center rounded-full border border-garis-kuat text-sm font-medium text-teks"
+        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-awan text-sm font-semibold text-tinta"
         aria-hidden
       >
         {inisial(pengguna.nama)}
@@ -50,7 +50,7 @@ export async function AvatarHeader() {
   return (
     <span
       title={`${pengguna.nama} (${LABEL_PERAN[pengguna.peran]})`}
-      className="flex size-9 items-center justify-center rounded-full border border-garis-kuat text-sm font-medium text-teks"
+      className="flex size-9 items-center justify-center rounded-full bg-awan text-sm font-semibold text-tinta"
     >
       {inisial(pengguna.nama)}
     </span>

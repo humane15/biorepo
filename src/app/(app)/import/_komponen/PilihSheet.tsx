@@ -31,7 +31,7 @@ export function PilihSheet(p: Props) {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-semibold text-teks">Sheet yang diimpor</h2>
+        <h2>Sheet yang diimpor</h2>
         <p className="mt-1 text-sm text-teks-redup">
           File <span className="text-teks">{p.namaFile}</span>. Centang sheet per penyakit saja.
         </p>
@@ -52,7 +52,7 @@ export function PilihSheet(p: Props) {
                     disabled={!s.bisaDiimpor || p.memuat}
                     checked={p.dipilih.has(s.nama)}
                     onChange={(e) => p.saatUbahPilihan(s.nama, e.target.checked)}
-                    className="mt-1 size-4 accent-accent"
+                    className="mt-1 size-4"
                   />
                   <span>
                     <span className="block font-medium text-teks">{s.nama}</span>
@@ -75,7 +75,7 @@ export function PilihSheet(p: Props) {
           value={p.tahun}
           disabled={p.memuat}
           onChange={(e) => p.saatUbahTahun(Number(e.target.value))}
-          className="mt-3 w-full rounded-lg border border-garis-kuat bg-permukaan px-3.5 py-2.5 text-teks outline-none focus:border-accent"
+          className="mt-3 w-full rounded-xl border-2 border-garis-kuat bg-permukaan px-3.5 py-2.5 text-teks outline-none focus:border-merah"
         >
           {pilihanTahun.map((t) => (
             <option key={t} value={t}>

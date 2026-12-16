@@ -2,6 +2,7 @@
 
 import { useRef, useState, type DragEvent } from "react";
 import { FileSpreadsheet, Loader2 } from "lucide-react";
+import { tombolKedua } from "@/components/ui";
 
 export function UnggahFile({
   saatPilih,
@@ -28,8 +29,8 @@ export function UnggahFile({
       }}
       onDragLeave={() => setDiatas(false)}
       onDrop={lepas}
-      className={`flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-14 text-center transition-colors ${
-        diatas ? "border-accent bg-accent-soft" : "border-garis-kuat"
+      className={`flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-14 text-center transition-colors ${
+        diatas ? "border-merah bg-merah/10" : "border-garis-kuat"
       }`}
     >
       {memuat ? (
@@ -47,7 +48,7 @@ export function UnggahFile({
         type="button"
         disabled={memuat}
         onClick={() => input.current?.click()}
-        className="mt-6 inline-flex items-center gap-2 rounded-lg border border-garis-kuat px-4 py-2.5 text-sm font-medium text-teks hover:bg-sorot disabled:opacity-50"
+        className={`${tombolKedua} mt-6`}
       >
         Pilih file
       </button>

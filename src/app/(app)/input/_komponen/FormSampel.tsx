@@ -157,7 +157,7 @@ export function FormSampel({ awal, konteksAwal, penyakit, mode, terkunci = TANPA
   const bulanLain = form.bulan_terima && !(NAMA_BULAN as readonly string[]).includes(form.bulan_terima);
 
   return (
-    <form onSubmit={kirim} noValidate className="space-y-6 rounded-xl border border-garis p-5">
+    <form onSubmit={kirim} noValidate className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1fr)]">
         <label className="text-sm text-teks-redup">
           Tahun
@@ -236,7 +236,7 @@ export function FormSampel({ awal, konteksAwal, penyakit, mode, terkunci = TANPA
       </div>
 
       <div className="space-y-4">
-        <h2 className="font-semibold text-teks">Tabung</h2>
+        <h2>Tabung</h2>
         {terkunci.size > 0 && (
           <p className="text-sm text-teks-redup">
             Tabung yang sudah pernah dipindah, dipinjam, atau dikeluarkan tidak bisa dikoreksi di sini. Gunakan

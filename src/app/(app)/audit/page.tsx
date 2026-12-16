@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Halaman } from "@/components/Halaman";
 import { kotakError, tombolKedua, tombolUtama } from "@/components/ui";
 import {
   bacaFilterAudit,
@@ -28,7 +29,7 @@ const formatWaktu = new Intl.DateTimeFormat("id-ID", {
 const angka = (n: number) => n.toLocaleString("id-ID");
 
 const gayaKolom =
-  "w-full rounded-lg border border-garis-kuat bg-permukaan px-3 py-2 text-sm text-teks outline-none focus:border-accent";
+  "w-full rounded-xl border-2 border-garis-kuat bg-permukaan px-3 py-2 text-sm text-teks outline-none focus:border-merah";
 
 function FormFilter({ f, pengguna }: { f: FilterAudit; pengguna: { id: string; nama: string }[] }) {
   return (
@@ -125,7 +126,7 @@ async function IsiAudit({ searchParams }: { searchParams: PageProps<"/audit">["s
         </p>
       ) : (
         <>
-          <div className="overflow-x-auto rounded-xl border border-garis">
+          <div className="relative overflow-x-auto rounded-xl border border-garis">
             <table className="w-full min-w-[880px] text-left text-sm">
               <thead className="text-teks-redup">
                 <tr className="border-b border-garis">
@@ -181,18 +182,19 @@ async function IsiAudit({ searchParams }: { searchParams: PageProps<"/audit">["s
 
 export default function HalamanAudit({ searchParams }: PageProps<"/audit">) {
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-teks sm:text-3xl">Audit trail</h1>
-        <p className="mt-2 max-w-2xl text-teks-redup">
+    <Halaman
+      judul="Audit trail"
+      keterangan={
+        <>
           Riwayat setiap import, input manual, koreksi, aksi tabung, dan pengaturan rak. Riwayat tidak bisa
           diubah. Bila input manual dihapus, riwayat tabungnya diganti satu catatan Hapus sampel berisi
           alasannya.
-        </p>
-      </div>
+        </>
+      }
+    >
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-sorot" />}>
         <IsiAudit searchParams={searchParams} />
       </Suspense>
-    </div>
+    </Halaman>
   );
 }

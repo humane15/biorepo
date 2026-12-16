@@ -1,123 +1,238 @@
 @import "tailwindcss";
 
 /*
- * Palet SIGAP-BIO, aturan 60-30-10
- *  60%  Cornflower Gloss #6E9BE8  header, kartu ringkasan, elemen brand, tombol sekunder
- *  30%  Harbor Navy      #17213F  sidebar, teks utama, heading, ikon, garis tegas
- *  10%  Fuchsia Riot     #FF2A9C  hanya yang harus menonjol: tombol utama, link aktif,
- *                                 focus ring, toggle aktif, sorotan. Jangan untuk latar besar.
+ * Palet SIGAP-BIO: hanya tiga warna (docs/superpowers/specs/2026-12-16-desain-tiga-warna-design.md)
+ *  Sky Blue     #2C99D6  latar semua halaman, well tersimpan
+ *  Cloud White  #F8FAFC  lembar isi, badan freezer, judul besar, menu aktif
+ *  Scarlet Red  #EB2F33  tombol utama, pilihan aktif, menunggu konfirmasi, error
+ * Yang lain hanya nada gelap atau terang dari tiga warna itu. Jangan menambah warna.
  *
  * Kontras (WCAG AA):
- *  - di atas Cornflower: teks Navy (5,7:1), jangan putih atau navy-soft
- *  - di atas Navy: putih atau main-soft
- *  - di atas Fuchsia: teks Navy (4,6:1); putih hanya 3,5:1 sehingga tidak dipakai
- *  - Fuchsia sebagai warna teks hanya untuk teks besar (>= 24px); teks kecil tetap Navy
- * Warna lain hanya untuk makna (error dan status well).
+ *  - di atas Sky Blue: teks kecil memakai tinta (4,8:1). Putih hanya 3,0:1, jadi untuk
+ *    judul besar (>= 24px, atau tebal >= 18,7px)
+ *  - di atas Scarlet: putih 4,0:1, jadi teks tombol merah selalu tebal dan >= 18,7px
+ *  - di atas Cloud White: tinta 14,6:1, langit-tua 6,3:1, bahaya 5,6:1
  */
 @theme {
-  /* Primitif palet. Jangan menambah warna di luar daftar ini. */
-  --color-main: #6e9be8;
-  --color-main-hover: #5a86d6;
-  --color-main-soft: #eef3fc;
+  /* Menghapus warna bawaan Tailwind supaya warna di luar palet tidak bisa terpakai. */
+  --color-*: initial;
 
-  --color-navy: #17213f;
-  --color-navy-soft: #4a5578;
-  --color-navy-surface: #24305a;
+  --color-langit: #2c99d6;
+  --color-langit-tua: #17628f;
+  --color-tinta: #06283b;
+  --color-awan: #f8fafc;
+  --color-merah: #eb2f33;
+  --color-merah-tua: #cf2024;
 
-  --color-accent: #ff2a9c;
-  --color-accent-hover: #e61f88;
-  --color-accent-soft: #ffe3f2;
+  /* Teks dan garis error di atas Cloud White. */
+  --color-bahaya: #c41f23;
 
-  --color-bg: #f7f9fd;
-  --color-white: #ffffff;
+  /* Token peran: mengikuti permukaan tempat elemen berada. Nilai awal untuk latar Sky Blue;
+     .permukaan-awan menggantinya untuk lembar putih. */
+  --color-teks: var(--color-tinta);
+  --color-teks-redup: var(--color-tinta);
+  --color-permukaan: var(--color-awan); /* panel, input, dialog */
+  --color-sorot: rgb(248 250 252 / 0.28); /* hover baris/tombol, skeleton */
+  --color-garis: rgb(248 250 252 / 0.4);
+  --color-garis-kuat: rgb(248 250 252 / 0.75);
 
-  /* Token peran: mengikuti permukaan tempat elemen berada.
-     Nilainya dibalik di dalam .permukaan-navy (sidebar dan laci menu). */
-  --color-teks: var(--color-navy);
-  --color-teks-redup: var(--color-navy-soft);
-  --color-permukaan: var(--color-white); /* kartu, panel, input, dialog */
-  --color-sorot: var(--color-main-soft); /* hover baris/tombol, skeleton */
-  --color-garis: rgb(23 33 63 / 0.12); /* Navy transparan */
-  --color-garis-kuat: rgb(23 33 63 / 0.24);
-
-  /* Error: merah condong oranye supaya tidak tertukar dengan Fuchsia. 6,5:1 di atas putih. */
-  --color-bahaya: #b42318;
-
-  /* Status well (makna dari prompt: abu, kuning, merah, biru), nada untuk latar terang.
-     Divalidasi dengan validator palet dataviz (mode terang, permukaan #FFFFFF):
-     lightness band, chroma, pemisahan buta warna, pembeda penglihatan normal, dan
-     kontras >= 3:1 lolos. Merah dijauhkan dari Fuchsia (ΔE 17) dan biru dibuat lebih
-     gelap dari Cornflower (ΔE 19) supaya status tidak tertukar dengan warna brand. */
-  --color-st-tersimpan: #d92d20;
-  --color-st-lama: #8a3b44;
-  --color-st-menunggu: #b07d0a;
-  --color-st-dipinjam: #2560c0;
-
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-langit);
+  }
+
+  body {
+    color: var(--color-teks);
+    font-variant-numeric: tabular-nums;
+    /* Tanpa ini Chrome di Linux membulatkan lebar huruf, sehingga spasi antar kata tidak rata. */
+    text-rendering: geometricPrecision;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-stretch: 118%;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+
+  /* Setinggi kolom isian di sebelahnya. */
+  select {
+    min-height: 2.5rem;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-merah);
+  }
+
+  ::selection {
+    background: var(--color-merah);
+    color: var(--color-awan);
+  }
+
+  /* Fokus keyboard: cincin merah dengan celah putih, terlihat di atas biru maupun putih. */
+  :focus-visible {
+    outline: 3px solid var(--color-merah);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-awan);
+  }
+}
+
 @layer components {
-  /* Permukaan gelap (sidebar, laci menu mobile): teks putih, kartu navy-surface. */
-  .permukaan-navy {
-    --color-teks: var(--color-white);
-    --color-teks-redup: var(--color-main-soft);
-    --color-permukaan: var(--color-navy-surface);
-    --color-sorot: var(--color-navy-surface);
-    --color-garis: rgb(255 255 255 / 0.12);
-    --color-garis-kuat: rgb(255 255 255 / 0.24);
-    background: var(--color-navy);
-    color: var(--color-white);
+  .permukaan-langit {
+    --color-teks-redup: var(--color-tinta);
+    --color-sorot: rgb(248 250 252 / 0.28);
+    --color-garis: rgb(248 250 252 / 0.4);
+    --color-garis-kuat: rgb(248 250 252 / 0.75);
+    background: var(--color-langit);
+    color: var(--color-tinta);
   }
 
-  /* Permukaan Cornflower (header, hero login, kartu ringkasan). Teks di dalamnya
-     memakai text-teks (Navy penuh, 5,7:1); jangan text-teks-redup (hanya 2,6:1). */
-  .permukaan-main {
-    --color-garis-kuat: rgb(23 33 63 / 0.32);
-    background: var(--color-main);
-    color: var(--color-navy);
+  .permukaan-awan {
+    --color-teks-redup: var(--color-langit-tua);
+    --color-sorot: rgb(44 153 214 / 0.13);
+    --color-garis: rgb(44 153 214 / 0.3);
+    --color-garis-kuat: var(--color-langit);
+    background: var(--color-awan);
+    color: var(--color-tinta);
+  }
+
+  .judul-halaman {
+    color: var(--color-awan);
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  /* ---- Gambar freezer ---- */
+  .freezer {
+    position: relative;
+    border-radius: 30px;
+    padding: 0 36px 18px 18px;
+    background: linear-gradient(112deg, var(--color-awan) 48%, #cfe4f1 84%, #a9cfe6);
+    box-shadow:
+      inset -3px -6px 12px rgb(23 98 143 / 0.28),
+      0 36px 46px -20px rgb(6 40 59 / 0.6),
+      0 8px 16px rgb(6 40 59 / 0.18);
+  }
+
+  /* Gagang pintu */
+  .freezer::after {
+    content: "";
+    position: absolute;
+    top: 36%;
+    right: 12px;
+    width: 12px;
+    height: 24%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--color-merah), var(--color-bahaya));
+    box-shadow: 0 4px 8px rgb(6 40 59 / 0.4);
+  }
+
+  .freezer-dalam {
+    border-radius: 16px;
+    padding: 12px 18px 8px;
+    background: var(--color-langit-tua);
+    color: var(--color-awan);
+    box-shadow: inset 0 8px 18px rgb(6 40 59 / 0.5);
+  }
+
+  /* --isi: 0% sampai 100%, seberapa penuh box ini. */
+  .freezer-box {
+    display: block;
+    width: 100%;
+    height: 17px;
+    border-radius: 3px;
+    background: linear-gradient(to top, var(--color-awan) var(--isi, 0%), rgb(44 153 214 / 0.55) var(--isi, 0%));
+    transition: box-shadow 0.12s;
+  }
+
+  .freezer-box:enabled:hover,
+  a.freezer-box:hover {
+    box-shadow: 0 0 0 2px var(--color-awan);
+  }
+
+  .freezer-box:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .freezer-box[aria-pressed="true"] {
+    background: var(--color-merah);
+    box-shadow: 0 0 0 2.5px var(--color-awan);
+  }
+
+  @media (max-width: 40rem) {
+    .freezer {
+      padding: 0 28px 14px 12px;
+      border-radius: 24px;
+    }
+    .freezer::after {
+      right: 8px;
+    }
+    .freezer-dalam {
+      padding: 10px 12px 6px;
+    }
+  }
+
+  /* ---- Well: status dibedakan lewat bentuk, bukan warna tambahan ---- */
+  .titik {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px rgb(44 153 214 / 0.6);
+  }
+
+  .titik-tersimpan {
+    background: var(--color-langit);
+    box-shadow: none;
+  }
+
+  .titik-lama {
+    background: radial-gradient(circle, var(--color-langit) 36%, transparent 40%);
+  }
+
+  .titik-menunggu {
+    background: var(--color-merah);
+    box-shadow: none;
+  }
+
+  .titik-dipinjam {
+    box-shadow: inset 0 0 0 0.25em var(--color-langit);
+  }
+
+  .titik-beku-cair {
+    background-image: radial-gradient(circle, var(--color-merah) 30%, var(--color-awan) 33% 43%, transparent 46%);
+  }
+
+  .titik-salah-rak {
+    outline: 2px solid var(--color-merah);
+    outline-offset: 1.5px;
   }
 }
 
-html {
-  color-scheme: light;
-}
-
-body {
-  background: var(--color-bg);
-  color: var(--color-navy);
-}
-
-::selection {
-  background: var(--color-accent);
-  color: var(--color-navy);
-}
-
-/* Fokus keyboard selalu terlihat: cincin Fuchsia dengan celah putih,
-   supaya tetap kontras di atas putih, Cornflower, maupun Navy. */
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--color-white);
-}
-
-/* Satu-satunya gerak otomatis: well berikutnya "berdenyut" pelan di halaman login. */
-@keyframes denyut-well {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgb(255 42 156 / 0.45);
-  }
-  50% {
-    box-shadow: 0 0 0 7px rgb(255 42 156 / 0);
+/* Satu-satunya gerak otomatis: shelf menyala berurutan dari bawah saat gambar freezer muncul. */
+@media (prefers-reduced-motion: no-preference) {
+  .freezer-menyala .freezer-shelf {
+    animation: shelf-menyala 0.5s both cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation-delay: calc(var(--urutan) * 90ms);
   }
 }
 
-.well-menyala {
-  animation: denyut-well 2.4s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .well-menyala {
-    animation: none;
+@keyframes shelf-menyala {
+  from {
+    opacity: 0.15;
   }
 }

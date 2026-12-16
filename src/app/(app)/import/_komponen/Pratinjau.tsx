@@ -1,7 +1,7 @@
 "use client";
 
 import { Info, Loader2 } from "lucide-react";
-import { kotakError, kotakInfo, tombolKedua, tombolUtama } from "@/components/ui";
+import { kotakError, tombolKedua, tombolUtama } from "@/components/ui";
 import type { HasilGabung } from "@/lib/excel/parser";
 import { LABEL_JENIS, URUTAN_JENIS } from "@/lib/idTabung";
 import type { Pratinjau as DataPratinjau } from "@/lib/import";
@@ -26,22 +26,22 @@ export function Pratinjau({ tahun, gabung, data, info, error, menyimpan, saatSim
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-px overflow-hidden rounded-xl border border-garis bg-garis sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-3">
         {[
           ["Sampel siap disimpan", data.siap.length],
           ["Tabung", data.jumlahTabung],
           ["Tidak ikut disimpan", gabung.masalah.length + gabung.dobelDalamFile.length + data.duplikatDb.length + data.gagal.length],
         ].map(([label, nilai]) => (
-          <div key={label} className="permukaan-main px-5 py-4">
-            <p className="text-sm text-teks">{label}</p>
-            <p className="mt-1 text-3xl font-semibold tabular-nums text-teks">{angka(Number(nilai))}</p>
+          <div key={label} className="permukaan-langit rounded-2xl px-5 py-4">
+            <p className="text-sm font-medium text-teks">{label}</p>
+            <p className="mt-1 text-3xl font-bold text-awan [font-stretch:118%]">{angka(Number(nilai))}</p>
           </div>
         ))}
       </div>
 
       {data.ringkasan.length > 0 && (
         <div>
-          <h2 className="font-semibold text-teks">Penempatan per penyakit, tahun {tahun}</h2>
+          <h2>Penempatan per penyakit, tahun {tahun}</h2>
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="text-teks-redup">
@@ -137,7 +137,7 @@ export function Pratinjau({ tahun, gabung, data, info, error, menyimpan, saatSim
       </div>
 
       {info && (
-        <p role="status" className={kotakInfo}>
+        <p role="status" className="flex items-start gap-2.5 rounded-xl bg-sorot px-3.5 py-3 text-sm font-medium text-teks">
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
           {info}
         </p>

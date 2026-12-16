@@ -57,7 +57,7 @@ export function PerluDipindah({ data, saran, saatBerubah, saatHalaman }: Props) 
   return (
     <section id="perlu-dipindah" className="space-y-4">
       <div>
-        <h2 className="font-semibold text-teks">
+        <h2>
           Perlu dipindah <span className="font-normal text-teks-redup">({angka(totalPindah)} tabung)</span>
         </h2>
         {totalPindah > 0 && (
@@ -94,7 +94,7 @@ export function PerluDipindah({ data, saran, saatBerubah, saatHalaman }: Props) 
               value={catatan}
               onChange={(e) => setCatatan(e.target.value)}
               aria-invalid={!catatan.trim()}
-              className="mt-1 w-full rounded-lg border border-garis-kuat bg-permukaan px-3 py-2 text-teks outline-none focus:border-accent"
+              className="mt-1 w-full rounded-xl border-2 border-garis-kuat bg-permukaan px-3 py-2 text-teks outline-none focus:border-merah"
             />
             {!catatan.trim() && <span className="mt-1 block text-xs text-bahaya">Catatan wajib diisi.</span>}
           </label>

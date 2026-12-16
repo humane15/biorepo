@@ -20,7 +20,6 @@ export type Ringkasan = {
   well_lama: number;
   terisi: number;
   kapasitas: number;
-  per_shelf: Record<string, { terisi: number; kapasitas: number }>;
 };
 
 export type PropsPeta = {
@@ -31,6 +30,3 @@ export type PropsPeta = {
   /** Id pengguna yang login. */
   idSaya: string;
 };
-
-export const kunciBox = (shelf: number, rak: number, slot: number, box: number) =>
-  `${shelf}-${rak}-${slot}-${box}`;

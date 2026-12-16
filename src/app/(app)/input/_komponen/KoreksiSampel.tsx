@@ -159,7 +159,7 @@ export function KoreksiSampel({ id, saya }: { id: string; saya: Saya }) {
 
   if (keadaan.jenis === "tersimpan") {
     return (
-      <div className="space-y-5 rounded-xl border border-garis p-5">
+      <div className="space-y-5">
         <p role="status" className="flex items-start gap-2 text-teks">
           <CheckCircle2 className="mt-0.5 size-5 shrink-0" aria-hidden />
           <span>
@@ -195,9 +195,9 @@ export function KoreksiSampel({ id, saya }: { id: string; saya: Saya }) {
         saatSimpan={(isi, tahun) => simpan(keadaan, isi, tahun)}
       />
 
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-garis p-5">
+      <section className="flex flex-wrap items-center justify-between gap-4 border-t-2 border-langit pt-7">
         <div className="max-w-xl">
-          <h2 className="font-semibold text-teks">Hapus sampel</h2>
+          <h2>Hapus sampel</h2>
           <p className="mt-1 text-sm text-teks-redup">
             Untuk sampel yang seharusnya tidak pernah dicatat. Tabung yang benar-benar dibuang dicatat lewat menu
             Mutasi Tabung, bukan di sini.

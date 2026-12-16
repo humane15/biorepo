@@ -1,19 +1,22 @@
-/** Kelas Tailwind yang dipakai berulang, supaya gaya tombol dan panel konsisten. */
+/** Kelas Tailwind yang dipakai berulang, supaya gaya tombol dan kolom isian konsisten. */
 
-export const tombolUtama =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-navy transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50";
+const tombol =
+  "inline-flex items-center justify-center gap-2 rounded-full transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100";
 
-export const tombolKedua =
-  "inline-flex items-center justify-center gap-2 rounded-lg border border-main bg-main px-4 py-2.5 text-sm font-medium text-navy transition-colors hover:border-main-hover hover:bg-main-hover disabled:cursor-not-allowed disabled:opacity-50";
+/** Teksnya harus tebal dan minimal 18,7px: putih di atas merah hanya 4,0:1. */
+export const tombolUtama = `${tombol} bg-merah px-6 py-2 text-[18.7px] leading-7 font-bold text-awan hover:bg-merah-tua`;
 
-/** Tombol untuk aksi berisiko (hapus, keluarkan). Merah error di atas putih, bukan di atas Cornflower. */
-export const tombolBahaya =
-  "inline-flex items-center justify-center gap-2 rounded-lg border border-bahaya/40 bg-bahaya/10 px-4 py-2.5 text-sm font-medium text-bahaya transition-colors hover:bg-bahaya/15 disabled:cursor-not-allowed disabled:opacity-50";
+export const tombolKedua = `${tombol} bg-langit-tua px-5 py-2.5 text-sm font-semibold text-awan hover:bg-tinta`;
 
-export const panel = "rounded-xl border border-garis bg-permukaan";
+/** Tombol untuk aksi berisiko (hapus, musnahkan). Hanya bergaris tepi, supaya tidak tertukar dengan tombol utama yang merah. */
+export const tombolBahaya = `${tombol} border-2 border-langit-tua px-5 py-2 text-sm font-semibold text-tinta hover:bg-sorot`;
+
+/** Kolom isian tanpa ukuran padding, supaya bisa dipakai di form besar maupun kecil. */
+export const kolom =
+  "rounded-xl border-2 border-garis-kuat bg-permukaan text-teks outline-none placeholder:text-teks-redup focus:border-merah";
 
 export const kotakError =
-  "flex items-start gap-2.5 rounded-lg border border-bahaya/30 bg-bahaya/10 px-3.5 py-3 text-sm text-bahaya";
+  "flex items-start gap-2.5 rounded-xl border-2 border-merah bg-awan px-3.5 py-3 text-sm font-medium text-bahaya";
 
-export const kotakInfo =
-  "flex items-start gap-2.5 rounded-lg border border-garis-kuat bg-main-soft px-3.5 py-3 text-sm text-teks";
+/** Lembar putih untuk isi halaman. */
+export const lembar = "permukaan-awan rounded-3xl p-5 sm:p-7";

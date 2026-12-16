@@ -10,21 +10,21 @@ export function Logo({ ukuran = "normal" }: { ukuran?: "normal" | "besar" }) {
     <span className="inline-flex items-center gap-3">
       <span
         aria-hidden
-        className={`grid grid-cols-3 rounded-md border border-garis-kuat ${
-          besar ? "gap-1 p-1.5" : "gap-[3px] p-1"
+        className={`grid grid-cols-3 ${
+          besar ? "gap-1" : "gap-[3px]"
         }`}
       >
         {Array.from({ length: 9 }, (_, i) => (
           <span
             key={i}
             className={`${titik} rounded-full ${
-              i === 5 ? "bg-accent" : i < 5 ? "bg-teks" : "bg-garis-kuat"
+              i === 5 ? "bg-merah" : i < 5 ? "bg-awan" : "bg-awan/40"
             }`}
           />
         ))}
       </span>
       <span
-        className={`font-semibold tracking-tight text-teks ${besar ? "text-2xl" : "text-lg"}`}
+        className={`font-bold tracking-tight text-awan [font-stretch:118%] ${besar ? "text-2xl" : "text-xl"}`}
       >
         SIGAP-BIO
       </span>

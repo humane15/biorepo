@@ -61,7 +61,7 @@ Periksa dengan `git ls-files | grep -E "env.local|KODE BIOREPO"`; hasilnya harus
 
 1. Buka alamat Vercel. Halaman login tampil tanpa pesan "Konfigurasi Supabase belum diisi".
 2. Login sebagai admin. Menu **Pengguna** muncul.
-3. **Peta Freezer C2**: Shelf 1 box 1-1-1 berwarna merah gelap (data lama).
+3. **Peta Freezer C2**: well di Shelf 1 box 1-1-1 bertitik biru di tengah (data lama).
 4. **Import Sampel**: unggah file kiriman instalasi, cek pratinjau. Kalau hanya uji coba, jangan simpan,
    atau hapus batch uji dengan SQL di `supabase/README.md`.
 5. Buat akun viewer, login sebagai viewer: menu Import Sampel, Input Manual, dan Mutasi Tabung tidak ada.

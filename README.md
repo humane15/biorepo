@@ -53,14 +53,16 @@ jenis, atau posisinya berubah, cetak ulang labelnya. Tabung yang sudah pernah di
 **Mutasi Tabung**.
 
 ### 3. Peta Freezer C2
-- Pilih **Shelf**, lalu **Rak**, **Slot**, **Box**. Grid 9 × 9 menunjukkan isi box.
-- Arti warna well:
-  - abu (lingkaran kosong): **kosong**
-  - kuning: **menunggu**, sudah dapat posisi tapi belum dikonfirmasi
-  - merah: **tersimpan**
-  - merah gelap: **data lama**, tabung yang dicatat sebelum SIGAP-BIO
-  - biru: **dipinjam**
-  - titik gelap di tengah well: sudah **beku-cair 3 kali atau lebih**, periksa kualitasnya
+- Klik salah satu box di gambar freezer. Di HP, pilih **Shelf**, **Rak**, **Slot**, lalu **Box** dengan tombol di bawah gambar.
+  Grid 9 × 9 menunjukkan isi box itu.
+- Arti bentuk well (keterangannya juga ada di bawah grid):
+  - lingkaran kosong bergaris tipis: **kosong**
+  - bulatan biru penuh: **tersimpan**
+  - lingkaran tipis dengan titik biru di tengah: **data lama**, tabung yang dicatat sebelum SIGAP-BIO
+  - bulatan merah penuh: **menunggu**, sudah dapat posisi tapi belum dikonfirmasi
+  - cincin biru tebal: **dipinjam**
+  - titik merah di tengah well: sudah **beku-cair 3 kali atau lebih**, periksa kualitasnya
+  - lingkar merah di luar well: **perlu dipindah**, tabungnya ada di rak yang salah
 - Klik well untuk melihat detail dan tombol aksi. Setiap aksi meminta catatan dan konfirmasi.
 - **Pindah**: klik Pindah, pilih well kosong tujuan (hanya di rak penyakitnya), konfirmasi, lalu pindahkan tabung fisiknya.
 
@@ -105,7 +107,7 @@ Satu rak hanya untuk satu penyakit, dan satu penyakit boleh memakai beberapa rak
 
 TB hanya boleh di Shelf 1. Tabung TB berbahaya bila bocor, jadi tidak boleh ada shelf lain di bawahnya.
 
-- Untuk mengganti penyakit suatu rak, misalnya saat HPV butuh rak tambahan, pilih penyakitnya di kartu rak itu.
+- Untuk mengganti penyakit suatu rak, misalnya saat HPV butuh rak tambahan, pilih penyakitnya di kotak rak itu.
 - Tabung yang jadi salah tempat tidak pindah sendiri. Tabung itu masuk daftar **Perlu dipindah** beserta well tujuannya.
   Pindahkan tabungnya di freezer dulu, lalu klik **Catat pindah**.
 - Peta Freezer juga menandai tabung yang salah rak. Petugas bisa memindahkannya dari sana.

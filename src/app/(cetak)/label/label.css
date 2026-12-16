@@ -17,17 +17,19 @@
 .label-stiker {
   box-sizing: border-box;
   overflow: hidden;
-  font-family: var(--font-plex-sans), Arial, sans-serif;
+  font-family: var(--font-archivo), Arial, sans-serif;
+  /* Jarak huruf kecil mengikuti ukuran asli, tidak dibulatkan ke piksel layar. */
+  text-rendering: geometricPrecision;
 }
 
 @media screen {
   .lembar-a4 {
     margin: 0 auto 24px;
-    box-shadow: 0 0 0 1px var(--color-garis-kuat);
+    box-shadow: 0 0 0 1px rgb(44 153 214 / 0.6);
   }
   /* Garis bantu di layar untuk melihat batas tiap label; tidak ikut tercetak. */
   .label-stiker {
-    outline: 1px dashed var(--color-garis-kuat);
+    outline: 1px dashed rgb(44 153 214 / 0.6);
     outline-offset: -1px;
   }
 }
@@ -40,10 +42,9 @@
   .hanya-layar {
     display: none !important;
   }
-  .lembar-a4 {
-    break-after: page;
-  }
-  .lembar-a4:last-child {
-    break-after: auto;
+  /* Bukan break-after + :last-child: Next.js menaruh elemen lain di belakang lembar terakhir,
+     sehingga satu lembar kosong ikut tercetak. */
+  .lembar-a4 + .lembar-a4 {
+    break-before: page;
   }
 }

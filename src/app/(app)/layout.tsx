@@ -24,12 +24,12 @@ export default function LayoutAplikasi({ children }: LayoutProps<"/">) {
           menu={<MenuPeran />}
           menuBawah={infoPengguna}
           kanan={
-            <Suspense fallback={<span className="size-9 rounded-full bg-main-hover" />}>
+            <Suspense fallback={<span className="size-9 rounded-full bg-sorot" />}>
               <AvatarHeader />
             </Suspense>
           }
         />
-        <main className="flex-1 p-4 sm:p-6">{children}</main>
+        <main className="flex-1 px-4 pt-2 pb-10 sm:px-6 lg:pl-5">{children}</main>
       </div>
     </div>
   );

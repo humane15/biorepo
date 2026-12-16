@@ -29,10 +29,9 @@ async function MuatPeta() {
 function KerangkaPeta() {
   return (
     <div className="space-y-6" aria-busy="true" aria-label="Memuat peta">
-      <div className="h-[118px] animate-pulse rounded-xl bg-sorot" />
-      <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)]">
-        <div className="h-96 animate-pulse rounded-xl bg-sorot" />
-        <div className="aspect-square max-w-[34rem] animate-pulse rounded-2xl bg-sorot" />
+      <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]">
+        <div className="h-[600px] animate-pulse rounded-3xl bg-sorot" />
+        <div className="h-[600px] animate-pulse rounded-3xl bg-sorot" />
       </div>
     </div>
   );
@@ -41,7 +40,7 @@ function KerangkaPeta() {
 export default function HalamanPeta() {
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold tracking-tight text-teks sm:text-3xl">Peta Freezer C2</h1>
+      <h1 className="judul-halaman">Peta Freezer C2</h1>
       <Suspense fallback={<KerangkaPeta />}>
         <MuatPeta />
       </Suspense>

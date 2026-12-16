@@ -20,9 +20,9 @@ export type StatistikDashboard = {
   tahun_tersedia: number[];
 };
 
-/** Urutan dan warna segmen; sama dengan warna status di peta (divalidasi, lihat globals.css). */
-export const SEGMEN = [
-  { kunci: "tersimpan", label: "Tersimpan", warna: "bg-st-tersimpan" },
-  { kunci: "menunggu", label: "Menunggu", warna: "bg-st-menunggu" },
-  { kunci: "dipinjam", label: "Dipinjam", warna: "bg-st-dipinjam" },
+/** Kolom status di tabel rincian. */
+export const STATUS_TABUNG = [
+  { kunci: "tersimpan", label: "Tersimpan" },
+  { kunci: "menunggu", label: "Menunggu" },
+  { kunci: "dipinjam", label: "Dipinjam" },
 ] as const;

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle, CheckCircle2, MoveRight } from "lucide-react";
-import { kotakError, tombolKedua } from "@/components/ui";
+import { kotakError, lembar, tombolKedua } from "@/components/ui";
 import {
   aksiTersedia,
   catatanWajib,
@@ -13,6 +13,7 @@ import {
   PETUNJUK_CATATAN,
   type AksiPetugas,
 } from "@/lib/aksi";
+import { isiPerBox, kunciBox } from "@/lib/freezer";
 import { labelTabung } from "@/lib/idTabung";
 import { formatKodeLokasi } from "@/lib/lokasi";
 import { petaDariJson, type PetaTerisi } from "@/lib/penempatan";
@@ -30,10 +31,9 @@ import { labelRak, rakMilik } from "@/lib/rak";
 import { createClient } from "@/lib/supabase/client";
 import { DialogKonfirmasi } from "@/components/DialogKonfirmasi";
 import { GridBox } from "./GridBox";
-import { KartuRingkasan } from "@/components/KartuRingkasan";
 import { PanelDetail } from "./PanelDetail";
 import { PanelStruktur } from "./PanelStruktur";
-import { kunciBox, type PropsPeta, type Ringkasan } from "./tipe";
+import type { PropsPeta } from "./tipe";
 
 type Dialog =
   | { jenis: "aksi"; aksi: AksiPetugas; tabung: TabungDiWell }
@@ -59,7 +59,6 @@ export function PetaFreezer({ penyakit, rak, boxes, peran, idSaya }: PropsPeta) 
   const boxId = idBox.get(kunciBox(pilihan.shelf, pilihan.rak, pilihan.slot, pilihan.box)) ?? null;
 
   const [versi, setVersi] = useState(0);
-  const [ringkasan, setRingkasan] = useState<Ringkasan | null>(null);
   const [terisi, setTerisi] = useState<PetaTerisi>(new Map());
   const [isi, setIsi] = useState<{ boxId: number; sel: SelWell[] } | null>(null);
   const [errorMuat, setErrorMuat] = useState<string | null>(null);
@@ -67,24 +66,24 @@ export function PetaFreezer({ penyakit, rak, boxes, peran, idSaya }: PropsPeta) 
   const [pindahState, setPindahState] = useState<Pindah | null>(null);
   const [pesan, setPesan] = useState<string | null>(null);
 
-  // Ringkasan dan jumlah terisi per box: dimuat saat awal dan setelah setiap aksi.
+  // Jumlah terisi per box: dimuat saat awal dan setelah setiap aksi.
   useEffect(() => {
     let batal = false;
     (async () => {
-      const supabase = createClient();
-      const [r, t] = await Promise.all([supabase.rpc("ringkasan_freezer"), supabase.rpc("peta_terisi")]);
+      const { data, error } = await createClient().rpc("peta_terisi");
       if (batal) return;
-      if (r.error || t.error) {
-        setErrorMuat(pesanErrorAksi((r.error ?? t.error)?.message));
+      if (error) {
+        setErrorMuat(pesanErrorAksi(error.message));
         return;
       }
-      setRingkasan(r.data as unknown as Ringkasan);
-      setTerisi(petaDariJson(t.data));
+      setTerisi(petaDariJson(data));
     })();
     return () => {
       batal = true;
     };
   }, [versi]);
+
+  const isiBox = useMemo(() => isiPerBox(terisi, boxes), [terisi, boxes]);
 
   // Isi box yang sedang dibuka.
   useEffect(() => {
@@ -202,12 +201,10 @@ export function PetaFreezer({ penyakit, rak, boxes, peran, idSaya }: PropsPeta) 
     }
   }
 
-  const judulBox = `Shelf ${pilihan.shelf} / Rak ${pilihan.rak} / Slot ${pilihan.slot} / Box ${pilihan.box}`;
+  const judulBox = `Shelf ${pilihan.shelf}, Rak ${pilihan.rak}, Slot ${pilihan.slot}, Box ${pilihan.box}`;
 
   return (
     <div className="space-y-6">
-      <KartuRingkasan data={ringkasan} />
-
       {errorMuat && (
         <p role="alert" className={kotakError}>
           <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -216,7 +213,7 @@ export function PetaFreezer({ penyakit, rak, boxes, peran, idSaya }: PropsPeta) 
       )}
 
       {pindah && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent-soft px-4 py-3 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-merah permukaan-awan px-4 py-3 text-sm font-medium">
           <p className="flex items-center gap-2 text-teks">
             <MoveRight className="size-4 text-teks" aria-hidden />
             <span>
@@ -243,23 +240,22 @@ export function PetaFreezer({ penyakit, rak, boxes, peran, idSaya }: PropsPeta) 
       )}
 
       {pesan && !pindah && (
-        <p role="status" className="flex items-start gap-2 text-sm text-teks">
-          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
+        <p role="status" className="permukaan-awan flex w-fit items-start gap-2 rounded-2xl px-4 py-3 text-sm font-medium">
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
           {pesan}
         </p>
       )}
 
-      <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_19rem]">
+      <div className="grid items-start gap-7 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]">
         <PanelStruktur
           pilihan={pilihan}
           penyakit={penyakit}
           rak={rak}
-          ringkasan={ringkasan}
-          terisi={terisi}
-          idBox={idBox}
+          isi={isiBox}
           rakBoleh={rakBoleh}
           saatPilih={pilih}
         />
+        <div className={`${lembar} grid gap-7 grid-cols-1 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]`}>
         <GridBox
           key={`${pathname}-${boxId}`}
           judul={judulBox}
@@ -275,7 +271,6 @@ export function PetaFreezer({ penyakit, rak, boxes, peran, idSaya }: PropsPeta) 
           }
           saatPilih={klikWell}
         />
-        <div className="lg:col-span-2 xl:col-span-1">
           <PanelDetail
             kode={kode(pilihan.well)}
             sel={selDipilih}

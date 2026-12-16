@@ -50,7 +50,7 @@ export function GridRak({ isi, penyakit, saatBerubah }: Props) {
 
   return (
     <section className="space-y-4">
-      <h2 className="font-semibold text-teks">Pembagian rak</h2>
+      <h2>Pembagian rak</h2>
       {error && (
         <p role="alert" className={kotakError}>
           <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -89,7 +89,7 @@ export function GridRak({ isi, penyakit, saatBerubah }: Props) {
                           value={kode ?? ""}
                           disabled={menyimpan}
                           onChange={(e) => pilih(r, e.target.value || null)}
-                          className="mt-1 w-full rounded-lg border border-garis-kuat bg-permukaan px-2.5 py-2 text-teks outline-none focus:border-accent disabled:opacity-50"
+                          className="mt-1 w-full rounded-xl border-2 border-garis-kuat bg-permukaan px-2.5 py-2 text-teks outline-none focus:border-merah disabled:opacity-50"
                         >
                           <option value="">Kosong</option>
                           {penyakit.map((p) => (

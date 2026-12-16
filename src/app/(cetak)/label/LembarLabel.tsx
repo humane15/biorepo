@@ -88,7 +88,7 @@ export function LembarLabel({ tabung, kembali }: { tabung: TabungBatch[]; kembal
               max={LABEL_PER_LEMBAR}
               value={mulai}
               onChange={(e) => setMulai(Math.min(Math.max(Number(e.target.value) || 1, 1), LABEL_PER_LEMBAR))}
-              className="mt-1 block w-24 rounded-lg border border-garis-kuat bg-permukaan px-3 py-2 text-teks outline-none focus:border-accent"
+              className="mt-1 block w-24 rounded-xl border-2 border-garis-kuat bg-permukaan px-3 py-2 text-teks outline-none focus:border-merah"
             />
           </label>
           <Link href={kembali} className={tombolKedua}>
