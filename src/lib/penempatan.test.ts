@@ -5,6 +5,7 @@ import {
   type BoxPenempatan,
   type PetaTerisi,
 } from "./penempatan";
+import type { RakPenyakit } from "./rak";
 
 /** Semua box seperti di database: 5 shelf × 4 rak × 4 slot × 3 box, id berurutan. */
 function semuaBox(): BoxPenempatan[] {
@@ -19,6 +20,10 @@ function semuaBox(): BoxPenempatan[] {
 }
 
 const BOXES = semuaBox();
+/** Penyakit P1..P5 masing-masing memiliki satu shelf penuh. */
+const RAK: RakPenyakit[] = [1, 2, 3, 4, 5].flatMap((shelf) =>
+  [1, 2, 3, 4].map((rak) => ({ shelf, rak, penyakit_kode: `P${shelf}` })),
+);
 const idBox = (shelf: number, rak: number, slot: number, no_box: number) =>
   BOXES.find((b) => b.shelf === shelf && b.rak === rak && b.slot === slot && b.no_box === no_box)!
     .id;
@@ -43,11 +48,12 @@ describe("tempatkan", () => {
   it("freezer kosong: mulai dari C2s111-01 dan tabung satu sampel berdampingan", () => {
     const h = tempatkan(
       [
-        { kunci: "A", shelf: 1, jumlahTabung: 2 },
-        { kunci: "B", shelf: 1, jumlahTabung: 1 },
-        { kunci: "C", shelf: 2, jumlahTabung: 3 },
+        { kunci: "A", penyakit_kode: "P1", jumlahTabung: 2 },
+        { kunci: "B", penyakit_kode: "P1", jumlahTabung: 1 },
+        { kunci: "C", penyakit_kode: "P2", jumlahTabung: 3 },
       ],
       BOXES,
+      RAK,
       new Map(),
     );
     expect(kode(h, "A")).toEqual(["C21111-01", "C21111-02"]);
@@ -57,12 +63,12 @@ describe("tempatkan", () => {
   });
 
   it("melewati well lama: Shelf 1 berisi 632 well → mulai C21132-66", () => {
-    const h = tempatkan([{ kunci: "A", shelf: 1, jumlahTabung: 1 }], BOXES, isiBerurutan(1, 632));
+    const h = tempatkan([{ kunci: "A", penyakit_kode: "P1", jumlahTabung: 1 }], BOXES, RAK, isiBerurutan(1, 632));
     expect(kode(h, "A")).toEqual(["C21132-66"]);
   });
 
   it("melewati well lama: Shelf 2 berisi 357 well → mulai C22122-34", () => {
-    const h = tempatkan([{ kunci: "A", shelf: 2, jumlahTabung: 1 }], BOXES, isiBerurutan(2, 357));
+    const h = tempatkan([{ kunci: "A", penyakit_kode: "P2", jumlahTabung: 1 }], BOXES, RAK, isiBerurutan(2, 357));
     expect(kode(h, "A")).toEqual(["C22122-34"]);
   });
 
@@ -71,10 +77,11 @@ describe("tempatkan", () => {
     const terisi: PetaTerisi = new Map([[b, new Set([1, 2, 4, 5, 6])]]);
     const h = tempatkan(
       [
-        { kunci: "dua", shelf: 1, jumlahTabung: 2 }, // celah well 3 hanya 1, jadi ke 7-8
-        { kunci: "satu", shelf: 1, jumlahTabung: 1 }, // masuk celah well 3
+        { kunci: "dua", penyakit_kode: "P1", jumlahTabung: 2 }, // celah well 3 hanya 1, jadi ke 7-8
+        { kunci: "satu", penyakit_kode: "P1", jumlahTabung: 1 }, // masuk celah well 3
       ],
       BOXES,
+      RAK,
       terisi,
     );
     expect(kode(h, "dua")).toEqual(["C21111-07", "C21111-08"]);
@@ -82,14 +89,14 @@ describe("tempatkan", () => {
   });
 
   it("tidak memecah sampel ke dua box: sisa 1 well, sampel 2 tabung pindah ke box berikutnya", () => {
-    const h = tempatkan([{ kunci: "A", shelf: 3, jumlahTabung: 2 }], BOXES, isiBerurutan(3, 80));
+    const h = tempatkan([{ kunci: "A", penyakit_kode: "P3", jumlahTabung: 2 }], BOXES, RAK, isiBerurutan(3, 80));
     expect(kode(h, "A")).toEqual(["C23112-01", "C23112-02"]);
   });
 
   it("urutan box: box 1-3 di slot 1, lalu slot 2, lalu rak berikutnya", () => {
     const penuh = (n: number) => isiBerurutan(4, n);
     const satu = (n: number) =>
-      kode(tempatkan([{ kunci: "A", shelf: 4, jumlahTabung: 1 }], BOXES, penuh(n)), "A")![0];
+      kode(tempatkan([{ kunci: "A", penyakit_kode: "P4", jumlahTabung: 1 }], BOXES, RAK, penuh(n)), "A")![0];
     expect(satu(81)).toBe("C24112-01");
     expect(satu(81 * 3)).toBe("C24121-01");
     expect(satu(81 * 12)).toBe("C24211-01");
@@ -97,7 +104,7 @@ describe("tempatkan", () => {
 
   it("tidak mengubah peta terisi milik pemanggil", () => {
     const terisi: PetaTerisi = new Map();
-    tempatkan([{ kunci: "A", shelf: 1, jumlahTabung: 2 }], BOXES, terisi);
+    tempatkan([{ kunci: "A", penyakit_kode: "P1", jumlahTabung: 2 }], BOXES, RAK, terisi);
     expect(terisi.size).toBe(0);
   });
 
@@ -105,14 +112,33 @@ describe("tempatkan", () => {
     const kapasitas = 4 * 4 * 3 * 81;
     const h = tempatkan(
       [
-        { kunci: "penuh", shelf: 5, jumlahTabung: 1 },
-        { kunci: "aman", shelf: 1, jumlahTabung: 1 },
+        { kunci: "penuh", penyakit_kode: "P5", jumlahTabung: 1 },
+        { kunci: "aman", penyakit_kode: "P1", jumlahTabung: 1 },
       ],
       BOXES,
+      RAK,
       isiBerurutan(5, kapasitas),
     );
     expect(h.gagal).toEqual(["penuh"]);
     expect(kode(h, "aman")).toEqual(["C21111-01"]);
+  });
+});
+
+describe("tempatkan menurut rak", () => {
+  const satu = (penyakit_kode: string, rak: RakPenyakit[], terisi: PetaTerisi = new Map()) =>
+    tempatkan([{ kunci: "A", penyakit_kode, jumlahTabung: 1 }], BOXES, rak, terisi);
+
+  it("penyakit yang berbagi shelf hanya memakai raknya sendiri", () => {
+    expect(kode(satu("DIF", [{ shelf: 4, rak: 3, penyakit_kode: "DIF" }]), "A")).toEqual(["C24311-01"]);
+  });
+
+  it("melanjutkan ke rak tambahan di shelf lain setelah shelf utama penuh", () => {
+    const rak = [...RAK.filter((r) => r.shelf === 3), { shelf: 5, rak: 4, penyakit_kode: "P3" }];
+    expect(kode(satu("P3", rak, isiBerurutan(3, 3888)), "A")).toEqual(["C25411-01"]);
+  });
+
+  it("penyakit tanpa rak masuk daftar gagal", () => {
+    expect(satu("KUL", RAK).gagal).toEqual(["A"]);
   });
 });
 

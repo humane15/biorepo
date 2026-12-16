@@ -26,6 +26,7 @@ import {
   type TabungDiWell,
   type WellLamaDiWell,
 } from "@/lib/peta";
+import { labelRak, rakMilik } from "@/lib/rak";
 import { createClient } from "@/lib/supabase/client";
 import { DialogKonfirmasi } from "@/components/DialogKonfirmasi";
 import { GridBox } from "./GridBox";
@@ -39,12 +40,12 @@ type Dialog =
   | { jenis: "pindah"; tabung: TabungDiWell; boxId: number; well: number; kode: string }
   | { jenis: "kosongkan"; wellLama: WellLamaDiWell; kode: string };
 
-type Pindah = { tabung: TabungDiWell; shelf: number; asal: string };
+type Pindah = { tabung: TabungDiWell; asal: string };
 
 const KOLOM_TABUNG =
-  "id, no_sampel, tahun, penyakit, jenis, urutan, status, beku_cair, hasil, subtipe, bulan_terima, kode_lokasi, well";
+  "id, no_sampel, tahun, penyakit, jenis, urutan, status, beku_cair, hasil, subtipe, bulan_terima, kode_lokasi, well, penyakit_kode, perlu_pindah";
 
-export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
+export function PetaFreezer({ penyakit, rak, boxes, peran }: PropsPeta) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -128,10 +129,13 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
     params.get("pindah") === "1" &&
     selDipilih?.tabung &&
     aksiTersedia(selDipilih.tabung.status, peran).includes("PINDAH")
-      ? { tabung: selDipilih.tabung, shelf: pilihan.shelf, asal: selDipilih.tabung.kode_lokasi ?? "" }
+      ? { tabung: selDipilih.tabung, asal: selDipilih.tabung.kode_lokasi ?? "" }
       : null;
   const pindah = pindahState ?? pindahDariUrl;
   const setPindah = setPindahState;
+  const rakBoleh = pindah ? rakMilik(rak, pindah.tabung.penyakit_kode) : null;
+  const diRakBoleh = (daftar: { shelf: number; rak: number }[]) =>
+    daftar.some((r) => r.shelf === pilihan.shelf && r.rak === pilihan.rak);
 
   const pilih = (ubah: Partial<PilihanPeta>) => {
     // Pertahankan mode pindah dari URL saat berpindah box (URL baru tidak membawa ?pindah).
@@ -216,11 +220,23 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
           <p className="flex items-center gap-2 text-teks">
             <MoveRight className="size-4 text-teks" aria-hidden />
             Pindah {pindah.tabung.no_sampel} {labelTabung(pindah.tabung)} dari{" "}
-            <span className="font-mono">{pindah.asal}</span>. Pilih well kosong di Shelf {pindah.shelf}.
+            <span className="font-mono">{pindah.asal}</span>. 
+            {rakBoleh?.length ? `Pilih well kosong di ${labelRak(rakBoleh)}.` : "Penyakit ini belum punya rak. Hubungi admin."}
           </p>
-          <button type="button" onClick={batalPindah} className={tombolKedua}>
-            Batal pindah
-          </button>
+          <div className="flex flex-wrap gap-2">
+            {rakBoleh && rakBoleh.length > 0 && !diRakBoleh(rakBoleh) && (
+              <button
+                type="button"
+                onClick={() => pilih({ shelf: rakBoleh[0].shelf, rak: rakBoleh[0].rak, slot: 1, box: 1 })}
+                className={tombolKedua}
+              >
+                Buka rak tujuan
+              </button>
+            )}
+            <button type="button" onClick={batalPindah} className={tombolKedua}>
+              Batal pindah
+            </button>
+          </div>
         </div>
       )}
 
@@ -235,10 +251,11 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
         <PanelStruktur
           pilihan={pilihan}
           penyakit={penyakit}
+          rak={rak}
           ringkasan={ringkasan}
           terisi={terisi}
           idBox={idBox}
-          kunciShelf={pindah?.shelf ?? null}
+          rakBoleh={rakBoleh}
           saatPilih={pilih}
         />
         <GridBox
@@ -248,7 +265,10 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
           dipilih={pindah ? null : pilihan.well}
           modePindah={
             pindah
-              ? { wellAsal: pindah.asal === kode(pindah.tabung.well) ? pindah.tabung.well : null }
+              ? {
+                  wellAsal: pindah.asal === kode(pindah.tabung.well) ? pindah.tabung.well : null,
+                  rakBoleh: diRakBoleh(rakBoleh ?? []),
+                }
               : null
           }
           saatPilih={klikWell}
@@ -258,10 +278,20 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
             kode={kode(pilihan.well)}
             sel={selDipilih}
             peran={peran}
+            lokasiSeharusnya={
+              selDipilih?.tabung && rakMilik(rak, selDipilih.tabung.penyakit_kode).length > 0
+                ? labelRak(rakMilik(rak, selDipilih.tabung.penyakit_kode))
+                : null
+            }
             saatAksi={(aksi, tabung) => {
               setPesan(null);
               if (aksi === "PINDAH") {
-                setPindah({ tabung, shelf: pilihan.shelf, asal: tabung.kode_lokasi ?? "" });
+                setPindah({ tabung, asal: tabung.kode_lokasi ?? "" });
+                // Tabung salah rak: langsung buka rak yang benar, karena rak ini tidak boleh dipilih.
+                const tujuan = rakMilik(rak, tabung.penyakit_kode);
+                if (tujuan.length > 0 && !diRakBoleh(tujuan)) {
+                  pilih({ shelf: tujuan[0].shelf, rak: tujuan[0].rak, slot: 1, box: 1 });
+                }
                 return;
               }
               setDialog({ jenis: "aksi", aksi, tabung });

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { kotakError } from "@/components/ui";
 import { ambilPengguna } from "@/lib/auth";
+import { ambilRak } from "@/lib/rak";
 import { createClient } from "@/lib/supabase/server";
 import { PetaFreezer } from "./_komponen/PetaFreezer";
 
@@ -10,9 +11,10 @@ export const metadata: Metadata = { title: "Peta Freezer C2" };
 async function MuatPeta() {
   const pengguna = await ambilPengguna();
   const supabase = await createClient();
-  const [penyakit, box] = await Promise.all([
-    supabase.from("penyakit").select("kode, nama, shelf").order("shelf"),
+  const [penyakit, box, rak] = await Promise.all([
+    supabase.from("penyakit").select("kode, nama"),
     supabase.from("box").select("id, freezer, shelf, rak, slot, no_box"),
+    ambilRak(supabase),
   ]);
   if (penyakit.error || box.error) {
     return (
@@ -21,7 +23,7 @@ async function MuatPeta() {
       </p>
     );
   }
-  return <PetaFreezer penyakit={penyakit.data} boxes={box.data} peran={pengguna.peran} />;
+  return <PetaFreezer penyakit={penyakit.data} rak={rak} boxes={box.data} peran={pengguna.peran} />;
 }
 
 function KerangkaPeta() {

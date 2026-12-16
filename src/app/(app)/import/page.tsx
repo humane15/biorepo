@@ -31,7 +31,7 @@ export default function HalamanImport() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-teks sm:text-3xl">Import sampel</h1>
         <p className="mt-2 max-w-2xl text-teks-redup">
-          Unggah file Excel dari instalasi. Setiap tabung langsung mendapat well kosong di shelf
+          Unggah file Excel dari instalasi. Setiap tabung langsung mendapat well kosong di rak
           penyakitnya, dan tabung dari sampel yang sama diletakkan berdampingan.
         </p>
       </div>

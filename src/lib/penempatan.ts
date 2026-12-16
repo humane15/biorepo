@@ -2,11 +2,12 @@
  * Penempatan otomatis tabung ke well kosong. Fungsi murni.
  *
  * Aturan (prompt Tahap 2):
- * - Tabung ditempatkan di shelf penyakitnya.
- * - Cari well kosong pertama, urut rak → slot → box → well.
+ * - Tabung ditempatkan di rak milik penyakitnya.
+ * - Cari well kosong pertama, urut shelf → rak → slot → box → well.
  * - Tabung dari sampel yang sama diletakkan berdampingan (well berurutan di box yang sama).
  */
 import { formatKodeLokasi, STRUKTUR } from "@/lib/lokasi";
+import type { RakPenyakit } from "@/lib/rak";
 import type { Box } from "@/types/database";
 
 export type BoxPenempatan = Pick<Box, "id" | "freezer" | "shelf" | "rak" | "slot" | "no_box">;
@@ -17,7 +18,7 @@ export type PetaTerisi = Map<number, Set<number>>;
 export type Permintaan = {
   /** Penanda unik sampel (misalnya nomor sampel). */
   kunci: string;
-  shelf: number;
+  penyakit_kode: string;
   jumlahTabung: number;
 };
 
@@ -26,7 +27,7 @@ export type Posisi = { box_id: number; well: number; kode_lokasi: string };
 export type HasilPenempatan = {
   /** kunci → posisi tabung, urut sesuai urutan tabung sampel. */
   posisi: Map<string, Posisi[]>;
-  /** kunci sampel yang tidak mendapat tempat karena shelf penuh. */
+  /** kunci sampel yang tidak mendapat tempat karena raknya penuh atau belum ada. */
   gagal: string[];
 };
 
@@ -64,17 +65,21 @@ function cariBlokKosong(terisi: Set<number> | undefined, jumlah: number): number
 export function tempatkan(
   permintaan: Permintaan[],
   boxes: BoxPenempatan[],
+  rak: RakPenyakit[],
   terisiAwal: PetaTerisi,
 ): HasilPenempatan {
   // Salinan supaya data pemanggil tidak berubah.
   const terisi: PetaTerisi = new Map(
     [...terisiAwal].map(([id, wells]) => [id, new Set(wells)]),
   );
-  const boxPerShelf = new Map<number, BoxPenempatan[]>();
+  const pemilik = new Map(rak.map((r) => [`${r.shelf}-${r.rak}`, r.penyakit_kode]));
+  const boxPerPenyakit = new Map<string, BoxPenempatan[]>();
   for (const b of urutkanBox(boxes)) {
-    const daftar = boxPerShelf.get(b.shelf) ?? [];
+    const kode = pemilik.get(`${b.shelf}-${b.rak}`);
+    if (!kode) continue;
+    const daftar = boxPerPenyakit.get(kode) ?? [];
     daftar.push(b);
-    boxPerShelf.set(b.shelf, daftar);
+    boxPerPenyakit.set(kode, daftar);
   }
 
   const posisi = new Map<string, Posisi[]>();
@@ -87,7 +92,7 @@ export function tempatkan(
     }
 
     let ditempatkan = false;
-    for (const box of boxPerShelf.get(p.shelf) ?? []) {
+    for (const box of boxPerPenyakit.get(p.penyakit_kode) ?? []) {
       const awal = cariBlokKosong(terisi.get(box.id), p.jumlahTabung);
       if (awal === null) continue;
 

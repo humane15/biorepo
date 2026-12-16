@@ -77,8 +77,12 @@ export function pesanErrorAksi(pesan: string | undefined): string {
       return "Aksi ini hanya untuk admin.";
     case "TIDAK_BOLEH":
       return "Akun Anda hanya bisa melihat data.";
-    case "SHELF_TIDAK_SESUAI":
-      return `Tabung ini hanya boleh dipindah di Shelf ${nilai}, sesuai penyakitnya.`;
+    case "RAK_TIDAK_SESUAI":
+      return `Rak ini bukan untuk penyakit sampel ${nilai}. Pilih rak yang sesuai.`;
+    case "WAJIB_SHELF_BAWAH":
+      return "TB hanya boleh di Shelf 1 (paling bawah) karena bioresiko.";
+    case "RAK_TIDAK_VALID":
+      return "Rak tidak ditemukan. Muat ulang halaman.";
     case "WELL_TERISI":
       return `Well ${nilai} sudah terisi. Pilih well kosong lain.`;
     case "WELL_SAMA":

@@ -15,6 +15,8 @@ const tabung = (well: number, status: TabungDiWell["status"]): TabungDiWell => (
   bulan_terima: null,
   kode_lokasi: `C22111-${String(well).padStart(2, "0")}`,
   well,
+  penyakit_kode: "HPV",
+  perlu_pindah: false,
 });
 
 describe("susunIsiBox", () => {

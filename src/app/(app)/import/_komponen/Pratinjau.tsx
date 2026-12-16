@@ -61,7 +61,7 @@ export function Pratinjau({ tahun, gabung, data, info, error, menyimpan, saatSim
                   <tr key={r.kode} className="border-b border-garis">
                     <td className="py-3 pr-4">
                       <span className="text-teks">{r.nama}</span>
-                      <span className="ml-2 text-teks-redup">Shelf {r.shelf}</span>
+                      <span className="ml-2 text-teks-redup">{r.lokasi}</span>
                     </td>
                     <td className="py-3 pr-4 text-right tabular-nums text-teks">{angka(r.jumlahSampel)}</td>
                     {URUTAN_JENIS.map((j) => (

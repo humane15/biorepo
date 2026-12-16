@@ -27,6 +27,8 @@ export type TabungDiWell = Pick<
   | "bulan_terima"
   | "kode_lokasi"
   | "well"
+  | "penyakit_kode"
+  | "perlu_pindah"
 >;
 
 export type WellLamaDiWell = { id: number; well: number; kode_lama: string | null };

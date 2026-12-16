@@ -1,6 +1,7 @@
+import type { RakPenyakit } from "@/lib/rak";
 import type { Peran } from "@/types/database";
 
-export type PenyakitShelf = { kode: string; nama: string; shelf: number };
+export type NamaPenyakit = { kode: string; nama: string };
 
 export type BoxPeta = {
   id: number;
@@ -23,7 +24,8 @@ export type Ringkasan = {
 };
 
 export type PropsPeta = {
-  penyakit: PenyakitShelf[];
+  penyakit: NamaPenyakit[];
+  rak: RakPenyakit[];
   boxes: BoxPeta[];
   peran: Peran;
 };

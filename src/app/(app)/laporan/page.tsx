@@ -16,7 +16,7 @@ async function MuatLaporan() {
   const tahun = tahunBerjalan();
   const supabase = await createClient();
   const [penyakit, stat] = await Promise.all([
-    supabase.from("penyakit").select("kode, nama").order("shelf"),
+    supabase.from("penyakit").select("kode, nama").order("nama"),
     supabase.rpc("statistik_dashboard", { p_tahun: tahun }),
   ]);
   if (penyakit.error || stat.error) {

@@ -1,3 +1,4 @@
+import { labelRak } from "@/lib/rak";
 import { SEGMEN, type StatPenyakit } from "./tipe";
 
 const angka = (n: number) => Number(n).toLocaleString("id-ID");
@@ -25,7 +26,7 @@ export function GrafikPenyakit({ data }: { data: StatPenyakit[] }) {
             <div key={p.kode} className="group relative grid grid-cols-[9.5rem_1fr_3.5rem] items-center gap-3">
               <div className="min-w-0">
                 <p className="truncate text-sm text-teks">{p.nama}</p>
-                <p className="text-xs text-teks-redup">Shelf {p.shelf}</p>
+                <p className="truncate text-xs text-teks-redup">{labelRak(p.rak)}</p>
               </div>
               <div className="flex h-5 gap-[2px]" style={{ width: `${(jml / maks) * 100}%` }}>
                 {SEGMEN.map((s) => {

@@ -8,6 +8,7 @@ import { bacaFileExcel } from "@/lib/excel/baca";
 import { gabungkanSheet, type HasilGabung, type HasilSheet } from "@/lib/excel/parser";
 import { dataSimpan, pesanErrorImport, susunPratinjau, type Pratinjau as DataPratinjau } from "@/lib/import";
 import { petaDariJson } from "@/lib/penempatan";
+import { ambilRak } from "@/lib/rak";
 import { createClient } from "@/lib/supabase/client";
 import type { Json, TabungBatch } from "@/types/database";
 import { HasilImport } from "./HasilImport";
@@ -75,11 +76,12 @@ export function ImportWizard() {
   async function hitungPratinjau(): Promise<boolean> {
     const g = gabungkanSheet(sheets.filter((s) => dipilih.has(s.nama)));
     const supabase = createClient();
-    const [penyakit, box, terisi, duplikat] = await Promise.all([
-      supabase.from("penyakit").select("kode, nama, shelf"),
+    const [penyakit, box, terisi, duplikat, rak] = await Promise.all([
+      supabase.from("penyakit").select("kode, nama"),
       supabase.from("box").select("id, freezer, shelf, rak, slot, no_box"),
       supabase.rpc("peta_terisi"),
       supabase.rpc("cek_duplikat", { p_tahun: tahunSekarang(), p_nomor: g.sampel.map((s) => s.no_sampel) }),
+      ambilRak(supabase),
     ]);
     const gagal = [penyakit, box, terisi, duplikat].find((r) => r.error);
     if (gagal?.error) throw gagal.error;
@@ -90,6 +92,7 @@ export function ImportWizard() {
         sampel: g.sampel,
         penyakit: penyakit.data ?? [],
         boxes: box.data ?? [],
+        rak,
         terisi: petaDariJson(terisi.data),
         nomorDiDb: new Set(duplikat.data ?? []),
       }),

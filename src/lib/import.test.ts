@@ -4,8 +4,12 @@ import { dataSimpan, pesanErrorImport, susunPratinjau } from "./import";
 import type { BoxPenempatan } from "./penempatan";
 
 const PENYAKIT = [
-  { kode: "ILI", nama: "ILI SARI & COVID-19", shelf: 1 },
-  { kode: "HPV", nama: "HPV", shelf: 2 },
+  { kode: "ILI", nama: "ILI SARI & COVID-19" },
+  { kode: "HPV", nama: "HPV" },
+];
+const RAK = [
+  { shelf: 1, rak: 1, penyakit_kode: "ILI" },
+  { shelf: 2, rak: 1, penyakit_kode: "HPV" },
 ];
 const BOXES: BoxPenempatan[] = [
   { id: 1, freezer: "C2", shelf: 1, rak: 1, slot: 1, no_box: 1 },
@@ -37,6 +41,7 @@ describe("susunPratinjau", () => {
       ],
       penyakit: PENYAKIT,
       boxes: BOXES,
+      rak: RAK,
       terisi: new Map([[1, new Set([1])]]),
       nomorDiDb: new Set(["2"]),
     });
@@ -52,24 +57,38 @@ describe("susunPratinjau", () => {
     expect(p.jumlahTabung).toBe(3);
     expect(p.ringkasan[0]).toMatchObject({
       kode: "ILI",
+      lokasi: "Shelf 1 Rak 1",
       jumlahSampel: 1,
-      tabung: { DNA_RNA: 1, RAW: 1, SLIDE: 0 },
+      tabung: { DNA_RNA: 1, RAW: 1, ALIQUOT: 0, SLIDE: 0 },
       kodePertama: "C21111-02",
       kodeTerakhir: "C21111-03",
     });
   });
 
-  it("shelf penuh masuk daftar gagal", () => {
+  it("rak penuh masuk daftar gagal", () => {
     const penuh = new Map([[2, new Set(Array.from({ length: 81 }, (_, i) => i + 1))]]);
     const p = susunPratinjau({
       sampel: [sampel("9", "HPV", ["DNA_RNA"])],
       penyakit: PENYAKIT,
       boxes: BOXES,
+      rak: RAK,
       terisi: penuh,
       nomorDiDb: new Set(),
     });
     expect(p.siap).toEqual([]);
-    expect(p.gagal[0].alasan).toBe("Shelf 2 penuh");
+    expect(p.gagal[0].alasan).toBe("Rak HPV penuh");
+  });
+
+  it("penyakit tanpa rak masuk daftar gagal dengan alasannya", () => {
+    const p = susunPratinjau({
+      sampel: [sampel("9", "HPV", ["DNA_RNA"])],
+      penyakit: PENYAKIT,
+      boxes: BOXES,
+      rak: RAK.filter((r) => r.penyakit_kode !== "HPV"),
+      terisi: new Map(),
+      nomorDiDb: new Set(),
+    });
+    expect(p.gagal[0].alasan).toBe("HPV belum punya rak");
   });
 
   it("dataSimpan hanya membawa field yang dibutuhkan fungsi database", () => {
@@ -77,6 +96,7 @@ describe("susunPratinjau", () => {
       sampel: [sampel("1", "ILI", ["DNA_RNA"])],
       penyakit: PENYAKIT,
       boxes: BOXES,
+      rak: RAK,
       terisi: new Map(),
       nomorDiDb: new Set(),
     });

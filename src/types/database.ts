@@ -35,10 +35,24 @@ export type Database = {
   public: {
     Tables: {
       penyakit: {
-        Row: { id: number; kode: string; nama: string; shelf: number };
-        Insert: { id?: number; kode: string; nama: string; shelf: number };
-        Update: { id?: number; kode?: string; nama?: string; shelf?: number };
+        Row: { id: number; kode: string; nama: string; wajib_shelf_bawah: boolean };
+        Insert: { id?: number; kode: string; nama: string; wajib_shelf_bawah?: boolean };
+        Update: { id?: number; kode?: string; nama?: string; wajib_shelf_bawah?: boolean };
         Relationships: [];
+      };
+      rak_penyakit: {
+        Row: { freezer: string; shelf: number; rak: number; penyakit_id: number };
+        Insert: { freezer?: string; shelf: number; rak: number; penyakit_id: number };
+        Update: { freezer?: string; shelf?: number; rak?: number; penyakit_id?: number };
+        Relationships: [
+          {
+            foreignKeyName: "rak_penyakit_penyakit_id_fkey";
+            columns: ["penyakit_id"];
+            isOneToOne: false;
+            referencedRelation: "penyakit";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       box: {
         Row: {
@@ -304,6 +318,12 @@ export type Database = {
     };
     Functions: {
       peta_terisi: { Args: never; Returns: Json };
+      peta_well_lama: { Args: never; Returns: Json };
+      isi_rak: { Args: never; Returns: Json };
+      atur_rak: {
+        Args: { p_shelf: number; p_rak: number; p_penyakit_kode: string | null };
+        Returns: Json;
+      };
       cek_duplikat: { Args: { p_tahun: number; p_nomor: string[] }; Returns: string[] };
       import_sampel: {
         Args: { p_tahun: number; p_catatan: string; p_sampel: Json };

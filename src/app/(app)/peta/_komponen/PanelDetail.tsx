@@ -11,6 +11,8 @@ type Props = {
   kode: string | null;
   sel: SelWell | null;
   peran: Peran;
+  /** Rak milik penyakit tabung ini, untuk petunjuk bila tabung salah rak. */
+  lokasiSeharusnya: string | null;
   saatAksi: (aksi: AksiPetugas, tabung: TabungDiWell) => void;
   saatKosongkan: (w: WellLamaDiWell) => void;
 };
@@ -26,7 +28,7 @@ function Baris({ label, children }: { label: string; children: React.ReactNode }
 
 const AKSI_UTAMA: AksiPetugas[] = ["SIMPAN", "PINJAM", "KEMBALI"];
 
-export function PanelDetail({ kode, sel, peran, saatAksi, saatKosongkan }: Props) {
+export function PanelDetail({ kode, sel, peran, lokasiSeharusnya, saatAksi, saatKosongkan }: Props) {
   if (!sel || !kode) {
     return (
       <div className="rounded-xl border border-dashed border-garis-kuat p-5 text-sm text-teks-redup">
@@ -69,6 +71,16 @@ export function PanelDetail({ kode, sel, peran, saatAksi, saatKosongkan }: Props
             <span className={peringatan ? "font-semibold text-bahaya" : ""}>{t.beku_cair}×</span>
           </Baris>
         </dl>
+
+        {t.perlu_pindah && (
+          <p className="flex items-start gap-2 rounded-lg bg-bahaya/10 px-3 py-2.5 text-sm text-bahaya">
+            <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
+            <span>
+              Rak ini bukan untuk {t.penyakit}.{" "}
+              {lokasiSeharusnya ? `Pindahkan ke ${lokasiSeharusnya}.` : "Penyakit ini belum punya rak. Hubungi admin."}
+            </span>
+          </p>
+        )}
 
         {peringatan && (
           <p className="flex items-start gap-2 rounded-lg bg-bahaya/10 px-3 py-2.5 text-sm text-bahaya">

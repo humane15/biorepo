@@ -25,7 +25,7 @@ function labelWell(s: SelWell): string {
   const nomor = `Well ${String(s.well).padStart(2, "0")}`;
   if (s.tabung) {
     const peringatan = perluPeringatan(s.tabung.beku_cair) ? `, beku-cair ${s.tabung.beku_cair} kali` : "";
-    return `${nomor}, ${LABEL_KEADAAN[s.keadaan]}, sampel ${s.tabung.no_sampel} ${labelTabung(s.tabung)}${peringatan}`;
+    return `${nomor}, ${LABEL_KEADAAN[s.keadaan]}, sampel ${s.tabung.no_sampel} ${labelTabung(s.tabung)}${peringatan}${s.tabung.perlu_pindah ? ", perlu dipindah" : ""}`;
   }
   if (s.wellLama) return `${nomor}, ${LABEL_KEADAAN.lama}, kode lama ${s.wellLama.kode_lama ?? "-"}`;
   return `${nomor}, ${LABEL_KEADAAN.kosong}`;
@@ -35,8 +35,8 @@ type Props = {
   judul: string;
   sel: SelWell[] | null;
   dipilih: number | null;
-  /** Mode pindah: hanya well kosong yang bisa diklik; well asal ditandai. */
-  modePindah: { wellAsal: number | null } | null;
+  /** Mode pindah: hanya well kosong di rak yang boleh; well asal ditandai. */
+  modePindah: { wellAsal: number | null; rakBoleh: boolean } | null;
   saatPilih: (well: number) => void;
 };
 
@@ -71,7 +71,7 @@ export function GridBox({ judul, sel, dipilih, modePindah, saatPilih }: Props) {
           (s) => {
             const aktif = s.well === dipilih;
             const asal = modePindah?.wellAsal === s.well;
-            const bisaDipilih = !sel ? false : modePindah ? s.keadaan === "kosong" : true;
+            const bisaDipilih = !sel ? false : modePindah ? modePindah.rakBoleh && s.keadaan === "kosong" : true;
             const peringatan = s.tabung && perluPeringatan(s.tabung.beku_cair);
             return (
               <button
@@ -90,10 +90,16 @@ export function GridBox({ judul, sel, dipilih, modePindah, saatPilih }: Props) {
                 title={labelWell(s)}
                 className={`relative flex aspect-square items-center justify-center rounded-full transition-transform ${
                   sel ? GAYA[s.keadaan] : "animate-pulse bg-sorot"
-                } ${aktif ? "ring-2 ring-accent ring-offset-2 ring-offset-permukaan" : ""} ${
+                } ${
+                  aktif
+                    ? "ring-2 ring-accent ring-offset-2 ring-offset-permukaan"
+                    : s.tabung?.perlu_pindah
+                      ? "ring-2 ring-bahaya"
+                      : ""
+                } ${
                   asal ? "outline-2 outline-offset-2 outline-dashed outline-teks" : ""
                 } ${modePindah && s.keadaan !== "kosong" ? "opacity-30" : ""} ${
-                  modePindah && s.keadaan === "kosong" ? "hover:border-accent hover:bg-accent-soft" : ""
+                  modePindah?.rakBoleh && s.keadaan === "kosong" ? "hover:border-accent hover:bg-accent-soft" : ""
                 } enabled:hover:scale-110 disabled:cursor-not-allowed`}
               >
                 {peringatan && (
@@ -130,6 +136,10 @@ function Legenda() {
           <span className="size-1.5 rounded-full bg-navy ring-1 ring-white" />
         </span>
         Beku-cair 3× atau lebih
+      </li>
+      <li className="flex items-center gap-2">
+        <span className="size-3.5 rounded-full bg-st-tersimpan ring-2 ring-bahaya" aria-hidden />
+        Perlu dipindah (salah rak)
       </li>
     </ul>
   );

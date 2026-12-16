@@ -4,6 +4,7 @@
 import type { SampelExcel } from "@/lib/excel/parser";
 import { tempatkan, type BoxPenempatan, type PetaTerisi, type Posisi } from "@/lib/penempatan";
 import { pesanIzin } from "@/lib/peran";
+import { labelRak, rakMilik, type RakPenyakit } from "@/lib/rak";
 import type { JenisTabung, Penyakit } from "@/types/database";
 
 export type SampelSiap = SampelExcel & {
@@ -13,7 +14,8 @@ export type SampelSiap = SampelExcel & {
 export type RingkasanPenyakit = {
   kode: string;
   nama: string;
-  shelf: number;
+  /** Rak milik penyakit, misalnya "Shelf 4 Rak 1-2". */
+  lokasi: string;
   jumlahSampel: number;
   tabung: Record<JenisTabung, number>;
   kodePertama: string | null;
@@ -24,7 +26,7 @@ export type Pratinjau = {
   siap: SampelSiap[];
   /** Sudah ada di database untuk tahun yang dipilih. */
   duplikatDb: SampelExcel[];
-  /** Shelf penuh atau penyakit tidak ada di tabel penyakit. */
+  /** Rak penuh, belum punya rak, atau penyakit tidak ada di tabel penyakit. */
   gagal: { sampel: SampelExcel; alasan: string }[];
   ringkasan: RingkasanPenyakit[];
   jumlahTabung: number;
@@ -32,8 +34,9 @@ export type Pratinjau = {
 
 export function susunPratinjau(input: {
   sampel: SampelExcel[];
-  penyakit: Pick<Penyakit, "kode" | "nama" | "shelf">[];
+  penyakit: Pick<Penyakit, "kode" | "nama">[];
   boxes: BoxPenempatan[];
+  rak: RakPenyakit[];
   terisi: PetaTerisi;
   nomorDiDb: Set<string>;
 }): Pratinjau {
@@ -52,10 +55,11 @@ export function susunPratinjau(input: {
   const hasil = tempatkan(
     calon.map((s) => ({
       kunci: s.no_sampel,
-      shelf: penyakitPerKode.get(s.penyakit_kode)!.shelf,
+      penyakit_kode: s.penyakit_kode,
       jumlahTabung: s.tabung.length,
     })),
     input.boxes,
+    input.rak,
     input.terisi,
   );
 
@@ -63,17 +67,20 @@ export function susunPratinjau(input: {
   for (const s of calon) {
     const posisi = hasil.posisi.get(s.no_sampel);
     if (!posisi) {
-      gagal.push({
-        sampel: s,
-        alasan: `Shelf ${penyakitPerKode.get(s.penyakit_kode)!.shelf} penuh`,
-      });
+      const { kode, nama } = penyakitPerKode.get(s.penyakit_kode)!;
+      const adaRak = rakMilik(input.rak, kode).length > 0;
+      gagal.push({ sampel: s, alasan: adaRak ? `Rak ${nama} penuh` : `${nama} belum punya rak` });
       continue;
     }
     siap.push({ ...s, posisi: posisi.map((p, i) => ({ ...p, jenis: s.tabung[i] })) });
   }
 
   const ringkasan: RingkasanPenyakit[] = [];
-  for (const p of [...input.penyakit].sort((a, b) => a.shelf - b.shelf)) {
+  const rakPertama = (kode: string) => {
+    const [r] = rakMilik(input.rak, kode);
+    return r ? r.shelf * 10 + r.rak : Infinity;
+  };
+  for (const p of [...input.penyakit].sort((a, b) => rakPertama(a.kode) - rakPertama(b.kode))) {
     const milik = siap.filter((s) => s.penyakit_kode === p.kode);
     if (milik.length === 0) continue;
     const tabung: Record<JenisTabung, number> = { DNA_RNA: 0, RAW: 0, ALIQUOT: 0, SLIDE: 0 };
@@ -82,7 +89,7 @@ export function susunPratinjau(input: {
     ringkasan.push({
       kode: p.kode,
       nama: p.nama,
-      shelf: p.shelf,
+      lokasi: labelRak(rakMilik(input.rak, p.kode)),
       jumlahSampel: milik.length,
       tabung,
       kodePertama: semuaKode[0] ?? null,
@@ -130,7 +137,7 @@ export function pesanErrorImport(pesan: string | undefined): {
         teks: `Sampel ${nilai} baru saja diimpor oleh petugas lain. Pratinjau sudah diperbarui. Periksa lalu simpan lagi.`,
       };
     case "BOX_TIDAK_SESUAI":
-      return { jenis: "lain", teks: `Posisi sampel ${nilai} tidak sesuai shelf penyakitnya.` };
+      return { jenis: "lain", teks: `Posisi sampel ${nilai} tidak sesuai rak penyakitnya. Rak mungkin baru diubah admin; buat pratinjau lagi.` };
     case "PENYAKIT_TIDAK_DIKENAL":
       return { jenis: "lain", teks: `Kode penyakit ${nilai} tidak ada di database.` };
     case "TANPA_TABUNG":

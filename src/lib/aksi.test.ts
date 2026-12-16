@@ -26,7 +26,8 @@ describe("catatanWajib", () => {
 
 describe("pesanErrorAksi", () => {
   it("menerjemahkan kode error database", () => {
-    expect(pesanErrorAksi("SHELF_TIDAK_SESUAI:2")).toContain("Shelf 2");
+    expect(pesanErrorAksi("RAK_TIDAK_SESUAI:1116")).toContain("1116");
+    expect(pesanErrorAksi("WAJIB_SHELF_BAWAH")).toContain("Shelf 1");
     expect(pesanErrorAksi("WELL_TERISI:C21111-01")).toContain("C21111-01");
     expect(pesanErrorAksi("HANYA_ADMIN")).toBe("Aksi ini hanya untuk admin.");
     expect(pesanErrorAksi("TypeError: Failed to fetch")).toContain("koneksi");

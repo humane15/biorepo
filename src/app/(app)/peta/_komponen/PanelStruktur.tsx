@@ -3,16 +3,18 @@
 import { STRUKTUR } from "@/lib/lokasi";
 import type { PetaTerisi } from "@/lib/penempatan";
 import type { PilihanPeta } from "@/lib/peta";
-import { kunciBox, type PenyakitShelf, type Ringkasan } from "./tipe";
+import type { PosisiRak, RakPenyakit } from "@/lib/rak";
+import { kunciBox, type NamaPenyakit, type Ringkasan } from "./tipe";
 
 type Props = {
   pilihan: PilihanPeta;
-  penyakit: PenyakitShelf[];
+  penyakit: NamaPenyakit[];
+  rak: RakPenyakit[];
   ringkasan: Ringkasan | null;
   terisi: PetaTerisi;
   idBox: Map<string, number>;
-  /** Saat mode pindah, hanya shelf ini yang bisa dipilih. */
-  kunciShelf: number | null;
+  /** Saat mode pindah, hanya rak ini yang bisa dipilih. */
+  rakBoleh: PosisiRak[] | null;
   saatPilih: (p: Partial<Omit<PilihanPeta, "well">>) => void;
 };
 
@@ -24,12 +26,14 @@ function Segmen({
   aktif,
   saatPilih,
   keterangan,
+  bisa,
 }: {
   label: string;
   jumlah: number;
   aktif: number;
   saatPilih: (n: number) => void;
   keterangan?: (n: number) => string;
+  bisa?: (n: number) => boolean;
 }) {
   return (
     <div className="flex items-center gap-3">
@@ -39,10 +43,11 @@ function Segmen({
           <button
             key={n}
             type="button"
+            disabled={bisa ? !bisa(n) : false}
             onClick={() => saatPilih(n)}
             aria-pressed={n === aktif}
             title={keterangan?.(n)}
-            className={`min-w-9 rounded-md px-2.5 py-1.5 text-sm tabular-nums transition-colors ${
+            className={`min-w-9 rounded-md px-2.5 py-1.5 text-sm tabular-nums transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
               n === aktif
                 ? "bg-accent font-semibold text-navy"
                 : "border border-garis-kuat text-teks-redup hover:text-teks"
@@ -56,30 +61,35 @@ function Segmen({
   );
 }
 
-export function PanelStruktur({ pilihan, penyakit, ringkasan, terisi, idBox, kunciShelf, saatPilih }: Props) {
+export function PanelStruktur({ pilihan, penyakit, rak, ringkasan, terisi, idBox, rakBoleh, saatPilih }: Props) {
+  const nama = new Map(penyakit.map((p) => [p.kode, p.nama]));
+  const namaRak = (shelf: number, n: number) => {
+    const milik = rak.find((r) => r.shelf === shelf && r.rak === n);
+    return milik ? (nama.get(milik.penyakit_kode) ?? milik.penyakit_kode) : null;
+  };
   const namaShelf = (s: number) =>
-    penyakit
-      .filter((p) => p.shelf === s)
-      .map((p) => p.nama)
-      .join(", ") || "Belum ada penyakit";
+    [...new Set(urutan(STRUKTUR.rak).map((n) => namaRak(s, n)))].filter(Boolean).join(", ") || "Belum ada penyakit";
+  const boleh = (shelf: number, n: number) =>
+    !rakBoleh || rakBoleh.some((r) => r.shelf === shelf && r.rak === n);
 
   const isiBox = (b: number) =>
     terisi.get(idBox.get(kunciBox(pilihan.shelf, pilihan.rak, pilihan.slot, b)) ?? -1)?.size ?? 0;
 
   return (
     <div className="space-y-6">
-      <ul className="space-y-1.5" aria-label="Shelf">
-        {urutan(STRUKTUR.shelf).map((s) => {
+      {/* Shelf 5 di atas dan Shelf 1 di bawah, sama seperti di freezer. */}
+      <ul className="space-y-1.5" aria-label="Shelf, dari atas ke bawah">
+        {urutan(STRUKTUR.shelf).reverse().map((s) => {
           const aktif = s === pilihan.shelf;
-          const dikunci = kunciShelf !== null && kunciShelf !== s;
+          const rakPertama = urutan(STRUKTUR.rak).find((n) => boleh(s, n));
           const ps = ringkasan?.per_shelf[String(s)];
           const persen = ps && ps.kapasitas > 0 ? (ps.terisi / ps.kapasitas) * 100 : 0;
           return (
             <li key={s}>
               <button
                 type="button"
-                disabled={dikunci}
-                onClick={() => saatPilih({ shelf: s, rak: 1, slot: 1, box: 1 })}
+                disabled={!rakPertama}
+                onClick={() => saatPilih({ shelf: s, rak: rakPertama, slot: 1, box: 1 })}
                 aria-pressed={aktif}
                 className={`w-full rounded-lg border px-3.5 py-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
                   aktif ? "border-garis-kuat bg-sorot" : "border-transparent hover:bg-sorot"
@@ -105,7 +115,17 @@ export function PanelStruktur({ pilihan, penyakit, ringkasan, terisi, idBox, kun
       </ul>
 
       <div className="space-y-3 border-t border-garis pt-5">
-        <Segmen label="Rak" jumlah={STRUKTUR.rak} aktif={pilihan.rak} saatPilih={(rak) => saatPilih({ rak })} />
+        <Segmen
+          label="Rak"
+          jumlah={STRUKTUR.rak}
+          aktif={pilihan.rak}
+          saatPilih={(n) => saatPilih({ rak: n })}
+          keterangan={(n) => namaRak(pilihan.shelf, n) ?? "Belum ada penyakit"}
+          bisa={(n) => boleh(pilihan.shelf, n)}
+        />
+        <p className="pl-[52px] text-xs text-teks-redup">
+          Rak {pilihan.rak}: {namaRak(pilihan.shelf, pilihan.rak) ?? "belum ada penyakit"}
+        </p>
         <Segmen label="Slot" jumlah={STRUKTUR.slot} aktif={pilihan.slot} saatPilih={(slot) => saatPilih({ slot })} />
         <Segmen
           label="Box"

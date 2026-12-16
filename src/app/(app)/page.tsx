@@ -13,7 +13,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { JenisTabung } from "@/types/database";
 import { GrafikBulan } from "./_dashboard/GrafikBulan";
 import { GrafikPenyakit } from "./_dashboard/GrafikPenyakit";
-import { KapasitasShelf } from "./_dashboard/KapasitasShelf";
+import { KapasitasPenyakit } from "./_dashboard/KapasitasPenyakit";
 import type { StatistikDashboard } from "./_dashboard/tipe";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -58,7 +58,7 @@ async function IsiDashboard({ searchParams }: { searchParams: PageProps<"/">["se
   if (stat.error || ringkas.error) {
     return (
       <p role="alert" className={kotakError}>
-        Dashboard gagal dimuat: {(stat.error ?? ringkas.error)?.message}. Pastikan migrasi Tahap 5 sudah dijalankan.
+        Dashboard gagal dimuat: {(stat.error ?? ringkas.error)?.message}. Pastikan semua migrasi sudah dijalankan.
       </p>
     );
   }
@@ -107,8 +107,8 @@ async function IsiDashboard({ searchParams }: { searchParams: PageProps<"/">["se
           <GrafikBulan data={gabungPerBulan(s.per_bulan)} tahun={tahun} />
         </Panel>
 
-        <Panel judul="Kapasitas tiap shelf">
-          <KapasitasShelf perShelf={r.per_shelf} penyakit={s.per_penyakit} />
+        <Panel judul="Kapasitas rak per penyakit">
+          <KapasitasPenyakit penyakit={s.per_penyakit} perluPindah={s.perlu_pindah} />
         </Panel>
 
         <Panel
