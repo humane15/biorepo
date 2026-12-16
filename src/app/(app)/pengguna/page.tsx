@@ -29,23 +29,23 @@ export default function HalamanPengguna() {
   return (
     <div className="max-w-4xl space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-es sm:text-3xl">Pengguna</h1>
-        <p className="mt-2 max-w-2xl text-es-redup">Atur nama dan peran setiap akun.</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-teks sm:text-3xl">Pengguna</h1>
+        <p className="mt-2 max-w-2xl text-teks-redup">Atur nama dan peran setiap akun.</p>
       </div>
 
-      <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-grafit-naik" />}>
+      <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-sorot" />}>
         <IsiPengguna />
       </Suspense>
 
       <section className="max-w-2xl rounded-xl border border-garis p-5 text-sm">
-        <h2 className="font-semibold text-es">Menambah akun baru</h2>
-        <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-es-redup">
+        <h2 className="font-semibold text-teks">Menambah akun baru</h2>
+        <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-teks-redup">
           <li>Buka Supabase Dashboard, lalu Authentication, lalu Users.</li>
           <li>Klik Add user, pilih Create new user, isi email dan kata sandi.</li>
           <li>Centang Auto Confirm User, lalu Create user.</li>
           <li>Akun langsung muncul di tabel di atas. Atur nama dan perannya di sini, sebelum atau sesudah login pertama.</li>
         </ol>
-        <p className="mt-3 text-es-samar">
+        <p className="mt-3 text-teks-redup">
           Akun tidak bisa dibuat dari aplikasi ini karena aplikasi sengaja tidak memegang kunci rahasia Supabase.
         </p>
       </section>

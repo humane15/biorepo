@@ -25,9 +25,9 @@ export function KapasitasShelf({
           <li key={s}>
             <div className="flex items-baseline justify-between gap-3 text-sm">
               <span className="min-w-0 truncate">
-                <span className="text-es">Shelf {s}</span> <span className="text-es-redup">{nama}</span>
+                <span className="text-teks">Shelf {s}</span> <span className="text-teks-redup">{nama}</span>
               </span>
-              <span className="shrink-0 tabular-nums text-es">
+              <span className="shrink-0 tabular-nums text-teks">
                 {persen.toLocaleString("id-ID", { maximumFractionDigits: 1 })}%
               </span>
             </div>
@@ -40,11 +40,11 @@ export function KapasitasShelf({
               aria-label={`Shelf ${s} terisi`}
             >
               <div
-                className={`h-full rounded-full ${penuh ? "bg-bahaya" : "bg-es-redup"}`}
+                className={`h-full rounded-full ${penuh ? "bg-bahaya" : "bg-main"}`}
                 style={{ width: `${Math.min(persen, 100)}%` }}
               />
             </div>
-            <p className="mt-1 flex items-center gap-1.5 text-xs text-es-samar">
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-teks-redup">
               {penuh && (
                 <>
                   <AlertTriangle className="size-3.5 text-bahaya" aria-hidden />

@@ -7,7 +7,7 @@ type Props = {
 };
 
 /**
- * Ilustrasi satu box 9x9. Well yang terisi berwarna glacier,
+ * Ilustrasi satu box 9x9. Well yang terisi berwarna navy,
  * well berikutnya (yang akan diisi penempatan otomatis) menyala.
  */
 export function GridWell({ terisi, className = "" }: Props) {
@@ -31,16 +31,16 @@ export function GridWell({ terisi, className = "" }: Props) {
           const well = i + 1;
           const gaya =
             well === berikutnya
-              ? "well-menyala bg-apel"
+              ? "well-menyala bg-accent"
               : well <= terisi
-                ? "bg-es/85"
+                ? "bg-teks"
                 : "border border-garis-kuat";
           return <span key={well} className={`aspect-square rounded-full ${gaya}`} />;
         })}
       </div>
-      <figcaption className="mt-4 flex items-baseline justify-between gap-4 text-sm text-es-redup">
+      <figcaption className="mt-4 flex items-baseline justify-between gap-4 text-sm text-teks">
         <span>Well berikutnya</span>
-        <span className="font-mono text-base text-apel">{kode}</span>
+        <span className="font-mono text-base font-semibold text-teks">{kode}</span>
       </figcaption>
     </figure>
   );

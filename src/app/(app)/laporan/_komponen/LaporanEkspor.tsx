@@ -25,7 +25,7 @@ type Props = {
 
 const angka = (n: number) => n.toLocaleString("id-ID");
 const gayaPilih =
-  "mt-1 w-full rounded-lg border border-garis-kuat bg-grafit-turun px-3 py-2 text-sm text-es outline-none focus:border-apel";
+  "mt-1 w-full rounded-lg border border-garis-kuat bg-permukaan px-3 py-2 text-sm text-teks outline-none focus:border-accent";
 const URUTAN_STATUS: StatusTabung[] = ["TERSIMPAN", "MENUNGGU", "DIPINJAM", "DIDISTRIBUSI", "DIMUSNAHKAN"];
 
 export function LaporanEkspor({ penyakit, tahunTersedia, tahunAwal }: Props) {
@@ -101,7 +101,7 @@ export function LaporanEkspor({ penyakit, tahunTersedia, tahunAwal }: Props) {
   return (
     <div className="space-y-8">
       <div className="grid max-w-3xl gap-3 sm:grid-cols-3">
-        <label className="text-sm text-es-redup">
+        <label className="text-sm text-teks-redup">
           Tahun
           <select value={tahun} onChange={(e) => ubah("tahun", e.target.value)} className={gayaPilih}>
             {pilihanTahun.map((t) => (
@@ -111,7 +111,7 @@ export function LaporanEkspor({ penyakit, tahunTersedia, tahunAwal }: Props) {
             ))}
           </select>
         </label>
-        <label className="text-sm text-es-redup">
+        <label className="text-sm text-teks-redup">
           Triwulan
           <select value={triwulan ?? ""} onChange={(e) => ubah("tw", e.target.value)} className={gayaPilih}>
             <option value="">Semua (setahun)</option>
@@ -122,7 +122,7 @@ export function LaporanEkspor({ penyakit, tahunTersedia, tahunAwal }: Props) {
             ))}
           </select>
         </label>
-        <label className="text-sm text-es-redup">
+        <label className="text-sm text-teks-redup">
           Penyakit
           <select value={kodePenyakit ?? ""} onChange={(e) => ubah("penyakit", e.target.value)} className={gayaPilih}>
             <option value="">Semua penyakit</option>
@@ -156,7 +156,7 @@ export function LaporanEkspor({ penyakit, tahunTersedia, tahunAwal }: Props) {
           )}
           Ekspor Excel
         </button>
-        <p className="text-sm text-es-redup">
+        <p className="text-sm text-teks-redup">
           {memuat
             ? "Memuat data…"
             : jumlahSampel > 0
@@ -173,13 +173,13 @@ export function LaporanEkspor({ penyakit, tahunTersedia, tahunAwal }: Props) {
         return (
           <section key={sh.kode} className="space-y-3">
             <div>
-              <h2 className="font-semibold text-es">
+              <h2 className="font-semibold text-teks">
                 Sheet {sh.nama}{" "}
-                <span className="font-normal text-es-redup">
+                <span className="font-normal text-teks-redup">
                   ({angka(sh.sampel.length)} sampel, {angka(jumlahTabung)} tabung)
                 </span>
               </h2>
-              <p className="mt-1 text-sm text-es-redup">
+              <p className="mt-1 text-sm text-teks-redup">
                 {URUTAN_STATUS.filter((st) => status.get(st))
                   .map((st) => `${LABEL_STATUS[st]} ${angka(status.get(st)!)}`)
                   .join(", ")}
@@ -187,7 +187,7 @@ export function LaporanEkspor({ penyakit, tahunTersedia, tahunAwal }: Props) {
             </div>
             <div className="overflow-x-auto rounded-xl border border-garis">
               <table className="w-full min-w-[1100px] text-left text-xs">
-                <thead className="text-es-redup">
+                <thead className="text-teks-redup">
                   <tr className="border-b border-garis">
                     {baris[0].map((h, i) => (
                       <th key={i} className="whitespace-nowrap px-3 py-2 font-normal">
@@ -200,7 +200,7 @@ export function LaporanEkspor({ penyakit, tahunTersedia, tahunAwal }: Props) {
                   {baris.slice(1, 11).map((r, i) => (
                     <tr key={i} className="border-b border-garis last:border-0">
                       {r.map((c, j) => (
-                        <td key={j} className={`whitespace-nowrap px-3 py-1.5 ${j >= 9 && j % 2 === 1 ? "font-mono" : ""} text-es`}>
+                        <td key={j} className={`whitespace-nowrap px-3 py-1.5 ${j >= 9 && j % 2 === 1 ? "font-mono" : ""} text-teks`}>
                           {c ?? ""}
                         </td>
                       ))}
@@ -210,7 +210,7 @@ export function LaporanEkspor({ penyakit, tahunTersedia, tahunAwal }: Props) {
               </table>
             </div>
             {sh.sampel.length > 10 && (
-              <p className="text-xs text-es-samar">
+              <p className="text-xs text-teks-redup">
                 Pratinjau 10 baris pertama. File Excel berisi semua {angka(sh.sampel.length)} baris.
               </p>
             )}

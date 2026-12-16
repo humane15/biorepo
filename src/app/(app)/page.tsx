@@ -34,7 +34,7 @@ function Panel({ judul, aksi, children }: { judul: string; aksi?: ReactNode; chi
   return (
     <section className="rounded-xl border border-garis p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-semibold text-es">{judul}</h2>
+        <h2 className="font-semibold text-teks">{judul}</h2>
         {aksi}
       </div>
       {children}
@@ -87,7 +87,7 @@ async function IsiDashboard({ searchParams }: { searchParams: PageProps<"/">["se
                 id="tahun-dashboard"
                 name="tahun"
                 defaultValue={tahun}
-                className="rounded-lg border border-garis-kuat bg-grafit-turun px-2.5 py-1.5 text-sm text-es outline-none focus:border-apel"
+                className="rounded-lg border border-garis-kuat bg-permukaan px-2.5 py-1.5 text-sm text-teks outline-none focus:border-accent"
               >
                 {pilihanTahun.map((y) => (
                   <option key={y} value={y}>
@@ -97,7 +97,7 @@ async function IsiDashboard({ searchParams }: { searchParams: PageProps<"/">["se
               </select>
               <button
                 type="submit"
-                className="rounded-lg border border-garis-kuat px-2.5 py-1.5 text-sm text-es-redup hover:text-es"
+                className="rounded-lg border border-garis-kuat px-2.5 py-1.5 text-sm text-teks-redup hover:text-teks"
               >
                 Tampilkan
               </button>
@@ -114,15 +114,15 @@ async function IsiDashboard({ searchParams }: { searchParams: PageProps<"/">["se
         <Panel
           judul="Aktivitas terbaru"
           aksi={
-            <Link href="/audit" className="text-sm text-es-redup underline-offset-2 hover:text-es hover:underline">
+            <Link href="/audit" className="text-sm text-teks-redup underline-offset-2 hover:text-teks hover:underline">
               Lihat semua
             </Link>
           }
         >
           {(aktivitas.data ?? []).length === 0 ? (
-            <p className="text-sm text-es-redup">
+            <p className="text-sm text-teks-redup">
               Belum ada aktivitas. Mulai dengan{" "}
-              <Link href="/import" className="text-es underline underline-offset-2">
+              <Link href="/import" className="text-teks underline underline-offset-2">
                 mengimpor file instalasi
               </Link>
               .
@@ -132,15 +132,15 @@ async function IsiDashboard({ searchParams }: { searchParams: PageProps<"/">["se
               {aktivitas.data!.map((a) => (
                 <li key={a.id} className="flex items-baseline justify-between gap-4 py-2.5">
                   <span className="min-w-0">
-                    <span className="text-es">{LABEL_AKSI_AUDIT[a.aksi] ?? a.aksi}</span>{" "}
-                    <span className="text-es-redup">
+                    <span className="text-teks">{LABEL_AKSI_AUDIT[a.aksi] ?? a.aksi}</span>{" "}
+                    <span className="text-teks-redup">
                       {a.no_sampel
                         ? `${a.no_sampel}/${a.tahun} ${LABEL_JENIS[a.jenis as JenisTabung] ?? ""}`
                         : `data lama ${a.kode_lama ?? ""}`}
                     </span>
-                    <span className="block truncate text-xs text-es-samar">{a.nama_pengguna ?? "-"}</span>
+                    <span className="block truncate text-xs text-teks-redup">{a.nama_pengguna ?? "-"}</span>
                   </span>
-                  <span className="shrink-0 tabular-nums text-xs text-es-samar">
+                  <span className="shrink-0 tabular-nums text-xs text-teks-redup">
                     {formatWaktu.format(new Date(a.waktu))}
                   </span>
                 </li>
@@ -156,8 +156,8 @@ async function IsiDashboard({ searchParams }: { searchParams: PageProps<"/">["se
 export default function HalamanDashboard({ searchParams }: PageProps<"/">) {
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold tracking-tight text-es sm:text-3xl">Dashboard</h1>
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-grafit-naik" />}>
+      <h1 className="text-2xl font-semibold tracking-tight text-teks sm:text-3xl">Dashboard</h1>
+      <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-sorot" />}>
         <IsiDashboard searchParams={searchParams} />
       </Suspense>
     </div>

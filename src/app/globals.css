@@ -2,68 +2,113 @@
 
 /*
  * Palet SIGAP-BIO, aturan 60-30-10
- *  60%  Raven Graphite #1F2024  latar, kartu, sidebar
- *  30%  Glacier Blue   #C2D4E0  teks utama, angka besar, ikon, garis, data sekunder
- *  10%  Sour Apple     #C6FF1A  hanya hal terpenting: tombol utama, status aktif, sorotan, angka kunci
- * Warna lain hanya untuk makna (error, dan status well di Tahap 3).
+ *  60%  Cornflower Gloss #6E9BE8  header, kartu ringkasan, elemen brand, tombol sekunder
+ *  30%  Harbor Navy      #17213F  sidebar, teks utama, heading, ikon, garis tegas
+ *  10%  Fuchsia Riot     #FF2A9C  hanya yang harus menonjol: tombol utama, link aktif,
+ *                                 focus ring, toggle aktif, sorotan. Jangan untuk latar besar.
+ *
+ * Kontras (WCAG AA):
+ *  - di atas Cornflower: teks Navy (5,7:1), jangan putih atau navy-soft
+ *  - di atas Navy: putih atau main-soft
+ *  - di atas Fuchsia: teks Navy (4,6:1); putih hanya 3,5:1 sehingga tidak dipakai
+ *  - Fuchsia sebagai warna teks hanya untuk teks besar (>= 24px); teks kecil tetap Navy
+ * Warna lain hanya untuk makna (error dan status well).
  */
 @theme {
-  --color-grafit: #1f2024;
-  --color-grafit-naik: #26282d; /* permukaan sedikit terangkat: kartu, input */
-  --color-grafit-turun: #1a1b1e; /* permukaan tenggelam: kolom input, latar sidebar mobile */
+  /* Primitif palet. Jangan menambah warna di luar daftar ini. */
+  --color-main: #6e9be8;
+  --color-main-hover: #5a86d6;
+  --color-main-soft: #eef3fc;
 
-  --color-es: #c2d4e0;
-  --color-es-redup: rgb(194 212 224 / 0.62);
-  --color-es-samar: rgb(194 212 224 / 0.38);
-  --color-garis: rgb(194 212 224 / 0.12);
-  --color-garis-kuat: rgb(194 212 224 / 0.22);
+  --color-navy: #17213f;
+  --color-navy-soft: #4a5578;
+  --color-navy-surface: #24305a;
 
-  --color-apel: #c6ff1a;
-  --color-apel-tekan: #b2e817;
+  --color-accent: #ff2a9c;
+  --color-accent-hover: #e61f88;
+  --color-accent-soft: #ffe3f2;
 
-  --color-bahaya: #ff8f87;
+  --color-bg: #f7f9fd;
+  --color-white: #ffffff;
 
-  /* Status well (makna dari prompt: abu, kuning, merah, biru), nada untuk latar gelap.
-     Divalidasi dengan validator palet dataviz (mode gelap, permukaan #1F2024):
-     lightness band, chroma, pemisahan buta warna, dan pembeda penglihatan normal lolos.
-     Data lama kontrasnya < 3:1, jadi selalu disertai legenda/label/tabel. */
-  --color-st-tersimpan: #e9504d;
-  --color-st-lama: #9b424d;
-  --color-st-menunggu: #c69612;
-  --color-st-dipinjam: #4697e4;
+  /* Token peran: mengikuti permukaan tempat elemen berada.
+     Nilainya dibalik di dalam .permukaan-navy (sidebar dan laci menu). */
+  --color-teks: var(--color-navy);
+  --color-teks-redup: var(--color-navy-soft);
+  --color-permukaan: var(--color-white); /* kartu, panel, input, dialog */
+  --color-sorot: var(--color-main-soft); /* hover baris/tombol, skeleton */
+  --color-garis: rgb(23 33 63 / 0.12); /* Navy transparan */
+  --color-garis-kuat: rgb(23 33 63 / 0.24);
+
+  /* Error: merah condong oranye supaya tidak tertukar dengan Fuchsia. 6,5:1 di atas putih. */
+  --color-bahaya: #b42318;
+
+  /* Status well (makna dari prompt: abu, kuning, merah, biru), nada untuk latar terang.
+     Divalidasi dengan validator palet dataviz (mode terang, permukaan #FFFFFF):
+     lightness band, chroma, pemisahan buta warna, pembeda penglihatan normal, dan
+     kontras >= 3:1 lolos. Merah dijauhkan dari Fuchsia (ΔE 17) dan biru dibuat lebih
+     gelap dari Cornflower (ΔE 19) supaya status tidak tertukar dengan warna brand. */
+  --color-st-tersimpan: #d92d20;
+  --color-st-lama: #8a3b44;
+  --color-st-menunggu: #b07d0a;
+  --color-st-dipinjam: #2560c0;
 
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
+@layer components {
+  /* Permukaan gelap (sidebar, laci menu mobile): teks putih, kartu navy-surface. */
+  .permukaan-navy {
+    --color-teks: var(--color-white);
+    --color-teks-redup: var(--color-main-soft);
+    --color-permukaan: var(--color-navy-surface);
+    --color-sorot: var(--color-navy-surface);
+    --color-garis: rgb(255 255 255 / 0.12);
+    --color-garis-kuat: rgb(255 255 255 / 0.24);
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+
+  /* Permukaan Cornflower (header, hero login, kartu ringkasan). Teks di dalamnya
+     memakai text-teks (Navy penuh, 5,7:1); jangan text-teks-redup (hanya 2,6:1). */
+  .permukaan-main {
+    --color-garis-kuat: rgb(23 33 63 / 0.32);
+    background: var(--color-main);
+    color: var(--color-navy);
+  }
+}
+
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background: var(--color-grafit);
-  color: var(--color-es);
+  background: var(--color-bg);
+  color: var(--color-navy);
 }
 
 ::selection {
-  background: var(--color-apel);
-  color: var(--color-grafit);
+  background: var(--color-accent);
+  color: var(--color-navy);
 }
 
-/* Fokus keyboard selalu terlihat, memakai warna aksen. */
+/* Fokus keyboard selalu terlihat: cincin Fuchsia dengan celah putih,
+   supaya tetap kontras di atas putih, Cornflower, maupun Navy. */
 :focus-visible {
-  outline: 2px solid var(--color-apel);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-white);
 }
 
 /* Satu-satunya gerak otomatis: well berikutnya "berdenyut" pelan di halaman login. */
 @keyframes denyut-well {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(198 255 26 / 0.45);
+    box-shadow: 0 0 0 0 rgb(255 42 156 / 0.45);
   }
   50% {
-    box-shadow: 0 0 0 7px rgb(198 255 26 / 0);
+    box-shadow: 0 0 0 7px rgb(255 42 156 / 0);
   }
 }
 

@@ -61,7 +61,7 @@ export function GridBox({ judul, sel, dipilih, modePindah, saatPilih }: Props) {
 
   return (
     <div>
-      <h2 className="font-semibold text-es">{judul}</h2>
+      <h2 className="font-semibold text-teks">{judul}</h2>
       <div
         className="mt-4 grid aspect-square w-full max-w-[34rem] grid-cols-9 gap-[2.2%] rounded-2xl border border-garis p-[3.5%]"
         aria-label={`${judul}, 81 well`}
@@ -89,15 +89,15 @@ export function GridBox({ judul, sel, dipilih, modePindah, saatPilih }: Props) {
                 aria-pressed={aktif}
                 title={labelWell(s)}
                 className={`relative flex aspect-square items-center justify-center rounded-full transition-transform ${
-                  sel ? GAYA[s.keadaan] : "animate-pulse bg-grafit-naik"
-                } ${aktif ? "ring-2 ring-apel ring-offset-2 ring-offset-grafit" : ""} ${
-                  asal ? "outline-2 outline-offset-2 outline-dashed outline-es" : ""
+                  sel ? GAYA[s.keadaan] : "animate-pulse bg-sorot"
+                } ${aktif ? "ring-2 ring-accent ring-offset-2 ring-offset-permukaan" : ""} ${
+                  asal ? "outline-2 outline-offset-2 outline-dashed outline-teks" : ""
                 } ${modePindah && s.keadaan !== "kosong" ? "opacity-30" : ""} ${
-                  modePindah && s.keadaan === "kosong" ? "hover:border-apel hover:bg-apel/15" : ""
+                  modePindah && s.keadaan === "kosong" ? "hover:border-accent hover:bg-accent-soft" : ""
                 } enabled:hover:scale-110 disabled:cursor-not-allowed`}
               >
                 {peringatan && (
-                  <span className="size-[34%] rounded-full bg-grafit ring-1 ring-white/80" aria-hidden />
+                  <span className="size-[34%] rounded-full bg-navy ring-1 ring-white" aria-hidden />
                 )}
               </button>
             );
@@ -118,7 +118,7 @@ function Legenda() {
     ["bg-st-dipinjam", "Dipinjam"],
   ];
   return (
-    <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-es-redup">
+    <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-teks-redup">
       {item.map(([gaya, label]) => (
         <li key={label} className="flex items-center gap-2">
           <span className={`size-3.5 rounded-full ${gaya}`} aria-hidden />
@@ -127,7 +127,7 @@ function Legenda() {
       ))}
       <li className="flex items-center gap-2">
         <span className="flex size-3.5 items-center justify-center rounded-full bg-st-tersimpan" aria-hidden>
-          <span className="size-1.5 rounded-full bg-grafit ring-1 ring-white/80" />
+          <span className="size-1.5 rounded-full bg-navy ring-1 ring-white" />
         </span>
         Beku-cair 3× atau lebih
       </li>

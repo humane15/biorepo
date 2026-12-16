@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Izinkan akses dev server dari perangkat lain di jaringan lokal (HP/laptop lain).
+  allowedDevOrigins: ["10.140.205.14"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

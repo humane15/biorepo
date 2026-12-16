@@ -42,9 +42,9 @@ export function PilihBatch({ saatPilih, sibuk }: { saatPilih: (waktu: string) =>
       </button>
       {error && <p className="mt-2 text-sm text-bahaya">{error}</p>}
       {batch && (
-        <div className="absolute left-0 top-full z-20 mt-2 w-[min(26rem,calc(100vw-2rem))] rounded-xl border border-garis-kuat bg-grafit p-1.5 shadow-2xl">
+        <div className="absolute left-0 top-full z-20 mt-2 w-[min(26rem,calc(100vw-2rem))] rounded-xl border border-garis-kuat bg-permukaan p-1.5 shadow-2xl">
           {batch.length === 0 ? (
-            <p className="px-3 py-2.5 text-sm text-es-redup">Belum ada import.</p>
+            <p className="px-3 py-2.5 text-sm text-teks-redup">Belum ada import.</p>
           ) : (
             <ul>
               {batch.map((b) => (
@@ -55,10 +55,10 @@ export function PilihBatch({ saatPilih, sibuk }: { saatPilih: (waktu: string) =>
                       setBatch(null);
                       saatPilih(b.waktu);
                     }}
-                    className="w-full rounded-lg px-3 py-2.5 text-left hover:bg-grafit-naik"
+                    className="w-full rounded-lg px-3 py-2.5 text-left hover:bg-sorot"
                   >
-                    <span className="block truncate text-sm text-es">{b.catatan ?? "Import"}</span>
-                    <span className="block text-xs text-es-redup">
+                    <span className="block truncate text-sm text-teks">{b.catatan ?? "Import"}</span>
+                    <span className="block text-xs text-teks-redup">
                       {formatWaktu.format(new Date(b.waktu))}, {b.jumlah_tabung} tabung
                     </span>
                   </button>

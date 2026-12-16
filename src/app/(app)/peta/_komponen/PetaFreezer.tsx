@@ -212,9 +212,9 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
       )}
 
       {pindah && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-apel/40 bg-apel/5 px-4 py-3 text-sm">
-          <p className="flex items-center gap-2 text-es">
-            <MoveRight className="size-4 text-apel" aria-hidden />
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent-soft px-4 py-3 text-sm">
+          <p className="flex items-center gap-2 text-teks">
+            <MoveRight className="size-4 text-teks" aria-hidden />
             Pindah {pindah.tabung.no_sampel} {LABEL_JENIS[pindah.tabung.jenis]} dari{" "}
             <span className="font-mono">{pindah.asal}</span>. Pilih well kosong di Shelf {pindah.shelf}.
           </p>
@@ -225,8 +225,8 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
       )}
 
       {pesan && !pindah && (
-        <p role="status" className="flex items-start gap-2 text-sm text-es">
-          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-apel" aria-hidden />
+        <p role="status" className="flex items-start gap-2 text-sm text-teks">
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
           {pesan}
         </p>
       )}
@@ -284,19 +284,19 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
           isi={
             dialog.jenis === "kosongkan" ? (
               <>
-                Well <span className="font-mono text-es">{dialog.kode}</span> (kode lama{" "}
+                Well <span className="font-mono text-teks">{dialog.kode}</span> (kode lama{" "}
                 {dialog.wellLama.kode_lama ?? "-"}) akan ditandai kosong dan bisa dipakai tabung baru.
               </>
             ) : dialog.jenis === "pindah" ? (
               <>
                 {dialog.tabung.no_sampel} {LABEL_JENIS[dialog.tabung.jenis]} dari{" "}
-                <span className="font-mono text-es">{dialog.tabung.kode_lokasi}</span> ke{" "}
-                <span className="font-mono text-es">{dialog.kode}</span>.
+                <span className="font-mono text-teks">{dialog.tabung.kode_lokasi}</span> ke{" "}
+                <span className="font-mono text-teks">{dialog.kode}</span>.
               </>
             ) : (
               <>
                 Sampel {dialog.tabung.no_sampel}/{dialog.tabung.tahun} {LABEL_JENIS[dialog.tabung.jenis]} di{" "}
-                <span className="font-mono text-es">{dialog.tabung.kode_lokasi}</span>.
+                <span className="font-mono text-teks">{dialog.tabung.kode_lokasi}</span>.
                 {dialog.aksi === "PINJAM" && " Jumlah beku-cair akan bertambah satu."}
                 {dialog.aksi === "MUSNAH" && " Tindakan ini tidak bisa dibatalkan."}
               </>

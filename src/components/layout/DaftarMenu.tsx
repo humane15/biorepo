@@ -20,14 +20,14 @@ export function DaftarMenu({ peran }: { peran: Peran }) {
                 aria-current={aktif ? "page" : undefined}
                 className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] transition-colors ${
                   aktif
-                    ? "bg-grafit-naik font-medium text-es"
-                    : "text-es-redup hover:bg-grafit-naik/60 hover:text-es"
+                    ? "bg-sorot font-medium text-teks"
+                    : "text-teks-redup hover:bg-sorot hover:text-teks"
                 }`}
               >
                 <Ikon className="size-[18px] shrink-0" aria-hidden />
                 <span className="flex-1">{label}</span>
                 {/* Penanda aktif: satu "well" menyala */}
-                {aktif && <span className="size-2 rounded-full bg-apel" aria-hidden />}
+                {aktif && <span className="size-2 rounded-full bg-accent" aria-hidden />}
               </Link>
             </li>
           );

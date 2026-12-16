@@ -13,14 +13,14 @@ export function LangkahImport({ aktif }: { aktif: 0 | 1 | 2 }) {
           <li
             key={label}
             aria-current={sekarang ? "step" : undefined}
-            className={`flex items-center gap-2 ${sekarang ? "text-es" : "text-es-samar"}`}
+            className={`flex items-center gap-2 ${sekarang ? "text-teks" : "text-teks-redup"}`}
           >
             <span
               className={`flex size-6 items-center justify-center rounded-full border text-xs ${
                 sekarang
-                  ? "border-apel text-apel"
+                  ? "border-accent bg-accent-soft font-semibold text-navy"
                   : selesai
-                    ? "border-es-redup bg-es-redup text-grafit"
+                    ? "border-main bg-main text-navy"
                     : "border-garis-kuat"
               }`}
             >

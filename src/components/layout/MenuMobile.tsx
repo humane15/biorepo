@@ -23,7 +23,7 @@ export function MenuMobile({ menu, bawah }: { menu: ReactNode; bawah: ReactNode 
         onClick={() => setBuka(true)}
         aria-label="Buka menu"
         aria-expanded={buka}
-        className="-ml-2 rounded-lg p-2 text-es hover:bg-grafit-naik"
+        className="-ml-2 rounded-lg p-2 text-teks hover:bg-sorot"
       >
         <Menu className="size-5" aria-hidden />
       </button>
@@ -34,16 +34,16 @@ export function MenuMobile({ menu, bawah }: { menu: ReactNode; bawah: ReactNode 
             type="button"
             aria-label="Tutup menu"
             onClick={() => setBuka(false)}
-            className="absolute inset-0 bg-black/60"
+            className="absolute inset-0 bg-navy/60"
           />
-          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-garis bg-grafit">
+          <aside className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col border-r border-garis permukaan-navy">
             <div className="flex h-16 items-center justify-between px-5">
               <Logo />
               <button
                 type="button"
                 onClick={() => setBuka(false)}
                 aria-label="Tutup menu"
-                className="-mr-2 rounded-lg p-2 text-es-redup hover:bg-grafit-naik hover:text-es"
+                className="-mr-2 rounded-lg p-2 text-teks-redup hover:bg-sorot hover:text-teks"
               >
                 <X className="size-5" aria-hidden />
               </button>

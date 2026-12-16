@@ -15,26 +15,26 @@ export default function HalamanLogin() {
   return (
     <main className="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
       {/* Sisi kiri: satu box freezer sebagai identitas visual */}
-      <section className="flex flex-col justify-between gap-10 border-b border-garis px-6 py-8 sm:px-10 lg:border-b-0 lg:border-r lg:px-14 lg:py-12">
+      <section className="flex flex-col justify-between gap-10 border-b border-garis px-6 py-8 sm:px-10 lg:border-b-0 lg:border-r lg:px-14 lg:py-12 permukaan-main">
         <Logo />
         <div className="max-w-md">
-          <h1 className="text-3xl font-semibold leading-tight tracking-tight text-es sm:text-4xl">
+          <h1 className="text-3xl font-semibold leading-tight tracking-tight text-teks sm:text-4xl">
             Biorepositori Freezer C2
           </h1>
-          <p className="mt-3 text-es-redup">
+          <p className="mt-3 text-teks">
             Setiap tabung punya alamat. Catat, tempatkan, dan telusuri sampel Labkesmas Banda
             Aceh pada suhu −80 °C.
           </p>
           <GridWell terisi={38} className="mt-10 hidden w-full max-w-xs sm:block xl:max-w-sm" />
         </div>
-        <LogoBlkm className="h-9 w-auto sm:h-10" prioritas />
+        <LogoBlkm className="h-12 w-auto rounded-lg bg-white px-3 py-1.5 sm:h-[3.25rem]" prioritas />
       </section>
 
       {/* Sisi kanan: formulir */}
       <section className="flex items-center justify-center px-6 py-12 sm:px-10">
         <div className="w-full max-w-sm">
-          <h2 className="text-xl font-semibold text-es">Masuk</h2>
-          <p className="mt-1 mb-8 text-sm text-es-redup">
+          <h2 className="text-xl font-semibold text-teks">Masuk</h2>
+          <p className="mt-1 mb-8 text-sm text-teks-redup">
             Gunakan akun yang diberikan admin Labkesmas.
           </p>
 
@@ -48,11 +48,11 @@ export default function HalamanLogin() {
             </p>
           )}
 
-          <Suspense fallback={<div className="h-64 rounded-lg bg-grafit-naik" />}>
+          <Suspense fallback={<div className="h-64 rounded-lg bg-sorot" />}>
             <LoginForm />
           </Suspense>
 
-          <p className="mt-8 text-sm text-es-samar">
+          <p className="mt-8 text-sm text-teks-redup">
             Belum punya akun atau lupa kata sandi? Hubungi admin.
           </p>
         </div>

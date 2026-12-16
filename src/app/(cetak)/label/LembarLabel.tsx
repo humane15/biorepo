@@ -73,14 +73,14 @@ export function LembarLabel({ tabung }: { tabung: TabungBatch[] }) {
     <>
       <div className="hanya-layar mx-auto mb-6 flex max-w-[210mm] flex-wrap items-end justify-between gap-4 px-4 pt-6">
         <div>
-          <h1 className="text-xl font-semibold text-es">Label tabung</h1>
-          <p className="mt-1 text-sm text-es-redup">
+          <h1 className="text-xl font-semibold text-teks">Label tabung</h1>
+          <p className="mt-1 text-sm text-teks-redup">
             {tabung.length} label di {lembar.length} lembar A4 ({kolom} × {baris}, {lebarMm} × {tinggiMm} mm).
             Saat mencetak, pilih ukuran kertas A4, skala 100%, tanpa margin.
           </p>
         </div>
         <div className="flex flex-wrap items-end gap-3">
-          <label className="text-sm text-es-redup">
+          <label className="text-sm text-teks-redup">
             Mulai dari label ke-
             <input
               type="number"
@@ -88,7 +88,7 @@ export function LembarLabel({ tabung }: { tabung: TabungBatch[] }) {
               max={LABEL_PER_LEMBAR}
               value={mulai}
               onChange={(e) => setMulai(Math.min(Math.max(Number(e.target.value) || 1, 1), LABEL_PER_LEMBAR))}
-              className="mt-1 block w-24 rounded-lg border border-garis-kuat bg-grafit-turun px-3 py-2 text-es outline-none focus:border-apel"
+              className="mt-1 block w-24 rounded-lg border border-garis-kuat bg-permukaan px-3 py-2 text-teks outline-none focus:border-accent"
             />
           </label>
           <Link href="/import" className={tombolKedua}>

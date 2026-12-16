@@ -8,7 +8,7 @@ import { masuk, type StatusLogin } from "./actions";
 const awal: StatusLogin = { pesan: "", email: "" };
 
 const gayaInput =
-  "w-full rounded-lg border border-garis-kuat bg-grafit-turun px-3.5 py-3 text-es placeholder:text-es-samar outline-none transition-colors focus:border-apel";
+  "w-full rounded-lg border border-garis-kuat bg-permukaan px-3.5 py-3 text-teks placeholder:text-teks-redup outline-none transition-colors focus:border-accent";
 
 export function LoginForm() {
   const [status, aksi, sedangProses] = useActionState(masuk, awal);
@@ -19,7 +19,7 @@ export function LoginForm() {
       <input type="hidden" name="next" value={next} />
 
       <div className="space-y-2">
-        <label htmlFor="email" className="block text-sm text-es-redup">
+        <label htmlFor="email" className="block text-sm text-teks-redup">
           Email
         </label>
         <input
@@ -36,7 +36,7 @@ export function LoginForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="password" className="block text-sm text-es-redup">
+        <label htmlFor="password" className="block text-sm text-teks-redup">
           Kata sandi
         </label>
         <input
@@ -59,7 +59,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={sedangProses}
-        className="flex w-full items-center justify-center gap-2 rounded-lg bg-apel px-4 py-3 font-semibold text-grafit transition-colors hover:bg-apel-tekan disabled:cursor-wait disabled:opacity-70"
+        className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-3 font-semibold text-navy transition-colors hover:bg-accent-hover disabled:cursor-wait disabled:opacity-70"
       >
         {sedangProses && <Loader2 className="size-4 animate-spin" aria-hidden />}
         {sedangProses ? "Memeriksa akun…" : "Masuk"}

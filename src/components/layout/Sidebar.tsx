@@ -5,7 +5,7 @@ import { LogoBlkm } from "@/components/LogoBlkm";
 /** Sidebar tetap untuk layar laptop (lg ke atas). Di tablet diganti MenuMobile. */
 export function Sidebar({ menu, bawah }: { menu: ReactNode; bawah: ReactNode }) {
   return (
-    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-garis bg-grafit lg:flex">
+    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-garis permukaan-navy lg:flex">
       <div className="flex h-16 items-center px-5">
         <Logo />
       </div>

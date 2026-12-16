@@ -16,7 +16,7 @@ function Pesan({ children }: { children: React.ReactNode }) {
       <p role="alert" className={kotakError}>
         {children}
       </p>
-      <Link href="/import" className="text-sm text-es-redup underline underline-offset-2 hover:text-es">
+      <Link href="/import" className="text-sm text-teks-redup underline underline-offset-2 hover:text-teks">
         Kembali ke Import Sampel
       </Link>
     </main>
@@ -42,7 +42,7 @@ async function IsiLabel({ searchParams }: { searchParams: PageProps<"/label">["s
 
 export default function HalamanLabel({ searchParams }: PageProps<"/label">) {
   return (
-    <Suspense fallback={<p className="px-6 py-16 text-center text-es-redup">Menyiapkan label…</p>}>
+    <Suspense fallback={<p className="px-6 py-16 text-center text-teks-redup">Menyiapkan label…</p>}>
       <IsiLabel searchParams={searchParams} />
     </Suspense>
   );

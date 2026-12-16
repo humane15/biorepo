@@ -22,12 +22,12 @@ export function HasilImport({
   return (
     <div className="space-y-6">
       <div className="flex items-start gap-3">
-        <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-apel" aria-hidden />
+        <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-accent" aria-hidden />
         <div>
-          <h2 className="text-lg font-semibold text-es">
+          <h2 className="text-lg font-semibold text-teks">
             {jumlahSampel.toLocaleString("id-ID")} sampel tersimpan
           </h2>
-          <p className="mt-1 text-sm text-es-redup">
+          <p className="mt-1 text-sm text-teks-redup">
             {tabung.length.toLocaleString("id-ID")} tabung berstatus Menunggu. Cetak labelnya,
             tempelkan, lalu letakkan tiap tabung di well yang tertera.
           </p>
@@ -46,7 +46,7 @@ export function HasilImport({
 
       <div className="max-h-[28rem] overflow-auto rounded-xl border border-garis">
         <table className="w-full min-w-[560px] text-left text-sm">
-          <thead className="sticky top-0 bg-grafit text-es-redup">
+          <thead className="sticky top-0 bg-permukaan text-teks-redup">
             <tr className="border-b border-garis">
               <th className="px-4 py-2.5 font-normal">Kode lokasi</th>
               <th className="px-4 py-2.5 font-normal">Nomor sampel</th>
@@ -58,11 +58,11 @@ export function HasilImport({
           <tbody>
             {tabung.map((t) => (
               <tr key={t.id} className="border-b border-garis last:border-0">
-                <td className="px-4 py-2 font-mono text-es">{t.kode_lokasi}</td>
-                <td className="px-4 py-2 text-es">{t.no_sampel}</td>
-                <td className="px-4 py-2 text-es-redup">{LABEL_JENIS[t.jenis]}</td>
-                <td className="px-4 py-2 text-es-redup">{t.penyakit}</td>
-                <td className="px-4 py-2 font-mono text-es-redup">{formatIdTabung(t)}</td>
+                <td className="px-4 py-2 font-mono text-teks">{t.kode_lokasi}</td>
+                <td className="px-4 py-2 text-teks">{t.no_sampel}</td>
+                <td className="px-4 py-2 text-teks-redup">{LABEL_JENIS[t.jenis]}</td>
+                <td className="px-4 py-2 text-teks-redup">{t.penyakit}</td>
+                <td className="px-4 py-2 font-mono text-teks-redup">{formatIdTabung(t)}</td>
               </tr>
             ))}
           </tbody>

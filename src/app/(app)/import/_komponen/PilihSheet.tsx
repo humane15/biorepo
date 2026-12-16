@@ -31,9 +31,9 @@ export function PilihSheet(p: Props) {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-semibold text-es">Sheet yang diimpor</h2>
-        <p className="mt-1 text-sm text-es-redup">
-          File <span className="text-es">{p.namaFile}</span>. Centang sheet per penyakit saja.
+        <h2 className="font-semibold text-teks">Sheet yang diimpor</h2>
+        <p className="mt-1 text-sm text-teks-redup">
+          File <span className="text-teks">{p.namaFile}</span>. Centang sheet per penyakit saja.
         </p>
         <ul className="mt-4 divide-y divide-garis border-y border-garis">
           {p.sheets.map((s) => {
@@ -52,11 +52,11 @@ export function PilihSheet(p: Props) {
                     disabled={!s.bisaDiimpor || p.memuat}
                     checked={p.dipilih.has(s.nama)}
                     onChange={(e) => p.saatUbahPilihan(s.nama, e.target.checked)}
-                    className="mt-1 size-4 accent-apel"
+                    className="mt-1 size-4 accent-accent"
                   />
                   <span>
-                    <span className="block font-medium text-es">{s.nama}</span>
-                    <span className="block text-sm text-es-redup">{keterangan(s)}</span>
+                    <span className="block font-medium text-teks">{s.nama}</span>
+                    <span className="block text-sm text-teks-redup">{keterangan(s)}</span>
                   </span>
                 </label>
               </li>
@@ -66,16 +66,16 @@ export function PilihSheet(p: Props) {
       </div>
 
       <div className="max-w-xs">
-        <label htmlFor="tahun" className="block font-semibold text-es">
+        <label htmlFor="tahun" className="block font-semibold text-teks">
           Tahun penerimaan
         </label>
-        <p className="mt-1 text-sm text-es-redup">File hanya mencatat bulan, jadi pilih tahunnya.</p>
+        <p className="mt-1 text-sm text-teks-redup">File hanya mencatat bulan, jadi pilih tahunnya.</p>
         <select
           id="tahun"
           value={p.tahun}
           disabled={p.memuat}
           onChange={(e) => p.saatUbahTahun(Number(e.target.value))}
-          className="mt-3 w-full rounded-lg border border-garis-kuat bg-grafit-turun px-3.5 py-2.5 text-es outline-none focus:border-apel"
+          className="mt-3 w-full rounded-lg border border-garis-kuat bg-permukaan px-3.5 py-2.5 text-teks outline-none focus:border-accent"
         >
           {pilihanTahun.map((t) => (
             <option key={t} value={t}>

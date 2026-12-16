@@ -18,13 +18,13 @@ export function Logo({ ukuran = "normal" }: { ukuran?: "normal" | "besar" }) {
           <span
             key={i}
             className={`${titik} rounded-full ${
-              i === 5 ? "bg-apel" : i < 5 ? "bg-es" : "bg-es-samar"
+              i === 5 ? "bg-accent" : i < 5 ? "bg-teks" : "bg-garis-kuat"
             }`}
           />
         ))}
       </span>
       <span
-        className={`font-semibold tracking-tight text-es ${besar ? "text-2xl" : "text-lg"}`}
+        className={`font-semibold tracking-tight text-teks ${besar ? "text-2xl" : "text-lg"}`}
       >
         SIGAP-BIO
       </span>

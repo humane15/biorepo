@@ -29,25 +29,25 @@ export function UnggahFile({
       onDragLeave={() => setDiatas(false)}
       onDrop={lepas}
       className={`flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-14 text-center transition-colors ${
-        diatas ? "border-apel bg-apel/5" : "border-garis-kuat"
+        diatas ? "border-accent bg-accent-soft" : "border-garis-kuat"
       }`}
     >
       {memuat ? (
-        <Loader2 className="size-8 animate-spin text-es-redup" aria-hidden />
+        <Loader2 className="size-8 animate-spin text-teks-redup" aria-hidden />
       ) : (
-        <FileSpreadsheet className="size-8 text-es-redup" aria-hidden />
+        <FileSpreadsheet className="size-8 text-teks-redup" aria-hidden />
       )}
-      <p className="mt-4 font-medium text-es">
+      <p className="mt-4 font-medium text-teks">
         {memuat ? "Membaca file…" : "Tarik file Excel kiriman instalasi ke sini"}
       </p>
-      <p className="mt-1 text-sm text-es-redup">
+      <p className="mt-1 text-sm text-teks-redup">
         Format .xlsx atau .xls. File hanya dibaca di komputer ini sampai Anda menyimpan.
       </p>
       <button
         type="button"
         disabled={memuat}
         onClick={() => input.current?.click()}
-        className="mt-6 inline-flex items-center gap-2 rounded-lg border border-garis-kuat px-4 py-2.5 text-sm font-medium text-es hover:bg-grafit-naik disabled:opacity-50"
+        className="mt-6 inline-flex items-center gap-2 rounded-lg border border-garis-kuat px-4 py-2.5 text-sm font-medium text-teks hover:bg-sorot disabled:opacity-50"
       >
         Pilih file
       </button>

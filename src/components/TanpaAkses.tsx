@@ -9,10 +9,10 @@ export function TanpaAkses({ peran, untuk }: { peran: Peran; untuk: string }) {
   return (
     <div className="max-w-lg rounded-xl border border-garis p-6">
       <div className="flex items-start gap-3">
-        <Lock className="mt-0.5 size-5 shrink-0 text-es-redup" aria-hidden />
+        <Lock className="mt-0.5 size-5 shrink-0 text-teks-redup" aria-hidden />
         <div>
-          <h2 className="font-semibold text-es">Halaman ini untuk {untuk}</h2>
-          <p className="mt-2 text-sm text-es-redup">
+          <h2 className="font-semibold text-teks">Halaman ini untuk {untuk}</h2>
+          <p className="mt-2 text-sm text-teks-redup">
             Akun Anda berperan {LABEL_PERAN[peran].toLowerCase()}. Hubungi admin bila Anda perlu akses.
           </p>
           <Link href="/" className={`${tombolKedua} mt-5`}>

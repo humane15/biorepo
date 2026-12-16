@@ -36,13 +36,13 @@ export default function HalamanLaporan() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-es sm:text-3xl">Laporan</h1>
-        <p className="mt-2 max-w-2xl text-es-redup">
+        <h1 className="text-2xl font-semibold tracking-tight text-teks sm:text-3xl">Laporan</h1>
+        <p className="mt-2 max-w-2xl text-teks-redup">
           Ekspor Excel dengan format yang sama seperti file kiriman instalasi: satu sheet per penyakit,
           ditambah kode lokasi dan status tiap jenis tabung.
         </p>
       </div>
-      <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-grafit-naik" />}>
+      <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-sorot" />}>
         <MuatLaporan />
       </Suspense>
     </div>

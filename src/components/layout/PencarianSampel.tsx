@@ -121,7 +121,7 @@ export function PencarianSampel() {
         <label htmlFor="cari-sampel" className="sr-only">
           Cari nomor sampel, kode lokasi, atau scan barcode
         </label>
-        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-es-samar" aria-hidden />
+        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-teks-redup" aria-hidden />
         <input
           ref={input}
           id="cari-sampel"
@@ -136,16 +136,16 @@ export function PencarianSampel() {
           autoComplete="off"
           spellCheck={false}
           placeholder="Cari nomor sampel, kode lokasi, atau scan barcode"
-          className="w-full rounded-lg border border-garis-kuat bg-grafit-turun py-2 pl-9 pr-9 text-sm text-es outline-none placeholder:text-es-samar focus:border-apel"
+          className="w-full rounded-lg border border-garis-kuat bg-permukaan py-2 pl-9 pr-9 text-sm text-teks outline-none placeholder:text-teks-redup focus:border-accent"
         />
-        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-es-samar" aria-hidden>
+        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-teks-redup" aria-hidden>
           {proses ? <Loader2 className="size-4 animate-spin" /> : <ScanLine className="size-4" />}
         </span>
       </form>
 
       {(hasil || pesan) && (
-        <div className="absolute inset-x-0 top-full z-40 mt-2 max-h-80 overflow-y-auto rounded-xl border border-garis-kuat bg-grafit p-1.5 shadow-2xl">
-          {pesan && <p className="px-3 py-2.5 text-sm text-es-redup">{pesan}</p>}
+        <div className="absolute inset-x-0 top-full z-40 mt-2 max-h-80 overflow-y-auto rounded-xl border border-garis-kuat bg-permukaan p-1.5 shadow-2xl">
+          {pesan && <p className="px-3 py-2.5 text-sm text-teks-redup">{pesan}</p>}
           {hasil && (
             <ul>
               {hasil.map((h) => (
@@ -154,17 +154,17 @@ export function PencarianSampel() {
                     type="button"
                     disabled={!h.kode_lokasi}
                     onClick={() => h.kode_lokasi && buka(h.kode_lokasi)}
-                    className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-grafit-naik disabled:opacity-50"
+                    className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-sorot disabled:opacity-50"
                   >
                     <span>
-                      <span className="text-es">
+                      <span className="text-teks">
                         {h.no_sampel}/{h.tahun} {LABEL_JENIS[h.jenis]}
                       </span>
-                      <span className="block text-xs text-es-redup">
+                      <span className="block text-xs text-teks-redup">
                         {h.penyakit}, {LABEL_STATUS[h.status]}
                       </span>
                     </span>
-                    <span className="font-mono text-es-redup">{h.kode_lokasi ?? "-"}</span>
+                    <span className="font-mono text-teks-redup">{h.kode_lokasi ?? "-"}</span>
                   </button>
                 </li>
               ))}

@@ -14,23 +14,27 @@ function Kartu({
   peringatan?: boolean;
 }) {
   return (
-    <div className="bg-grafit px-5 py-4">
-      <p className="text-sm text-es-redup">{label}</p>
+    // Kartu biasa berlatar Cornflower (teks Navy penuh). Kartu peringatan berlatar putih,
+    // karena merah bahaya di atas Cornflower kontrasnya kurang dari 4,5:1.
+    <div className={`px-5 py-4 ${peringatan ? "bg-permukaan" : "permukaan-main"}`}>
+      <p className={`text-sm ${peringatan ? "text-teks-redup" : "text-teks"}`}>{label}</p>
       <p
         className={`mt-1 text-3xl font-semibold tabular-nums tracking-tight ${
-          peringatan ? "text-bahaya" : "text-es"
+          peringatan ? "text-bahaya" : "text-teks"
         }`}
       >
         {nilai}
       </p>
-      {keterangan && <p className="mt-1 text-xs text-es-samar">{keterangan}</p>}
+      {keterangan && (
+        <p className={`mt-1 text-xs ${peringatan ? "text-teks-redup" : "text-teks"}`}>{keterangan}</p>
+      )}
     </div>
   );
 }
 
 export function KartuRingkasan({ data }: { data: Ringkasan | null }) {
   if (!data) {
-    return <div className="h-[118px] animate-pulse rounded-xl bg-grafit-naik" aria-label="Memuat ringkasan" />;
+    return <div className="h-[118px] animate-pulse rounded-xl bg-sorot" aria-label="Memuat ringkasan" />;
   }
   const persen = data.kapasitas > 0 ? (data.terisi / data.kapasitas) * 100 : 0;
 

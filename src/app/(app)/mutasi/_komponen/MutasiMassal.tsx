@@ -4,7 +4,7 @@ import { useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { AlertCircle, CheckCircle2, ClipboardPaste, Loader2, ScanLine, X } from "lucide-react";
 import { DialogKonfirmasi } from "@/components/DialogKonfirmasi";
-import { kotakError, tombolKedua, tombolUtama } from "@/components/ui";
+import { kotakError, tombolBahaya, tombolKedua, tombolUtama } from "@/components/ui";
 import {
   aksiTersedia,
   catatanWajib,
@@ -149,7 +149,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
       <section className="space-y-3">
         <form onSubmit={kirimScan} className="flex max-w-xl gap-2">
           <div className="relative flex-1">
-            <ScanLine className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-es-samar" aria-hidden />
+            <ScanLine className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-teks-redup" aria-hidden />
             <label htmlFor="scan-mutasi" className="sr-only">
               Scan barcode atau ketik kode
             </label>
@@ -162,7 +162,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
               autoComplete="off"
               spellCheck={false}
               placeholder="Scan barcode, kode lokasi, atau nomor sampel, lalu Enter"
-              className="w-full rounded-lg border border-garis-kuat bg-grafit-turun py-2.5 pl-9 pr-3 text-es outline-none placeholder:text-es-samar focus:border-apel"
+              className="w-full rounded-lg border border-garis-kuat bg-permukaan py-2.5 pl-9 pr-3 text-teks outline-none placeholder:text-teks-redup focus:border-accent"
             />
           </div>
           <button type="submit" disabled={memuat || !kodeScan.trim()} className={tombolKedua}>
@@ -181,7 +181,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
 
         {tempel !== null && (
           <div className="max-w-xl space-y-2">
-            <label htmlFor="tempel-kode" className="block text-sm text-es-redup">
+            <label htmlFor="tempel-kode" className="block text-sm text-teks-redup">
               Satu kode per baris, atau dipisah koma/spasi.
             </label>
             <textarea
@@ -189,7 +189,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
               value={tempel}
               onChange={(e) => setTempel(e.target.value)}
               rows={5}
-              className="w-full rounded-lg border border-garis-kuat bg-grafit-turun px-3.5 py-2.5 font-mono text-sm text-es outline-none focus:border-apel"
+              className="w-full rounded-lg border border-garis-kuat bg-permukaan px-3.5 py-2.5 font-mono text-sm text-teks outline-none focus:border-accent"
             />
             <button
               type="button"
@@ -208,11 +208,11 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
 
         {tidakDitemukan.length > 0 && (
           <div className="flex max-w-xl items-start justify-between gap-3 rounded-lg border border-garis-kuat px-3.5 py-3 text-sm">
-            <p className="text-es-redup">
+            <p className="text-teks-redup">
               Tidak ditemukan atau well kosong/data lama:{" "}
-              <span className="font-mono text-es">{tidakDitemukan.join(", ")}</span>
+              <span className="font-mono text-teks">{tidakDitemukan.join(", ")}</span>
             </p>
-            <button type="button" onClick={() => setTidakDitemukan([])} aria-label="Tutup" className="text-es-samar hover:text-es">
+            <button type="button" onClick={() => setTidakDitemukan([])} aria-label="Tutup" className="text-teks-redup hover:text-teks">
               <X className="size-4" aria-hidden />
             </button>
           </div>
@@ -227,7 +227,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
       </section>
 
       {daftar.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-garis-kuat px-5 py-10 text-center text-es-redup">
+        <p className="rounded-xl border border-dashed border-garis-kuat px-5 py-10 text-center text-teks-redup">
           Daftar masih kosong. Scan label tabung, tempel daftar kode, atau ambil satu batch import.
         </p>
       ) : (
@@ -235,7 +235,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
           {/* Aksi */}
           {bolehAksi.length > 0 && peran !== "viewer" && (
             <section className="space-y-3">
-              <h2 className="font-semibold text-es">Aksi untuk daftar ini</h2>
+              <h2 className="font-semibold text-teks">Aksi untuk daftar ini</h2>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Pilih aksi">
                 {bolehAksi.map((a) => (
                   <button
@@ -247,7 +247,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
                       setPesan(null);
                     }}
                     className={`rounded-lg px-3.5 py-2 text-sm transition-colors ${
-                      aksi === a ? "bg-es font-semibold text-grafit" : "border border-garis-kuat text-es-redup hover:text-es"
+                      aksi === a ? "bg-accent font-semibold text-navy" : "border border-garis-kuat text-teks-redup hover:text-teks"
                     }`}
                   >
                     {LABEL_AKSI[a]}
@@ -262,14 +262,14 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
                     onClick={() => setDialog(true)}
                     className={
                       aksi === "MUSNAH"
-                        ? `${tombolKedua} border-bahaya/50 text-bahaya hover:bg-bahaya/10`
+                        ? tombolBahaya
                         : tombolUtama
                     }
                   >
                     {LABEL_AKSI[aksi]} {angka(bagian.bisa.length)} tabung
                   </button>
                   {bagian.tidakBisa.length > 0 && (
-                    <p className="text-sm text-es-redup">
+                    <p className="text-sm text-teks-redup">
                       {angka(bagian.tidakBisa.length)} tabung dilewati karena statusnya tidak sesuai.
                     </p>
                   )}
@@ -279,8 +279,8 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
           )}
 
           {pesan && (
-            <p role="status" className="flex items-start gap-2 text-sm text-es">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-apel" aria-hidden />
+            <p role="status" className="flex items-start gap-2 text-sm text-teks">
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
               {pesan}
             </p>
           )}
@@ -288,8 +288,8 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
           {/* Daftar */}
           <section>
             <div className="mb-3 flex items-baseline justify-between gap-3">
-              <h2 className="font-semibold text-es">
-                Daftar tabung <span className="font-normal text-es-redup">({angka(daftar.length)})</span>
+              <h2 className="font-semibold text-teks">
+                Daftar tabung <span className="font-normal text-teks-redup">({angka(daftar.length)})</span>
               </h2>
               <button
                 type="button"
@@ -298,14 +298,14 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
                   setTidakDitemukan([]);
                   setPesan(null);
                 }}
-                className="text-sm text-es-redup underline-offset-2 hover:text-es hover:underline"
+                className="text-sm text-teks-redup underline-offset-2 hover:text-teks hover:underline"
               >
                 Kosongkan daftar
               </button>
             </div>
             <div className="max-h-[32rem] overflow-auto rounded-xl border border-garis">
               <table className="w-full min-w-[720px] text-left text-sm">
-                <thead className="sticky top-0 z-10 bg-grafit text-es-redup">
+                <thead className="sticky top-0 z-10 bg-permukaan text-teks-redup">
                   <tr className="border-b border-garis">
                     <th className="px-4 py-2.5 font-normal">Lokasi</th>
                     <th className="px-4 py-2.5 font-normal">Sampel</th>
@@ -324,21 +324,21 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
                     const bisaPindah = aksiTersedia(t.status, peran).includes("PINDAH");
                     return (
                       <tr key={t.id} className={`border-b border-garis last:border-0 ${alasan ? "opacity-45" : ""}`}>
-                        <td className="px-4 py-2.5 font-mono text-es">{t.kode_lokasi ?? "-"}</td>
+                        <td className="px-4 py-2.5 font-mono text-teks">{t.kode_lokasi ?? "-"}</td>
                         <td className="px-4 py-2.5">
-                          <span className="text-es">
+                          <span className="text-teks">
                             {t.no_sampel}/{t.tahun} {LABEL_JENIS[t.jenis]}
                           </span>
-                          <span className="block font-mono text-xs text-es-samar">{formatIdTabung(t)}</span>
+                          <span className="block font-mono text-xs text-teks-redup">{formatIdTabung(t)}</span>
                         </td>
-                        <td className="px-4 py-2.5 text-es-redup">{t.penyakit}</td>
+                        <td className="px-4 py-2.5 text-teks-redup">{t.penyakit}</td>
                         <td className="px-4 py-2.5">
-                          <span className="text-es">{LABEL_STATUS[t.status]}</span>
-                          {alasan && <span className="block text-xs text-es-samar">Dilewati</span>}
+                          <span className="text-teks">{LABEL_STATUS[t.status]}</span>
+                          {alasan && <span className="block text-xs text-teks-redup">Dilewati</span>}
                         </td>
                         <td
                           className={`px-4 py-2.5 text-right tabular-nums ${
-                            perluPeringatan(t.beku_cair) ? "font-semibold text-bahaya" : "text-es-redup"
+                            perluPeringatan(t.beku_cair) ? "font-semibold text-bahaya" : "text-teks-redup"
                           }`}
                         >
                           {t.beku_cair}×
@@ -348,7 +348,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
                             {lokasi && bisaPindah && (
                               <Link
                                 href={`${urlDariLokasi(lokasi)}&pindah=1`}
-                                className="text-sm text-es-redup underline-offset-2 hover:text-es hover:underline"
+                                className="text-sm text-teks-redup underline-offset-2 hover:text-teks hover:underline"
                               >
                                 Pindah di peta
                               </Link>
@@ -357,7 +357,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
                               type="button"
                               onClick={() => setDaftar((lama) => lama.filter((x) => x.id !== t.id))}
                               aria-label={`Hapus ${formatIdTabung(t)} dari daftar`}
-                              className="rounded p-1 text-es-samar hover:bg-grafit-naik hover:text-es"
+                              className="rounded p-1 text-teks-redup hover:bg-sorot hover:text-teks"
                             >
                               <X className="size-4" aria-hidden />
                             </button>

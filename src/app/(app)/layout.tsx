@@ -24,7 +24,7 @@ export default function LayoutAplikasi({ children }: LayoutProps<"/">) {
           menu={<MenuPeran />}
           menuBawah={infoPengguna}
           kanan={
-            <Suspense fallback={<span className="size-9 rounded-full bg-white/10" />}>
+            <Suspense fallback={<span className="size-9 rounded-full bg-main-hover" />}>
               <AvatarHeader />
             </Suspense>
           }

@@ -32,19 +32,19 @@ export function Pratinjau({ tahun, gabung, data, info, error, menyimpan, saatSim
           ["Tabung", data.jumlahTabung],
           ["Tidak ikut disimpan", gabung.masalah.length + gabung.dobelDalamFile.length + data.duplikatDb.length + data.gagal.length],
         ].map(([label, nilai]) => (
-          <div key={label} className="bg-grafit px-5 py-4">
-            <p className="text-sm text-es-redup">{label}</p>
-            <p className="mt-1 text-3xl font-semibold tabular-nums text-es">{angka(Number(nilai))}</p>
+          <div key={label} className="permukaan-main px-5 py-4">
+            <p className="text-sm text-teks">{label}</p>
+            <p className="mt-1 text-3xl font-semibold tabular-nums text-teks">{angka(Number(nilai))}</p>
           </div>
         ))}
       </div>
 
       {data.ringkasan.length > 0 && (
         <div>
-          <h2 className="font-semibold text-es">Penempatan per penyakit, tahun {tahun}</h2>
+          <h2 className="font-semibold text-teks">Penempatan per penyakit, tahun {tahun}</h2>
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <thead className="text-es-redup">
+              <thead className="text-teks-redup">
                 <tr className="border-b border-garis">
                   <th className="py-2 pr-4 font-normal">Penyakit</th>
                   <th className="py-2 pr-4 text-right font-normal">Sampel</th>
@@ -60,19 +60,19 @@ export function Pratinjau({ tahun, gabung, data, info, error, menyimpan, saatSim
                 {data.ringkasan.map((r) => (
                   <tr key={r.kode} className="border-b border-garis">
                     <td className="py-3 pr-4">
-                      <span className="text-es">{r.nama}</span>
-                      <span className="ml-2 text-es-samar">Shelf {r.shelf}</span>
+                      <span className="text-teks">{r.nama}</span>
+                      <span className="ml-2 text-teks-redup">Shelf {r.shelf}</span>
                     </td>
-                    <td className="py-3 pr-4 text-right tabular-nums text-es">{angka(r.jumlahSampel)}</td>
+                    <td className="py-3 pr-4 text-right tabular-nums text-teks">{angka(r.jumlahSampel)}</td>
                     {URUTAN_JENIS.map((j) => (
-                      <td key={j} className="py-3 pr-4 text-right tabular-nums text-es-redup">
+                      <td key={j} className="py-3 pr-4 text-right tabular-nums text-teks-redup">
                         {r.tabung[j] || "–"}
                       </td>
                     ))}
-                    <td className="py-3 font-mono text-es">
+                    <td className="py-3 font-mono text-teks">
                       {r.kodePertama}
                       {r.kodeTerakhir !== r.kodePertama && (
-                        <span className="text-es-redup"> s.d. </span>
+                        <span className="text-teks-redup"> s.d. </span>
                       )}
                       {r.kodeTerakhir !== r.kodePertama && r.kodeTerakhir}
                     </td>
@@ -163,7 +163,7 @@ export function Pratinjau({ tahun, gabung, data, info, error, menyimpan, saatSim
         <button type="button" onClick={saatKembali} disabled={menyimpan} className={tombolKedua}>
           Ubah pilihan sheet
         </button>
-        <p className="text-sm text-es-redup">Tabung tersimpan berstatus Menunggu sampai dikonfirmasi.</p>
+        <p className="text-sm text-teks-redup">Tabung tersimpan berstatus Menunggu sampai dikonfirmasi.</p>
       </div>
     </div>
   );

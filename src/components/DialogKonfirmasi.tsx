@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AlertCircle, Loader2 } from "lucide-react";
-import { kotakError, tombolKedua, tombolUtama } from "@/components/ui";
+import { kotakError, tombolBahaya, tombolKedua, tombolUtama } from "@/components/ui";
 
 type Props = {
   judul: string;
@@ -46,15 +46,15 @@ export function DialogKonfirmasi(p: Props) {
       ref={ref}
       onClose={p.saatTutup}
       onCancel={(e) => proses && e.preventDefault()}
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-garis-kuat bg-grafit p-0 text-es backdrop:bg-black/60"
+      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-garis-kuat bg-permukaan p-0 text-teks backdrop:bg-navy/60"
     >
       <form onSubmit={kirim} className="space-y-5 p-6">
         <h2 className="text-lg font-semibold">{p.judul}</h2>
-        <div className="text-sm text-es-redup">{p.isi}</div>
+        <div className="text-sm text-teks-redup">{p.isi}</div>
 
         <div className="space-y-2">
-          <label htmlFor="catatan-aksi" className="block text-sm text-es">
-            Catatan {p.catatanWajib ? "" : <span className="text-es-samar">(opsional)</span>}
+          <label htmlFor="catatan-aksi" className="block text-sm text-teks">
+            Catatan {p.catatanWajib ? "" : <span className="text-teks-redup">(opsional)</span>}
           </label>
           <textarea
             id="catatan-aksi"
@@ -63,9 +63,9 @@ export function DialogKonfirmasi(p: Props) {
             rows={3}
             autoFocus
             required={p.catatanWajib}
-            className="w-full rounded-lg border border-garis-kuat bg-grafit-turun px-3.5 py-2.5 text-es outline-none placeholder:text-es-samar focus:border-apel"
+            className="w-full rounded-lg border border-garis-kuat bg-permukaan px-3.5 py-2.5 text-teks outline-none placeholder:text-teks-redup focus:border-accent"
           />
-          <p className="text-xs text-es-samar">{p.petunjukCatatan}</p>
+          <p className="text-xs text-teks-redup">{p.petunjukCatatan}</p>
         </div>
 
         {error && (
@@ -82,7 +82,7 @@ export function DialogKonfirmasi(p: Props) {
           <button
             type="submit"
             disabled={proses}
-            className={p.bahaya ? `${tombolKedua} border-bahaya/50 bg-bahaya/15 text-bahaya hover:bg-bahaya/25` : tombolUtama}
+            className={p.bahaya ? tombolBahaya : tombolUtama}
           >
             {proses && <Loader2 className="size-4 animate-spin" aria-hidden />}
             {p.labelTombol}

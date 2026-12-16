@@ -33,7 +33,7 @@ function Segmen({
 }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="w-10 text-sm text-es-redup">{label}</span>
+      <span className="w-10 text-sm text-teks-redup">{label}</span>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label={label}>
         {urutan(jumlah).map((n) => (
           <button
@@ -44,8 +44,8 @@ function Segmen({
             title={keterangan?.(n)}
             className={`min-w-9 rounded-md px-2.5 py-1.5 text-sm tabular-nums transition-colors ${
               n === aktif
-                ? "bg-es font-semibold text-grafit"
-                : "border border-garis-kuat text-es-redup hover:text-es"
+                ? "bg-accent font-semibold text-navy"
+                : "border border-garis-kuat text-teks-redup hover:text-teks"
             }`}
           >
             {n}
@@ -82,19 +82,19 @@ export function PanelStruktur({ pilihan, penyakit, ringkasan, terisi, idBox, kun
                 onClick={() => saatPilih({ shelf: s, rak: 1, slot: 1, box: 1 })}
                 aria-pressed={aktif}
                 className={`w-full rounded-lg border px-3.5 py-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
-                  aktif ? "border-garis-kuat bg-grafit-naik" : "border-transparent hover:bg-grafit-naik/60"
+                  aktif ? "border-garis-kuat bg-sorot" : "border-transparent hover:bg-sorot"
                 }`}
               >
                 <span className="flex items-center justify-between gap-2">
-                  <span className="font-medium text-es">Shelf {s}</span>
-                  {aktif && <span className="size-2 rounded-full bg-apel" aria-hidden />}
+                  <span className="font-medium text-teks">Shelf {s}</span>
+                  {aktif && <span className="size-2 rounded-full bg-accent" aria-hidden />}
                 </span>
-                <span className="mt-0.5 block truncate text-sm text-es-redup">{namaShelf(s)}</span>
+                <span className="mt-0.5 block truncate text-sm text-teks-redup">{namaShelf(s)}</span>
                 <span className="mt-2.5 flex items-center gap-2">
                   <span className="h-1 flex-1 overflow-hidden rounded-full bg-garis">
-                    <span className="block h-full rounded-full bg-es-redup" style={{ width: `${persen}%` }} />
+                    <span className="block h-full rounded-full bg-main" style={{ width: `${persen}%` }} />
                   </span>
-                  <span className="w-11 text-right text-xs tabular-nums text-es-samar">
+                  <span className="w-11 text-right text-xs tabular-nums text-teks-redup">
                     {persen.toLocaleString("id-ID", { maximumFractionDigits: 0 })}%
                   </span>
                 </span>
@@ -114,7 +114,7 @@ export function PanelStruktur({ pilihan, penyakit, ringkasan, terisi, idBox, kun
           saatPilih={(box) => saatPilih({ box })}
           keterangan={(b) => `${isiBox(b)} dari 81 well terisi`}
         />
-        <p className="pl-[52px] text-xs text-es-samar">
+        <p className="pl-[52px] text-xs text-teks-redup">
           Box {pilihan.box}: {isiBox(pilihan.box)} dari 81 well terisi
         </p>
       </div>
