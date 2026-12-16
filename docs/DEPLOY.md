@@ -9,7 +9,7 @@ Aplikasi hanya memakai *publishable key*; *secret key* Supabase tidak pernah dip
 1. Buat proyek di [supabase.com](https://supabase.com). Pilih region terdekat (Singapore).
 2. **SQL Editor**, jalankan berurutan, satu file per query, masing-masing satu kali:
    1. `docs/schema_biorepo.sql`
-   2. semua file di `supabase/migrations/` sesuai urutan nama (0001 sampai 0008).
+   2. semua file di `supabase/migrations/` sesuai urutan nama (0001 sampai 0011).
 
    Rincian dan query pemeriksaannya ada di `supabase/README.md`.
 3. **Authentication, Sign In / Providers**: matikan **Allow new users to sign up**, lalu Save.
@@ -70,7 +70,29 @@ Periksa dengan `git ls-files | grep -E "env.local|KODE BIOREPO"`; hasilnya harus
 
 - **Kode**: `git push` ke `main`; Vercel men-deploy otomatis. Setiap pull request mendapat alamat preview.
 - **Database**: kalau ada file baru di `supabase/migrations/`, jalankan di SQL Editor **sebelum** kode barunya dipakai.
+  Untuk migrasi 9 sampai 11, ikuti bagian di bawah.
 - **Variabel env** diubah: Vercel, Settings, Environment Variables, lalu **Redeploy** (nilai `NEXT_PUBLIC_*` dibaca saat build).
+
+### Memasang migrasi 9, 10, dan 11 (rak per penyakit dan input manual)
+
+Migrasi 10 menghapus kolom `penyakit.shelf`. **Aplikasi versi lama berhenti bekerja begitu migrasi itu dijalankan**,
+jadi kerjakan semua langkah sekaligus, di luar jam kerja, saat tidak ada yang memakai aplikasi.
+
+1. **Cadangkan database.** Di Supabase, klik **Connect** dan salin *connection string* jenis **Session pooler**.
+   Di komputer yang punya Docker, jalankan (ganti isi `URL`; perintah ini hanya membaca database):
+
+   ```bash
+   read -rs URL   # tempel connection string lengkap dengan kata sandinya, lalu Enter
+   docker run --rm -e URL="$URL" postgres:17-alpine sh -c 'pg_dump "$URL" -n public' > cadangan-sigap-bio.sql
+   ```
+
+   Pastikan file itu ada isinya. Simpan di tempat aman dan jangan masukkan ke git.
+2. Di **SQL Editor**, jalankan file migrasi 9, 10, lalu 11. **Satu file per query**, berurutan. Kalau ada yang gagal,
+   berhenti di situ dan jangan lanjut ke file berikutnya.
+3. Jalankan query pemeriksaan di `supabase/README.md` bagian "Rak per penyakit dan input manual".
+4. Pasang aplikasi versi baru (`git push` ke `main`), tunggu Vercel selesai.
+5. Login sebagai admin, buka **Pengaturan Rak**, dan cocokkan pembagiannya dengan freezer. Tabung yang tidak lagi
+   berada di rak penyakitnya muncul di daftar **Perlu dipindah**.
 
 ## Batas paket gratis (perlu diketahui)
 

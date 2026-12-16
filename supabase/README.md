@@ -108,3 +108,37 @@ Pemeriksaan (dijalankan di SQL Editor):
 select nama, peran from profil order by peran;
 select polname, polcmd from pg_policy where polrelid = 'tabung'::regclass;  -- hanya baca + tambah
 ```
+
+## Rak per penyakit dan input manual
+
+| File | Isi |
+|---|---|
+| `20261216000009_jenis_aliquot.sql` | Jenis tabung `ALIQUOT`. Harus dijalankan sendiri, sebelum file berikutnya |
+| `20261216000010_rak_penyakit.sql` | Tabel `rak_penyakit` menggantikan `penyakit.shelf`; penyakit Difteri, Filaria, Kultur bakteri; beberapa tabung berjenis sama per sampel |
+| `20261216000011_input_manual.sql` | Input manual, koreksi, hapus, dan riwayatnya (`koreksi_sampel`) |
+
+Migrasi 10 membuat aplikasi versi lama berhenti bekerja. Baca `docs/DEPLOY.md` bagian 6 sebelum menjalankannya.
+
+Pemeriksaan, satu per file:
+
+```sql
+-- 9: memuat ALIQUOT
+select enum_range(null::jenis_tabung);
+
+-- 10: 20 baris, TB hanya di Shelf 1
+select r.shelf, r.rak, p.nama from rak_penyakit r join penyakit p on p.id = r.penyakit_id order by 1, 2;
+-- jumlah tabung yang perlu dipindah ke rak barunya
+select count(*) from v_tabung where perlu_pindah;
+
+-- 11: true
+select to_regprocedure('input_sampel_manual(int, jsonb)') is not null;
+```
+
+## Menguji migrasi
+
+```bash
+npm run test:sql
+```
+
+Perintah ini menjalankan skema awal, semua migrasi, dan uji di `scripts/uji-sql/` pada Postgres sementara
+di Docker. Database Supabase tidak disentuh.
