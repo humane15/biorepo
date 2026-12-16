@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CheckCircle2, Printer } from "lucide-react";
 import { tombolKedua, tombolUtama } from "@/components/ui";
-import { formatIdTabung, LABEL_JENIS } from "@/lib/idTabung";
+import { formatIdTabung, labelTabung } from "@/lib/idTabung";
 import type { TabungBatch } from "@/types/database";
 
 export function tautanLabel(waktu: string) {
@@ -60,7 +60,7 @@ export function HasilImport({
               <tr key={t.id} className="border-b border-garis last:border-0">
                 <td className="px-4 py-2 font-mono text-teks">{t.kode_lokasi}</td>
                 <td className="px-4 py-2 text-teks">{t.no_sampel}</td>
-                <td className="px-4 py-2 text-teks-redup">{LABEL_JENIS[t.jenis]}</td>
+                <td className="px-4 py-2 text-teks-redup">{labelTabung(t)}</td>
                 <td className="px-4 py-2 text-teks-redup">{t.penyakit}</td>
                 <td className="px-4 py-2 font-mono text-teks-redup">{formatIdTabung(t)}</td>
               </tr>

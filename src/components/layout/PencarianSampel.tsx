@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, ScanLine, Search } from "lucide-react";
 import { LABEL_STATUS } from "@/lib/aksi";
-import { LABEL_JENIS } from "@/lib/idTabung";
+import { labelTabung } from "@/lib/idTabung";
 import { parseKodeLokasi } from "@/lib/lokasi";
 import { kenaliPencarian } from "@/lib/pencarian";
 import { STATUS_DI_FREEZER, urlDariLokasi } from "@/lib/peta";
@@ -16,6 +16,7 @@ type Hasil = {
   no_sampel: string;
   tahun: number;
   jenis: JenisTabung;
+  urutan: number;
   status: StatusTabung;
   penyakit: string;
   kode_lokasi: string | null;
@@ -82,13 +83,13 @@ export function PencarianSampel() {
       const supabase = createClient();
       let q = supabase
         .from("v_tabung")
-        .select("id, no_sampel, tahun, jenis, status, penyakit, kode_lokasi")
+        .select("id, no_sampel, tahun, jenis, urutan, status, penyakit, kode_lokasi")
         .order("tahun", { ascending: false })
         .order("kode_lokasi")
         .limit(30);
       q =
         p.jenis === "idTabung"
-          ? q.eq("tahun", p.id.tahun).eq("no_sampel", p.id.no_sampel).eq("jenis", p.id.jenis)
+          ? q.eq("tahun", p.id.tahun).eq("no_sampel", p.id.no_sampel).eq("jenis", p.id.jenis).eq("urutan", p.id.urutan)
           : q.eq("no_sampel", p.nomor);
       const { data, error } = await q;
       if (error) throw error;
@@ -158,7 +159,7 @@ export function PencarianSampel() {
                   >
                     <span>
                       <span className="text-teks">
-                        {h.no_sampel}/{h.tahun} {LABEL_JENIS[h.jenis]}
+                        {h.no_sampel}/{h.tahun} {labelTabung(h)}
                       </span>
                       <span className="block text-xs text-teks-redup">
                         {h.penyakit}, {LABEL_STATUS[h.status]}

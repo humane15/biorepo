@@ -12,7 +12,7 @@ export type Json =
   | { [key: string]: Json | undefined }
   | Json[];
 
-export type JenisTabung = "DNA_RNA" | "RAW" | "SLIDE";
+export type JenisTabung = "DNA_RNA" | "RAW" | "ALIQUOT" | "SLIDE";
 export type StatusTabung =
   | "MENUNGGU"
   | "TERSIMPAN"
@@ -27,6 +27,8 @@ export type AksiMutasi =
   | "DISTRIBUSI"
   | "MUSNAH"
   | "PINDAH";
+/** Dari file Excel instalasi, atau diketik lewat Input Manual. */
+export type SumberSampel = "IMPORT" | "MANUAL";
 export type Peran = "admin" | "petugas" | "viewer";
 
 export type Database = {
@@ -79,6 +81,8 @@ export type Database = {
           hasil: string | null;
           subtipe: string | null;
           created_at: string;
+          sumber: SumberSampel;
+          dibuat_oleh: string | null;
         };
         Insert: {
           id?: string;
@@ -90,6 +94,8 @@ export type Database = {
           hasil?: string | null;
           subtipe?: string | null;
           created_at?: string;
+          sumber?: SumberSampel;
+          dibuat_oleh?: string | null;
         };
         Update: {
           id?: string;
@@ -101,6 +107,8 @@ export type Database = {
           hasil?: string | null;
           subtipe?: string | null;
           created_at?: string;
+          sumber?: SumberSampel;
+          dibuat_oleh?: string | null;
         };
         Relationships: [
           {
@@ -117,6 +125,7 @@ export type Database = {
           id: string;
           sampel_id: string;
           jenis: JenisTabung;
+          urutan: number;
           box_id: number | null;
           well: number | null;
           status: StatusTabung;
@@ -128,6 +137,7 @@ export type Database = {
           id?: string;
           sampel_id: string;
           jenis: JenisTabung;
+          urutan?: number;
           box_id?: number | null;
           well?: number | null;
           status?: StatusTabung;
@@ -139,6 +149,7 @@ export type Database = {
           id?: string;
           sampel_id?: string;
           jenis?: JenisTabung;
+          urutan?: number;
           box_id?: number | null;
           well?: number | null;
           status?: StatusTabung;
@@ -280,6 +291,13 @@ export type Database = {
           no_box: number | null;
           well: number | null;
           kode_lokasi: string | null;
+          sampel_id: string;
+          penyakit_kode: string;
+          urutan: number;
+          sumber: SumberSampel;
+          dibuat_oleh: string | null;
+          dibuat_pada: string;
+          perlu_pindah: boolean;
         };
         Relationships: [];
       };
@@ -334,6 +352,7 @@ export type TabungBatch = {
   no_sampel: string;
   tahun: number;
   jenis: JenisTabung;
+  urutan: number;
   penyakit: string;
   kode_lokasi: string;
   status: StatusTabung;

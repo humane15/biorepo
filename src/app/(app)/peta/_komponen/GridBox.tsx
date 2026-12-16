@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { LABEL_JENIS } from "@/lib/idTabung";
+import { labelTabung } from "@/lib/idTabung";
 import { STRUKTUR } from "@/lib/lokasi";
 import { perluPeringatan, type KeadaanWell, type SelWell } from "@/lib/peta";
 
@@ -25,7 +25,7 @@ function labelWell(s: SelWell): string {
   const nomor = `Well ${String(s.well).padStart(2, "0")}`;
   if (s.tabung) {
     const peringatan = perluPeringatan(s.tabung.beku_cair) ? `, beku-cair ${s.tabung.beku_cair} kali` : "";
-    return `${nomor}, ${LABEL_KEADAAN[s.keadaan]}, sampel ${s.tabung.no_sampel} ${LABEL_JENIS[s.tabung.jenis]}${peringatan}`;
+    return `${nomor}, ${LABEL_KEADAAN[s.keadaan]}, sampel ${s.tabung.no_sampel} ${labelTabung(s.tabung)}${peringatan}`;
   }
   if (s.wellLama) return `${nomor}, ${LABEL_KEADAAN.lama}, kode lama ${s.wellLama.kode_lama ?? "-"}`;
   return `${nomor}, ${LABEL_KEADAAN.kosong}`;

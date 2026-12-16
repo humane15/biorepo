@@ -11,6 +11,7 @@ export type TabungMassal = {
   no_sampel: string;
   tahun: number;
   jenis: JenisTabung;
+  urutan: number;
   status: StatusTabung;
   penyakit: string;
   beku_cair: number;
@@ -18,7 +19,7 @@ export type TabungMassal = {
 };
 
 /** Kolom v_tabung yang dibutuhkan halaman ini. */
-export const KOLOM_TABUNG_MASSAL = "id, no_sampel, tahun, jenis, status, penyakit, beku_cair, kode_lokasi";
+export const KOLOM_TABUNG_MASSAL = "id, no_sampel, tahun, jenis, urutan, status, penyakit, beku_cair, kode_lokasi";
 
 /** Memecah teks tempelan / hasil scan menjadi daftar kode unik (urutan dipertahankan). */
 export function pisahKode(teks: string): string[] {
@@ -67,7 +68,11 @@ export function cocokkanKode(kode: string[], kandidat: TabungMassal[]): HasilCoc
       cocok = kandidat.filter((t) => t.kode_lokasi === kodeLokasi && STATUS_DI_FREEZER.includes(t.status));
     } else if (p.jenis === "idTabung") {
       cocok = kandidat.filter(
-        (t) => t.tahun === p.id.tahun && t.no_sampel === p.id.no_sampel && t.jenis === p.id.jenis,
+        (t) =>
+          t.tahun === p.id.tahun &&
+          t.no_sampel === p.id.no_sampel &&
+          t.jenis === p.id.jenis &&
+          t.urutan === p.id.urutan,
       );
     } else if (p.jenis === "nomor") {
       cocok = kandidat.filter((t) => t.no_sampel === p.nomor);

@@ -15,7 +15,7 @@ import {
   PETUNJUK_CATATAN,
   type AksiPetugas,
 } from "@/lib/aksi";
-import { formatIdTabung, LABEL_JENIS } from "@/lib/idTabung";
+import { formatIdTabung, labelTabung } from "@/lib/idTabung";
 import { parseKodeLokasi } from "@/lib/lokasi";
 import {
   bagiMenurutAksi,
@@ -327,7 +327,7 @@ export function MutasiMassal({ peran }: { peran: Peran }) {
                         <td className="px-4 py-2.5 font-mono text-teks">{t.kode_lokasi ?? "-"}</td>
                         <td className="px-4 py-2.5">
                           <span className="text-teks">
-                            {t.no_sampel}/{t.tahun} {LABEL_JENIS[t.jenis]}
+                            {t.no_sampel}/{t.tahun} {labelTabung(t)}
                           </span>
                           <span className="block font-mono text-xs text-teks-redup">{formatIdTabung(t)}</span>
                         </td>

@@ -3,7 +3,7 @@
 import { AlertTriangle } from "lucide-react";
 import { tombolBahaya, tombolKedua, tombolUtama } from "@/components/ui";
 import { aksiTersedia, LABEL_AKSI, LABEL_STATUS, type AksiPetugas } from "@/lib/aksi";
-import { formatIdTabung, LABEL_JENIS } from "@/lib/idTabung";
+import { formatIdTabung, labelTabung } from "@/lib/idTabung";
 import { perluPeringatan, type SelWell, type TabungDiWell, type WellLamaDiWell } from "@/lib/peta";
 import type { Peran } from "@/types/database";
 
@@ -58,7 +58,7 @@ export function PanelDetail({ kode, sel, peran, saatAksi, saatKosongkan }: Props
             <span className="font-mono">{formatIdTabung(t)}</span>
           </Baris>
           <Baris label="Penyakit">{t.penyakit}</Baris>
-          <Baris label="Jenis">{LABEL_JENIS[t.jenis]}</Baris>
+          <Baris label="Jenis">{labelTabung(t)}</Baris>
           <Baris label="Hasil">
             {t.hasil ?? "-"}
             {t.subtipe && <span className="block text-teks-redup">{t.subtipe}</span>}

@@ -16,12 +16,14 @@ function t(
   status: TabungMassal["status"],
   kode: string,
   tahun = 2026,
+  urutan = 1,
 ): TabungMassal {
   return {
     id,
     no_sampel: no,
     tahun,
     jenis,
+    urutan,
     status,
     penyakit: "ILI",
     beku_cair: 0,
@@ -64,6 +66,16 @@ describe("cocokkanKode", () => {
 
   it("ID tabung mengambil tepat satu tabung", () => {
     expect(cocokkanKode(["2026-1116-RAW"], KANDIDAT).tabung.map((x) => x.id)).toEqual(["b"]);
+  });
+
+  it("ID aliquot kedua tidak tertukar dengan aliquot pertama", () => {
+    const aliquot = [
+      t("x", "1500", "ALIQUOT", "TERSIMPAN", "C23111-05"),
+      t("y", "1500", "ALIQUOT", "TERSIMPAN", "C23111-06", 2026, 2),
+    ];
+    expect(cocokkanKode(["2026-1500-ALIQUOT-2"], aliquot).tabung.map((x) => x.id)).toEqual(["y"]);
+    expect(cocokkanKode(["2026-1500-ALIQUOT"], aliquot).tabung.map((x) => x.id)).toEqual(["x"]);
+    expect(cocokkanKode(["1500"], aliquot).tabung.map((x) => x.id)).toEqual(["x", "y"]);
   });
 
   it("kode lokasi hanya tabung yang masih di freezer", () => {

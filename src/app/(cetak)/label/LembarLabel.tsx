@@ -5,7 +5,7 @@ import Link from "next/link";
 import JsBarcode from "jsbarcode";
 import { Printer } from "lucide-react";
 import { tombolKedua, tombolUtama } from "@/components/ui";
-import { formatIdTabung, LABEL_JENIS } from "@/lib/idTabung";
+import { formatIdTabung, labelTabung } from "@/lib/idTabung";
 import { bagiLembar, LABEL_A4, LABEL_PER_LEMBAR } from "@/lib/label";
 import type { TabungBatch } from "@/types/database";
 
@@ -42,7 +42,7 @@ function Label({ t }: { t: TabungBatch }) {
         <span style={{ fontFamily: "var(--font-plex-mono), monospace", fontWeight: 600, fontSize: "9.5pt" }}>
           {t.kode_lokasi}
         </span>
-        <span style={{ fontSize: "6.5pt" }}>{LABEL_JENIS[t.jenis]}</span>
+        <span style={{ fontSize: "6.5pt" }}>{labelTabung(t)}</span>
       </div>
       <div style={{ fontSize: "7pt", marginTop: "0.3mm", whiteSpace: "nowrap", overflow: "hidden" }}>
         No. {t.no_sampel}/{t.tahun}

@@ -19,6 +19,7 @@ export type TabungDiWell = Pick<
   | "tahun"
   | "penyakit"
   | "jenis"
+  | "urutan"
   | "status"
   | "beku_cair"
   | "hasil"

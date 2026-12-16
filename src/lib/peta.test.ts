@@ -7,6 +7,7 @@ const tabung = (well: number, status: TabungDiWell["status"]): TabungDiWell => (
   tahun: 2026,
   penyakit: "HPV",
   jenis: "DNA_RNA",
+  urutan: 1,
   status,
   beku_cair: 0,
   hasil: null,

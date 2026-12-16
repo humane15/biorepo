@@ -13,7 +13,7 @@ import {
   PETUNJUK_CATATAN,
   type AksiPetugas,
 } from "@/lib/aksi";
-import { LABEL_JENIS } from "@/lib/idTabung";
+import { labelTabung } from "@/lib/idTabung";
 import { formatKodeLokasi } from "@/lib/lokasi";
 import { petaDariJson, type PetaTerisi } from "@/lib/penempatan";
 import {
@@ -42,7 +42,7 @@ type Dialog =
 type Pindah = { tabung: TabungDiWell; shelf: number; asal: string };
 
 const KOLOM_TABUNG =
-  "id, no_sampel, tahun, penyakit, jenis, status, beku_cair, hasil, subtipe, bulan_terima, kode_lokasi, well";
+  "id, no_sampel, tahun, penyakit, jenis, urutan, status, beku_cair, hasil, subtipe, bulan_terima, kode_lokasi, well";
 
 export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
   const router = useRouter();
@@ -173,7 +173,7 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
           setVersi((v) => v + 1);
           return pesanErrorAksi(error.message);
         }
-        selesai(`${HASIL_AKSI[d.aksi]}: ${d.tabung.no_sampel} ${LABEL_JENIS[d.tabung.jenis]} (${d.tabung.kode_lokasi}).`);
+        selesai(`${HASIL_AKSI[d.aksi]}: ${d.tabung.no_sampel} ${labelTabung(d.tabung)} (${d.tabung.kode_lokasi}).`);
         return null;
       }
       if (d.jenis === "pindah") {
@@ -185,7 +185,7 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
         });
         if (error) return pesanErrorAksi(error.message);
         setPindah(null);
-        selesai(`Dipindahkan: ${d.tabung.no_sampel} ${LABEL_JENIS[d.tabung.jenis]} dari ${d.tabung.kode_lokasi} ke ${d.kode}. Pindahkan juga tabung fisiknya.`);
+        selesai(`Dipindahkan: ${d.tabung.no_sampel} ${labelTabung(d.tabung)} dari ${d.tabung.kode_lokasi} ke ${d.kode}. Pindahkan juga tabung fisiknya.`);
         pilih({ well: d.well });
         return null;
       }
@@ -215,7 +215,7 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent-soft px-4 py-3 text-sm">
           <p className="flex items-center gap-2 text-teks">
             <MoveRight className="size-4 text-teks" aria-hidden />
-            Pindah {pindah.tabung.no_sampel} {LABEL_JENIS[pindah.tabung.jenis]} dari{" "}
+            Pindah {pindah.tabung.no_sampel} {labelTabung(pindah.tabung)} dari{" "}
             <span className="font-mono">{pindah.asal}</span>. Pilih well kosong di Shelf {pindah.shelf}.
           </p>
           <button type="button" onClick={batalPindah} className={tombolKedua}>
@@ -289,13 +289,13 @@ export function PetaFreezer({ penyakit, boxes, peran }: PropsPeta) {
               </>
             ) : dialog.jenis === "pindah" ? (
               <>
-                {dialog.tabung.no_sampel} {LABEL_JENIS[dialog.tabung.jenis]} dari{" "}
+                {dialog.tabung.no_sampel} {labelTabung(dialog.tabung)} dari{" "}
                 <span className="font-mono text-teks">{dialog.tabung.kode_lokasi}</span> ke{" "}
                 <span className="font-mono text-teks">{dialog.kode}</span>.
               </>
             ) : (
               <>
-                Sampel {dialog.tabung.no_sampel}/{dialog.tabung.tahun} {LABEL_JENIS[dialog.tabung.jenis]} di{" "}
+                Sampel {dialog.tabung.no_sampel}/{dialog.tabung.tahun} {labelTabung(dialog.tabung)} di{" "}
                 <span className="font-mono text-teks">{dialog.tabung.kode_lokasi}</span>.
                 {dialog.aksi === "PINJAM" && " Jumlah beku-cair akan bertambah satu."}
                 {dialog.aksi === "MUSNAH" && " Tindakan ini tidak bisa dibatalkan."}

@@ -76,7 +76,7 @@ export function susunPratinjau(input: {
   for (const p of [...input.penyakit].sort((a, b) => a.shelf - b.shelf)) {
     const milik = siap.filter((s) => s.penyakit_kode === p.kode);
     if (milik.length === 0) continue;
-    const tabung: Record<JenisTabung, number> = { DNA_RNA: 0, RAW: 0, SLIDE: 0 };
+    const tabung: Record<JenisTabung, number> = { DNA_RNA: 0, RAW: 0, ALIQUOT: 0, SLIDE: 0 };
     for (const s of milik) for (const j of s.tabung) tabung[j]++;
     const semuaKode = milik.flatMap((s) => s.posisi.map((x) => x.kode_lokasi)).sort();
     ringkasan.push({

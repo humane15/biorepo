@@ -11,7 +11,7 @@ describe("kenaliPencarian", () => {
   it("ID tabung dari scan barcode", () => {
     expect(kenaliPencarian("2026-1116-RAW")).toEqual({
       jenis: "idTabung",
-      id: { tahun: 2026, no_sampel: "1116", jenis: "RAW" },
+      id: { tahun: 2026, no_sampel: "1116", jenis: "RAW", urutan: 1 },
     });
   });
 
