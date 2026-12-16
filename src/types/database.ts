@@ -238,6 +238,7 @@ export type Database = {
           dikosongkan_at: string | null;
           dikosongkan_oleh: string | null;
           catatan_kosongkan: string | null;
+          diganti_tabung_id: string | null;
         };
         Insert: {
           id?: number;
@@ -247,6 +248,7 @@ export type Database = {
           dikosongkan_at?: string | null;
           dikosongkan_oleh?: string | null;
           catatan_kosongkan?: string | null;
+          diganti_tabung_id?: string | null;
         };
         Update: {
           id?: number;
@@ -256,6 +258,7 @@ export type Database = {
           dikosongkan_at?: string | null;
           dikosongkan_oleh?: string | null;
           catatan_kosongkan?: string | null;
+          diganti_tabung_id?: string | null;
         };
         Relationships: [
           {
@@ -283,6 +286,7 @@ export type Database = {
           penyakit: string | null;
           kode_lokasi: string | null;
           kode_lama: string | null;
+          urutan: number | null;
         };
         Relationships: [];
       };
@@ -329,6 +333,9 @@ export type Database = {
         Args: { p_tahun: number; p_catatan: string; p_sampel: Json };
         Returns: Json;
       };
+      input_sampel_manual: { Args: { p_tahun: number; p_sampel: Json }; Returns: Json };
+      ubah_sampel_manual: { Args: { p_id: string; p_tahun: number; p_sampel: Json }; Returns: Json };
+      hapus_sampel_manual: { Args: { p_id: string; p_alasan: string }; Returns: Json };
       tabung_batch_import: { Args: { p_waktu: string }; Returns: Json };
       daftar_batch_import: { Args: { p_batas?: number }; Returns: Json };
       aksi_tabung: {
