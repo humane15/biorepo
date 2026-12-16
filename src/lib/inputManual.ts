@@ -233,3 +233,49 @@ export function isiOtomatis(
   let i = 0;
   return tabung.map((b) => (b.otomatis ? { ...b, posisi: saran?.[i++] ?? "" } : b));
 }
+
+type SampelTersimpan = {
+  no_sampel: string;
+  tahun: number;
+  penyakit_kode: string;
+  bulan_terima: string | null;
+  jenis_pemeriksaan: string | null;
+  hasil: string | null;
+  subtipe: string | null;
+};
+
+/**
+ * Menyusun isian form dari sampel yang sudah tersimpan.
+ * @param tautan well data lama yang pernah dikosongkan oleh tabung sampel ini. Yang di posisi
+ * tabung sekarang berarti diganti di tempat; yang di posisi lain berarti tabung berasal dari sana.
+ */
+export function formKoreksi(
+  sampel: SampelTersimpan,
+  tabung: { id: string; jenis: JenisTabung; kode_lokasi: string | null }[],
+  tautan: { tabung_id: string; kode_lokasi: string }[],
+): { awal: FormInput; asal: NonNullable<Konteks["asal"]> } {
+  return {
+    awal: {
+      tahun: sampel.tahun,
+      no_sampel: sampel.no_sampel,
+      penyakit_kode: sampel.penyakit_kode,
+      bulan_terima: sampel.bulan_terima ?? "",
+      jenis_pemeriksaan: sampel.jenis_pemeriksaan ?? "",
+      hasil: sampel.hasil ?? "",
+      subtipe: sampel.subtipe ?? "",
+      tabung: tabung.map((t) => ({
+        kunci: t.id,
+        id: t.id,
+        jenis: t.jenis,
+        posisi: t.kode_lokasi ?? "",
+        dari: tautan.find((w) => w.tabung_id === t.id && w.kode_lokasi !== t.kode_lokasi)?.kode_lokasi ?? "",
+        otomatis: false,
+      })),
+    },
+    asal: {
+      penyakit_kode: sampel.penyakit_kode,
+      posisi: new Set(tabung.flatMap((t) => t.kode_lokasi ?? [])),
+      dari: new Set(tautan.map((w) => w.kode_lokasi)),
+    },
+  };
+}

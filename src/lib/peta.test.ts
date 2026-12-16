@@ -17,6 +17,10 @@ const tabung = (well: number, status: TabungDiWell["status"]): TabungDiWell => (
   well,
   penyakit_kode: "HPV",
   perlu_pindah: false,
+  sampel_id: "s1",
+  sumber: "IMPORT",
+  dibuat_oleh: null,
+  dibuat_pada: "2026-12-16T01:00:00Z",
 });
 
 describe("susunIsiBox", () => {

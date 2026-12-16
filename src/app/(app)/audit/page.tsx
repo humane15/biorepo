@@ -8,13 +8,12 @@ import {
   BARIS_PER_HALAMAN,
   LABEL_AKSI_AUDIT,
   rentangTanggal,
+  subjekAudit,
   urlAudit,
   type FilterAudit,
 } from "@/lib/audit";
 import { ambilPengguna } from "@/lib/auth";
-import { LABEL_JENIS } from "@/lib/idTabung";
 import { createClient } from "@/lib/supabase/server";
-import type { JenisTabung } from "@/types/database";
 
 export const metadata: Metadata = { title: "Audit Trail" };
 
@@ -146,16 +145,9 @@ async function IsiAudit({ searchParams }: { searchParams: PageProps<"/audit">["s
                     </td>
                     <td className="whitespace-nowrap px-4 py-2.5 text-teks">{LABEL_AKSI_AUDIT[r.aksi] ?? r.aksi}</td>
                     <td className="px-4 py-2.5 text-teks">
-                      {r.no_sampel ? (
-                        <>
-                          {r.no_sampel}/{r.tahun}{" "}
-                          <span className="text-teks-redup">{LABEL_JENIS[r.jenis as JenisTabung] ?? r.jenis}</span>
-                        </>
-                      ) : (
-                        <span className="text-teks-redup">Data lama {r.kode_lama ?? ""}</span>
-                      )}
+                      {subjekAudit(r)}
                     </td>
-                    <td className="px-4 py-2.5 font-mono text-teks-redup">{r.kode_lokasi ?? "-"}</td>
+                    <td className="px-4 py-2.5 font-mono text-teks-redup">{(r.aksi !== "ATUR_RAK" && r.kode_lokasi) || "-"}</td>
                     <td className="px-4 py-2.5 text-teks-redup">{r.nama_pengguna ?? "-"}</td>
                     <td className="max-w-xs px-4 py-2.5 text-teks-redup">{r.catatan ?? ""}</td>
                   </tr>
@@ -193,8 +185,9 @@ export default function HalamanAudit({ searchParams }: PageProps<"/audit">) {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-teks sm:text-3xl">Audit trail</h1>
         <p className="mt-2 max-w-2xl text-teks-redup">
-          Riwayat setiap import, aksi tabung, dan pengosongan well lama. Riwayat ini tidak bisa diubah
-          atau dihapus.
+          Riwayat setiap import, input manual, koreksi, aksi tabung, dan pengaturan rak. Riwayat tidak bisa
+          diubah. Bila input manual dihapus, riwayat tabungnya diganti satu catatan Hapus sampel berisi
+          alasannya.
         </p>
       </div>
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-sorot" />}>

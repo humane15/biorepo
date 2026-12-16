@@ -23,7 +23,7 @@ async function MuatPeta() {
       </p>
     );
   }
-  return <PetaFreezer penyakit={penyakit.data} rak={rak} boxes={box.data} peran={pengguna.peran} />;
+  return <PetaFreezer penyakit={penyakit.data} rak={rak} boxes={box.data} peran={pengguna.peran} idSaya={pengguna.id} />;
 }
 
 function KerangkaPeta() {

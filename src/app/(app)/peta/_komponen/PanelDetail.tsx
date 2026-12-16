@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
 import { tombolBahaya, tombolKedua, tombolUtama } from "@/components/ui";
 import { aksiTersedia, LABEL_AKSI, LABEL_STATUS, type AksiPetugas } from "@/lib/aksi";
 import { formatIdTabung, labelTabung } from "@/lib/idTabung";
+import { bolehKoreksi } from "@/lib/koreksi";
 import { perluPeringatan, type SelWell, type TabungDiWell, type WellLamaDiWell } from "@/lib/peta";
 import type { Peran } from "@/types/database";
 
@@ -11,6 +13,7 @@ type Props = {
   kode: string | null;
   sel: SelWell | null;
   peran: Peran;
+  idSaya: string;
   /** Rak milik penyakit tabung ini, untuk petunjuk bila tabung salah rak. */
   lokasiSeharusnya: string | null;
   saatAksi: (aksi: AksiPetugas, tabung: TabungDiWell) => void;
@@ -28,7 +31,7 @@ function Baris({ label, children }: { label: string; children: React.ReactNode }
 
 const AKSI_UTAMA: AksiPetugas[] = ["SIMPAN", "PINJAM", "KEMBALI"];
 
-export function PanelDetail({ kode, sel, peran, lokasiSeharusnya, saatAksi, saatKosongkan }: Props) {
+export function PanelDetail({ kode, sel, peran, idSaya, lokasiSeharusnya, saatAksi, saatKosongkan }: Props) {
   if (!sel || !kode) {
     return (
       <div className="rounded-xl border border-dashed border-garis-kuat p-5 text-sm text-teks-redup">
@@ -110,6 +113,15 @@ export function PanelDetail({ kode, sel, peran, lokasiSeharusnya, saatAksi, saat
           </div>
         ) : (
           peran === "viewer" && <p className="text-sm text-teks-redup">Akun Anda hanya bisa melihat data.</p>
+        )}
+
+        {bolehKoreksi(t, { id: idSaya, peran }, new Date()) && (
+          <Link
+            href={`/input/${t.sampel_id}`}
+            className="inline-block text-sm text-teks underline underline-offset-2"
+          >
+            Koreksi data
+          </Link>
         )}
       </div>
     );

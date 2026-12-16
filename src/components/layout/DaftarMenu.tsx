@@ -6,13 +6,16 @@ import type { Peran } from "@/types/database";
 import { menuAktif, menuUntuk } from "./menu";
 
 export function DaftarMenu({ peran }: { peran: Peran }) {
-  const pathname = usePathname();
+  return <MenuTanpaAlamat peran={peran} pathname={usePathname()} />;
+}
 
+/** `pathname` null: alamat belum diketahui, jadi tidak ada menu yang ditandai aktif. */
+export function MenuTanpaAlamat({ peran, pathname = null }: { peran: Peran; pathname?: string | null }) {
   return (
     <nav aria-label="Menu utama">
       <ul className="space-y-0.5">
         {menuUntuk(peran).map(({ href, label, ikon: Ikon }) => {
-          const aktif = menuAktif(href, pathname);
+          const aktif = pathname !== null && menuAktif(href, pathname);
           return (
             <li key={href}>
               <Link

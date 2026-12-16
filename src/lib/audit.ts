@@ -1,5 +1,7 @@
 /** Logika murni untuk halaman Audit Trail. */
 import { LABEL_AKSI } from "@/lib/aksi";
+import { labelTabung } from "@/lib/idTabung";
+import type { Database, JenisTabung } from "@/types/database";
 
 export const BARIS_PER_HALAMAN = 50;
 
@@ -7,7 +9,25 @@ export const LABEL_AKSI_AUDIT: Record<string, string> = {
   IMPORT: "Import",
   ...LABEL_AKSI,
   KOSONGKAN_LAMA: "Kosongkan well lama",
+  UBAH_SAMPEL: "Koreksi sampel",
+  HAPUS_SAMPEL: "Hapus sampel",
+  ATUR_RAK: "Atur rak",
 };
+
+type BarisAudit = Pick<
+  Database["public"]["Views"]["v_audit"]["Row"],
+  "aksi" | "no_sampel" | "tahun" | "jenis" | "urutan" | "kode_lokasi" | "kode_lama"
+>;
+
+/** Yang terkena aksi: tabung, sampel, rak, atau data lama. */
+export function subjekAudit(r: BarisAudit): string {
+  if (r.no_sampel) {
+    const tabung = r.jenis ? ` ${labelTabung({ jenis: r.jenis as JenisTabung, urutan: r.urutan ?? 1 })}` : "";
+    return `${r.no_sampel}/${r.tahun}${tabung}`;
+  }
+  if (r.aksi === "ATUR_RAK") return r.kode_lokasi ?? "-";
+  return `Data lama ${r.kode_lama ?? "-"}`;
+}
 
 export type FilterAudit = {
   dari: string | null;

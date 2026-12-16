@@ -28,6 +28,8 @@ export type PropsPeta = {
   rak: RakPenyakit[];
   boxes: BoxPeta[];
   peran: Peran;
+  /** Id pengguna yang login. */
+  idSaya: string;
 };
 
 export const kunciBox = (shelf: number, rak: number, slot: number, box: number) =>

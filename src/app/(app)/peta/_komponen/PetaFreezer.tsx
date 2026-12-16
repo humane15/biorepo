@@ -43,9 +43,9 @@ type Dialog =
 type Pindah = { tabung: TabungDiWell; asal: string };
 
 const KOLOM_TABUNG =
-  "id, no_sampel, tahun, penyakit, jenis, urutan, status, beku_cair, hasil, subtipe, bulan_terima, kode_lokasi, well, penyakit_kode, perlu_pindah";
+  "id, no_sampel, tahun, penyakit, jenis, urutan, status, beku_cair, hasil, subtipe, bulan_terima, kode_lokasi, well, penyakit_kode, perlu_pindah, sampel_id, sumber, dibuat_oleh, dibuat_pada";
 
-export function PetaFreezer({ penyakit, rak, boxes, peran }: PropsPeta) {
+export function PetaFreezer({ penyakit, rak, boxes, peran, idSaya }: PropsPeta) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -278,6 +278,7 @@ export function PetaFreezer({ penyakit, rak, boxes, peran }: PropsPeta) {
             kode={kode(pilihan.well)}
             sel={selDipilih}
             peran={peran}
+            idSaya={idSaya}
             lokasiSeharusnya={
               selDipilih?.tabung && rakMilik(rak, selDipilih.tabung.penyakit_kode).length > 0
                 ? labelRak(rakMilik(rak, selDipilih.tabung.penyakit_kode))

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  formKoreksi,
   isiOtomatis,
   periksaDari,
   periksaPosisi,
@@ -175,5 +176,54 @@ describe("susunPayload", () => {
     expect(pesan({ tabung: [baris("C23111-03", "RAW", "C21111-01"), baris("C23111-04", "RAW", "c21111-01")] })).toContain(
       "well lama yang sama",
     );
+  });
+});
+
+describe("formKoreksi", () => {
+  const sampel = {
+    no_sampel: "1116", tahun: 2026, penyakit_kode: "HPV", bulan_terima: null,
+    jenis_pemeriksaan: "PCR HPV", hasil: "Positif", subtipe: null,
+  };
+
+  it("mengisi form dari sampel, dan kolom Dari hanya untuk well lama di posisi lain", () => {
+    const { awal, asal } = formKoreksi(
+      sampel,
+      [
+        { id: "t1", jenis: "RAW", kode_lokasi: "C23111-05" },
+        { id: "t2", jenis: "ALIQUOT", kode_lokasi: "C23111-03" },
+      ],
+      [
+        { tabung_id: "t1", kode_lokasi: "C23111-05" }, // data lama diganti di tempat
+        { tabung_id: "t2", kode_lokasi: "C21111-01" }, // dipindah dari sini
+      ],
+    );
+    expect(awal).toMatchObject({ no_sampel: "1116", bulan_terima: "", hasil: "Positif", subtipe: "" });
+    expect(awal.tabung.map((b) => [b.id, b.posisi, b.dari, b.otomatis])).toEqual([
+      ["t1", "C23111-05", "", false],
+      ["t2", "C23111-03", "C21111-01", false],
+    ]);
+    expect(asal.posisi).toEqual(new Set(["C23111-05", "C23111-03"]));
+  });
+
+  it("form yang tidak diubah tetap lolos walau posisinya kini tercatat terisi", () => {
+    const { awal, asal } = formKoreksi(
+      sampel,
+      [{ id: "t1", jenis: "RAW", kode_lokasi: "C23111-01" }],
+      [{ tabung_id: "t1", kode_lokasi: "C21111-01" }],
+    );
+    const hasil = susunPayload(awal, konteks({ asal, wellLama: new Map() }));
+    expect(hasil.ok && hasil.data.tabung).toEqual([
+      { id: "t1", jenis: "RAW", box_id: 1, well: 1, dari: { box_id: 4, well: 1 } },
+    ]);
+  });
+
+  it("tabung yang dipindah dari well yang dulu digantinya boleh menyebut well itu sebagai asal", () => {
+    const { awal, asal } = formKoreksi(
+      sampel,
+      [{ id: "t1", jenis: "RAW", kode_lokasi: "C23111-01" }],
+      [{ tabung_id: "t1", kode_lokasi: "C23111-01" }],
+    );
+    const pindah = { ...awal, tabung: [{ ...awal.tabung[0], posisi: "C23111-05", dari: "C23111-01" }] };
+    expect(susunPayload(pindah, konteks({ asal })).ok).toBe(true);
   });
 });

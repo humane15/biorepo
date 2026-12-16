@@ -52,6 +52,16 @@ export function FormSampel({ awal, konteksAwal, penyakit, mode, terkunci = TANPA
   const hitung = useRef(0);
   const kunciBaru = () => `baru-${++hitung.current}`;
 
+  // Next menyimpan halaman ini saat pengguna membuka menu lain. Saat kembali, isi freezer dimuat
+  // ulang: pakai yang baru dan hitung lagi posisi saran, tanpa menghapus isian petugas.
+  const [konteksDimuat, setKonteksDimuat] = useState(konteksAwal);
+  if (konteksAwal !== konteksDimuat) {
+    setKonteksDimuat(konteksAwal);
+    setKonteks(konteksAwal);
+    const mulai = terakhir?.penyakit === form.penyakit_kode ? terakhir.posisi : null;
+    setForm({ ...form, tabung: isiOtomatis(form.tabung, form.penyakit_kode, konteksAwal, mulai) });
+  }
+
   const ubah = (u: Partial<FormInput>) => setForm((f) => ({ ...f, ...u }));
   const ubahBaris = (kunci: string, u: Partial<BarisTabung>) =>
     setForm((f) => ({ ...f, tabung: f.tabung.map((b) => (b.kunci === kunci ? { ...b, ...u } : b)) }));
@@ -227,6 +237,12 @@ export function FormSampel({ awal, konteksAwal, penyakit, mode, terkunci = TANPA
 
       <div className="space-y-4">
         <h2 className="font-semibold text-teks">Tabung</h2>
+        {terkunci.size > 0 && (
+          <p className="text-sm text-teks-redup">
+            Tabung yang sudah pernah dipindah, dipinjam, atau dikeluarkan tidak bisa dikoreksi di sini. Gunakan
+            menu Mutasi Tabung.
+          </p>
+        )}
         {form.tabung.map((b, i) => (
           <BarisPosisi
             key={b.kunci}

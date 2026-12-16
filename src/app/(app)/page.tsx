@@ -5,12 +5,10 @@ import { Suspense, type ReactNode } from "react";
 import { KartuRingkasan } from "@/components/KartuRingkasan";
 import { kotakError } from "@/components/ui";
 import type { Ringkasan } from "@/app/(app)/peta/_komponen/tipe";
-import { LABEL_AKSI_AUDIT } from "@/lib/audit";
+import { LABEL_AKSI_AUDIT, subjekAudit } from "@/lib/audit";
 import { ambilPengguna } from "@/lib/auth";
 import { gabungPerBulan } from "@/lib/dashboard";
-import { LABEL_JENIS } from "@/lib/idTabung";
 import { createClient } from "@/lib/supabase/server";
-import type { JenisTabung } from "@/types/database";
 import { GrafikBulan } from "./_dashboard/GrafikBulan";
 import { GrafikPenyakit } from "./_dashboard/GrafikPenyakit";
 import { KapasitasPenyakit } from "./_dashboard/KapasitasPenyakit";
@@ -134,9 +132,7 @@ async function IsiDashboard({ searchParams }: { searchParams: PageProps<"/">["se
                   <span className="min-w-0">
                     <span className="text-teks">{LABEL_AKSI_AUDIT[a.aksi] ?? a.aksi}</span>{" "}
                     <span className="text-teks-redup">
-                      {a.no_sampel
-                        ? `${a.no_sampel}/${a.tahun} ${LABEL_JENIS[a.jenis as JenisTabung] ?? ""}`
-                        : `data lama ${a.kode_lama ?? ""}`}
+                      {subjekAudit(a)}
                     </span>
                     <span className="block truncate text-xs text-teks-redup">{a.nama_pengguna ?? "-"}</span>
                   </span>
