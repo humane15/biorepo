@@ -64,7 +64,7 @@ Periksa dengan `git ls-files | grep -E "env.local|KODE BIOREPO"`; hasilnya harus
 3. **Peta Freezer C2**: Shelf 1 box 1-1-1 berwarna merah gelap (data lama).
 4. **Import Sampel**: unggah file kiriman instalasi, cek pratinjau. Kalau hanya uji coba, jangan simpan,
    atau hapus batch uji dengan SQL di `supabase/README.md`.
-5. Buat akun viewer, login sebagai viewer: menu Import dan Input & Mutasi tidak ada.
+5. Buat akun viewer, login sebagai viewer: menu Import Sampel, Input Manual, dan Mutasi Tabung tidak ada.
 
 ## 6. Memperbarui aplikasi
 

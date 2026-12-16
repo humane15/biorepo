@@ -16,7 +16,8 @@ describe("aturan peran", () => {
       "Dashboard",
       "Peta Freezer C2",
       "Import Sampel",
-      "Input & Mutasi",
+      "Input Manual",
+      "Mutasi Tabung",
       "Audit Trail",
       "Laporan",
     ]);

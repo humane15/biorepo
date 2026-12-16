@@ -53,7 +53,7 @@ Kotak pencarian ada di atas setiap halaman (tekan `/` untuk langsung ke sana). I
 
 Box langsung terbuka dan well-nya disorot.
 
-### 4. Input & Mutasi (banyak tabung sekaligus)
+### 4. Mutasi Tabung (banyak tabung sekaligus)
 1. Scan label satu per satu (kotak scan selalu siap), **tempel** daftar kode, atau **Ambil dari batch import**.
 2. Pilih aksi: Konfirmasi simpan, Pinjam, Kembalikan, Distribusi, atau Musnahkan (admin).
 3. Tabung yang statusnya tidak cocok otomatis dilewati. Klik tombol aksi, isi catatan, konfirmasi.
@@ -73,7 +73,7 @@ Bisa difilter menurut tanggal, aksi, pengguna, dan nomor sampel. Riwayat tidak b
   dengan kolom seperti file instalasi, ditambah kode lokasi dan status untuk tiap jenis tabung.
 
 ### Tips barcode scanner
-Scanner bekerja seperti keyboard: klik kotak pencarian atau kotak scan di Input & Mutasi, lalu scan.
+Scanner bekerja seperti keyboard: klik kotak pencarian atau kotak scan di Mutasi Tabung, lalu scan.
 Scanner mengetik kode dan menekan Enter sendiri. Kalau tidak terjadi apa-apa, pastikan kursor ada di kotak itu.
 
 ### Kalau ada masalah

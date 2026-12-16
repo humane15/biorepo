@@ -5,7 +5,12 @@
 import { pesanErrorAksi } from "@/lib/aksi";
 import type { Peran } from "@/types/database";
 
-const TANGGAL_WIB = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", dateStyle: "short" });
+const TANGGAL_WIB = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Asia/Jakarta",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
 
 /** "2026-12-16" menurut WIB. */
 export const tanggalWib = (d: Date) => TANGGAL_WIB.format(d);
@@ -62,7 +67,7 @@ export function pesanErrorInput(pesan: string | undefined): { hitungUlang: boole
       return tetap("Input ini sudah lewat hari. Minta admin untuk mengoreksinya.");
     case "TABUNG_SUDAH_DIPAKAI":
       return tetap(
-        "Tabung sampel ini sudah pernah dipindah, dipinjam, atau dikeluarkan, jadi jenis dan posisinya tidak bisa dikoreksi dan sampelnya tidak bisa dihapus. Gunakan menu Mutasi.",
+        "Tabung sampel ini sudah pernah dipindah, dipinjam, atau dikeluarkan, jadi jenis dan posisinya tidak bisa dikoreksi dan sampelnya tidak bisa dihapus. Gunakan menu Mutasi Tabung.",
       );
     case "ALASAN_WAJIB":
       return tetap("Alasan wajib diisi.");

@@ -5,7 +5,7 @@ import { ambilPengguna } from "@/lib/auth";
 import { bolehMutasi } from "@/lib/peran";
 import { MutasiMassal } from "./_komponen/MutasiMassal";
 
-export const metadata: Metadata = { title: "Input & Mutasi" };
+export const metadata: Metadata = { title: "Mutasi Tabung" };
 
 async function MuatMutasi() {
   const pengguna = await ambilPengguna();
@@ -17,7 +17,7 @@ export default function HalamanMutasi() {
   return (
     <div className="max-w-5xl space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-teks sm:text-3xl">Input & mutasi</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-teks sm:text-3xl">Mutasi tabung</h1>
         <p className="mt-2 max-w-2xl text-teks-redup">
           Kumpulkan beberapa tabung sekaligus, lalu jalankan satu aksi untuk semuanya. Tabung yang
           statusnya tidak sesuai otomatis dilewati.

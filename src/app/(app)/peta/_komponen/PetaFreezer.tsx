@@ -123,7 +123,7 @@ export function PetaFreezer({ penyakit, rak, boxes, peran }: PropsPeta) {
       ? formatKodeLokasi({ freezer, shelf: pilihan.shelf, rak: pilihan.rak, slot: pilihan.slot, no_box: pilihan.box, well })
       : null;
 
-  // ?pindah=1 (dari halaman Input & Mutasi): langsung mode pindah untuk tabung di well terpilih.
+  // ?pindah=1 (dari halaman Mutasi Tabung): langsung mode pindah untuk tabung di well terpilih.
   const pindahDariUrl: Pindah | null =
     !pindahState &&
     params.get("pindah") === "1" &&

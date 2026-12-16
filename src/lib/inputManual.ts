@@ -218,3 +218,18 @@ export function susunPayload(
     },
   };
 }
+
+/** Mengisi posisi semua baris `otomatis` dengan well berdampingan; baris yang diketik petugas tetap. */
+export function isiOtomatis(
+  tabung: BarisTabung[],
+  penyakitKode: string,
+  k: Konteks,
+  setelah: string | null,
+): BarisTabung[] {
+  const jumlah = tabung.filter((b) => b.otomatis).length;
+  if (jumlah === 0) return tabung;
+  const ketikan = tabung.filter((b) => !b.otomatis).map((b) => b.posisi);
+  const saran = penyakitKode ? sarankanPosisi(jumlah, penyakitKode, k, setelah, ketikan) : null;
+  let i = 0;
+  return tabung.map((b) => (b.otomatis ? { ...b, posisi: saran?.[i++] ?? "" } : b));
+}

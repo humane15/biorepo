@@ -64,7 +64,7 @@ function Label({ t }: { t: TabungBatch }) {
   );
 }
 
-export function LembarLabel({ tabung }: { tabung: TabungBatch[] }) {
+export function LembarLabel({ tabung, kembali }: { tabung: TabungBatch[]; kembali: string }) {
   const [mulai, setMulai] = useState(1);
   const lembar = bagiLembar(tabung, mulai);
   const { kolom, baris, lebarMm, tinggiMm, margin, jarak } = LABEL_A4;
@@ -91,7 +91,7 @@ export function LembarLabel({ tabung }: { tabung: TabungBatch[] }) {
               className="mt-1 block w-24 rounded-lg border border-garis-kuat bg-permukaan px-3 py-2 text-teks outline-none focus:border-accent"
             />
           </label>
-          <Link href="/import" className={tombolKedua}>
+          <Link href={kembali} className={tombolKedua}>
             Kembali
           </Link>
           <button type="button" onClick={() => window.print()} className={tombolUtama}>

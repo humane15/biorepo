@@ -26,3 +26,14 @@ export function bagiLembar<T>(item: T[], mulaiDari = 1, perLembar = LABEL_PER_LE
   for (let i = 0; i < semua.length; i += perLembar) lembar.push(semua.slice(i, i + perLembar));
   return lembar;
 }
+
+/** Batas sampel per cetak, supaya alamat halaman label tidak terlalu panjang. */
+export const MAKS_SAMPEL_LABEL = 100;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Membaca /label?sampel=<id>,<id>; null bila isinya tidak sah. */
+export function bacaIdSampel(v: string | string[] | undefined): string[] | null {
+  if (typeof v !== "string") return null;
+  const id = [...new Set(v.split(","))];
+  return id.length <= MAKS_SAMPEL_LABEL && id.every((x) => UUID.test(x)) ? id : null;
+}

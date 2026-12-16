@@ -1,4 +1,4 @@
-/** Logika murni untuk halaman Input & Mutasi (aksi massal). */
+/** Logika murni untuk halaman Mutasi Tabung (aksi massal). */
 import { aksiTersedia, LABEL_STATUS, type AksiPetugas } from "@/lib/aksi";
 import { formatIdTabung } from "@/lib/idTabung";
 import { formatKodeLokasi } from "@/lib/lokasi";

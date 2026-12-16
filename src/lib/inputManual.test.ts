@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  isiOtomatis,
   periksaDari,
   periksaPosisi,
   sarankanPosisi,
@@ -122,6 +123,19 @@ describe("sarankanPosisi", () => {
     const penuh = new Set(Array.from({ length: 81 }, (_, i) => i + 1));
     expect(sarankanPosisi(1, "HPV", konteks({ terisi: new Map([[1, penuh], [2, penuh]]) }), null)).toBeNull();
     expect(sarankanPosisi(1, "KUL", konteks(), null)).toBeNull();
+  });
+});
+
+describe("isiOtomatis", () => {
+  const auto = (jenis: BarisTabung["jenis"]) => ({ ...baris("", jenis), otomatis: true });
+
+  it("mengisi baris otomatis berdampingan, tidak menyentuh baris yang diketik petugas", () => {
+    const hasil = isiOtomatis([auto("DNA_RNA"), baris("C23111-04"), auto("ALIQUOT")], "HPV", konteks(), null);
+    expect(hasil.map((b) => b.posisi)).toEqual(["C23111-07", "C23111-04", "C23111-08"]);
+  });
+
+  it("dikosongkan bila penyakit belum dipilih atau raknya penuh", () => {
+    expect(isiOtomatis([{ ...auto("RAW"), posisi: "C23111-03" }], "", konteks(), null)[0].posisi).toBe("");
   });
 });
 

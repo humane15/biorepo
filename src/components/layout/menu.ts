@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   Map,
   ScanLine,
+  SquarePen,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -23,7 +24,8 @@ export const MENU: ItemMenu[] = [
   { href: "/", label: "Dashboard", ikon: LayoutDashboard },
   { href: "/peta", label: "Peta Freezer C2", ikon: Map },
   { href: "/import", label: "Import Sampel", ikon: FileSpreadsheet, boleh: bolehImport },
-  { href: "/mutasi", label: "Input & Mutasi", ikon: ScanLine, boleh: bolehMutasi },
+  { href: "/input", label: "Input Manual", ikon: SquarePen, boleh: bolehImport },
+  { href: "/mutasi", label: "Mutasi Tabung", ikon: ScanLine, boleh: bolehMutasi },
   { href: "/audit", label: "Audit Trail", ikon: ClipboardList },
   { href: "/laporan", label: "Laporan", ikon: FileText },
   { href: "/pengguna", label: "Pengguna", ikon: Users, boleh: bolehKelolaPengguna },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bolehKoreksi, pesanErrorInput } from "./koreksi";
+import { bolehKoreksi, pesanErrorInput, tanggalWib } from "./koreksi";
 
 const petugas = { id: "u1", peran: "petugas" } as const;
 const admin = { id: "u9", peran: "admin" } as const;
@@ -14,6 +14,7 @@ describe("bolehKoreksi", () => {
   });
 
   it("memakai tanggal WIB, bukan UTC", () => {
+    expect(tanggalWib(new Date("2026-12-15T17:30:00Z"))).toBe("2026-12-16");
     const dini = input("2026-12-16T00:30:00+07:00"); // masih 15 Des di UTC
     expect(bolehKoreksi(dini, petugas, new Date("2026-12-16T23:30:00+07:00"))).toBe(true);
   });
