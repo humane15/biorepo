@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
 import { labelRak } from "@/lib/rak";
 import type { StatPenyakit } from "./tipe";
@@ -5,13 +6,29 @@ import type { StatPenyakit } from "./tipe";
 const BATAS_PENUH = 90;
 
 /** Seberapa penuh rak milik tiap penyakit, supaya admin tahu kapan perlu menambah rak. */
-export function KapasitasPenyakit({ penyakit, perluPindah }: { penyakit: StatPenyakit[]; perluPindah: number }) {
+export function KapasitasPenyakit({
+  penyakit,
+  perluPindah,
+  bolehAtur,
+}: {
+  penyakit: StatPenyakit[];
+  perluPindah: number;
+  /** Tampilkan tautan ke Pengaturan Rak. */
+  bolehAtur: boolean;
+}) {
   return (
     <div className="space-y-5">
       {perluPindah > 0 && (
         <p className="flex items-center gap-2 text-sm text-teks">
           <AlertTriangle className="size-4 shrink-0 text-bahaya" aria-hidden />
-          {perluPindah.toLocaleString("id-ID")} tabung perlu dipindah karena berada di rak penyakit lain.
+          <span>
+            {perluPindah.toLocaleString("id-ID")} tabung perlu dipindah karena berada di rak penyakit lain.{" "}
+            {bolehAtur && (
+              <Link href="/rak#perlu-dipindah" className="underline underline-offset-2">
+                Lihat daftarnya
+              </Link>
+            )}
+          </span>
         </p>
       )}
       <ul className="space-y-4">

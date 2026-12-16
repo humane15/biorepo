@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { menuUntuk } from "@/components/layout/menu";
-import { bolehImport, bolehKelolaPengguna, bolehMutasi, pesanIzin } from "./peran";
+import { bolehAturRak, bolehImport, bolehKelolaPengguna, bolehMutasi, pesanIzin } from "./peran";
 
 describe("aturan peran", () => {
   it("import dan mutasi untuk admin & petugas, kelola pengguna hanya admin", () => {
     expect([bolehImport("admin"), bolehImport("petugas"), bolehImport("viewer")]).toEqual([true, true, false]);
     expect([bolehMutasi("admin"), bolehMutasi("petugas"), bolehMutasi("viewer")]).toEqual([true, true, false]);
+    expect([bolehAturRak("admin"), bolehAturRak("petugas"), bolehAturRak("viewer")]).toEqual([true, false, false]);
     expect([bolehKelolaPengguna("admin"), bolehKelolaPengguna("petugas")]).toEqual([true, false]);
   });
 
@@ -21,7 +22,7 @@ describe("aturan peran", () => {
       "Audit Trail",
       "Laporan",
     ]);
-    expect(label("admin").at(-1)).toBe("Pengguna");
+    expect(label("admin").slice(-2)).toEqual(["Pengaturan Rak", "Pengguna"]);
   });
 
   it("menerjemahkan error izin database", () => {

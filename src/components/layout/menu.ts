@@ -2,6 +2,7 @@ import {
   ClipboardList,
   FileSpreadsheet,
   FileText,
+  Grid2x2,
   LayoutDashboard,
   Map,
   ScanLine,
@@ -9,7 +10,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { bolehImport, bolehKelolaPengguna, bolehMutasi } from "@/lib/peran";
+import { bolehAturRak, bolehImport, bolehKelolaPengguna, bolehMutasi } from "@/lib/peran";
 import type { Peran } from "@/types/database";
 
 export type ItemMenu = {
@@ -28,6 +29,7 @@ export const MENU: ItemMenu[] = [
   { href: "/mutasi", label: "Mutasi Tabung", ikon: ScanLine, boleh: bolehMutasi },
   { href: "/audit", label: "Audit Trail", ikon: ClipboardList },
   { href: "/laporan", label: "Laporan", ikon: FileText },
+  { href: "/rak", label: "Pengaturan Rak", ikon: Grid2x2, boleh: bolehAturRak },
   { href: "/pengguna", label: "Pengguna", ikon: Users, boleh: bolehKelolaPengguna },
 ];
 

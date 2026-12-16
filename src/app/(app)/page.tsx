@@ -8,6 +8,7 @@ import type { Ringkasan } from "@/app/(app)/peta/_komponen/tipe";
 import { LABEL_AKSI_AUDIT, subjekAudit } from "@/lib/audit";
 import { ambilPengguna } from "@/lib/auth";
 import { gabungPerBulan } from "@/lib/dashboard";
+import { bolehAturRak } from "@/lib/peran";
 import { createClient } from "@/lib/supabase/server";
 import { GrafikBulan } from "./_dashboard/GrafikBulan";
 import { GrafikPenyakit } from "./_dashboard/GrafikPenyakit";
@@ -42,7 +43,7 @@ function Panel({ judul, aksi, children }: { judul: string; aksi?: ReactNode; chi
 
 async function IsiDashboard({ searchParams }: { searchParams: PageProps<"/">["searchParams"] }) {
   const { tahun: tahunParam } = await searchParams;
-  await ambilPengguna();
+  const pengguna = await ambilPengguna();
   const t = Number(Array.isArray(tahunParam) ? tahunParam[0] : tahunParam);
   const tahun = Number.isInteger(t) && t >= 2000 && t <= 2100 ? t : tahunBerjalan();
 
@@ -106,7 +107,7 @@ async function IsiDashboard({ searchParams }: { searchParams: PageProps<"/">["se
         </Panel>
 
         <Panel judul="Kapasitas rak per penyakit">
-          <KapasitasPenyakit penyakit={s.per_penyakit} perluPindah={s.perlu_pindah} />
+          <KapasitasPenyakit penyakit={s.per_penyakit} perluPindah={s.perlu_pindah} bolehAtur={bolehAturRak(pengguna.peran)} />
         </Panel>
 
         <Panel

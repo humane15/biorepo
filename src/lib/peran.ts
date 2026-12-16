@@ -7,10 +7,11 @@ import type { Peran } from "@/types/database";
 export const bolehImport = (p: Peran) => p === "admin" || p === "petugas";
 export const bolehMutasi = (p: Peran) => p === "admin" || p === "petugas";
 export const bolehKelolaPengguna = (p: Peran) => p === "admin";
+export const bolehAturRak = (p: Peran) => p === "admin";
 
 export const PENJELASAN_PERAN: Record<Peran, string> = {
-  admin: "Semua akses, termasuk musnahkan, kosongkan well lama, dan kelola pengguna.",
-  petugas: "Import sampel dan semua mutasi kecuali musnahkan.",
+  admin: "Semua akses, termasuk musnahkan, kosongkan well lama, atur rak, dan kelola pengguna.",
+  petugas: "Import dan input sampel, serta semua mutasi kecuali musnahkan.",
   viewer: "Hanya melihat dashboard, peta, audit trail, dan laporan.",
 };
 

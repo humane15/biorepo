@@ -1,6 +1,7 @@
 /** Rak milik tiap penyakit. Satu rak hanya untuk satu penyakit; satu penyakit boleh punya banyak rak. */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { STRUKTUR } from "@/lib/lokasi";
+import { tempatkan, type BoxPenempatan, type PetaTerisi, type Posisi } from "@/lib/penempatan";
 import type { Database } from "@/types/database";
 
 export type PosisiRak = { shelf: number; rak: number };
@@ -40,4 +41,57 @@ export function labelRak(rak: PosisiRak[]): string {
       daftar.length === STRUKTUR.rak ? `Shelf ${shelf}` : `Shelf ${shelf} Rak ${rentang(daftar)}`,
     )
     .join(", ");
+}
+
+/** Satu rak dari fungsi isi_rak(). */
+export type IsiRak = PosisiRak & {
+  penyakit_kode: string | null;
+  /** Jumlah well data lama yang belum dikosongkan. */
+  data_lama: number;
+  /** Jumlah tabung di rak ini, per kode penyakit. */
+  per_penyakit: Record<string, number>;
+};
+
+/** Jumlah tabung yang akan salah tempat bila rak ini diberikan ke `kodeBaru` (null = dikosongkan). */
+export function jumlahAkanPindah(isi: IsiRak, kodeBaru: string | null): number {
+  return Object.entries(isi.per_penyakit).reduce((n, [kode, jumlah]) => (kode === kodeBaru ? n : n + jumlah), 0);
+}
+
+/**
+ * Well tujuan untuk tabung yang salah rak; tabung tanpa tempat tidak ada di hasil.
+ * @param lama saran yang sudah tampil. Dipertahankan selama well-nya masih kosong, supaya petunjuk
+ * tidak berubah saat tabung sedang dipindahkan.
+ */
+export function saranPindah(
+  tabung: { id: string; sampel_id: string; penyakit_kode: string }[],
+  boxes: BoxPenempatan[],
+  rak: RakPenyakit[],
+  terisi: PetaTerisi,
+  lama: Map<string, Posisi> = new Map(),
+): Map<string, Posisi> {
+  const hasil = new Map<string, Posisi>();
+  const dipakai: PetaTerisi = new Map([...terisi].map(([id, w]) => [id, new Set(w)]));
+  const boxPerId = new Map(boxes.map((b) => [b.id, b]));
+
+  const perSampel = new Map<string, typeof tabung>();
+  for (const t of tabung) {
+    const p = lama.get(t.id);
+    const box = p && boxPerId.get(p.box_id);
+    const milik = box && rakMilik(rak, t.penyakit_kode).some((r) => r.shelf === box.shelf && r.rak === box.rak);
+    if (p && milik && !dipakai.get(p.box_id)?.has(p.well)) {
+      hasil.set(t.id, p);
+      dipakai.set(p.box_id, (dipakai.get(p.box_id) ?? new Set()).add(p.well));
+    } else {
+      perSampel.set(t.sampel_id, [...(perSampel.get(t.sampel_id) ?? []), t]);
+    }
+  }
+
+  const { posisi } = tempatkan(
+    [...perSampel].map(([kunci, d]) => ({ kunci, penyakit_kode: d[0].penyakit_kode, jumlahTabung: d.length })),
+    boxes,
+    rak,
+    dipakai,
+  );
+  for (const [kunci, daftar] of posisi) perSampel.get(kunci)!.forEach((t, i) => hasil.set(t.id, daftar[i]));
+  return hasil;
 }
