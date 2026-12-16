@@ -125,6 +125,10 @@ begin
   if new.box_id is null then
     return new;
   end if;
+  -- Posisi tidak berubah: tabung boleh tetap di rak yang sudah berganti penyakit sampai dipindah.
+  if tg_op = 'UPDATE' and (new.box_id, new.well) = (old.box_id, old.well) then
+    return new;
+  end if;
   select penyakit_id, no_sampel into v_penyakit_id, v_no_sampel from sampel where id = new.sampel_id;
   if not rak_sesuai(new.box_id, v_penyakit_id) then
     raise exception 'RAK_TIDAK_SESUAI:%', v_no_sampel;

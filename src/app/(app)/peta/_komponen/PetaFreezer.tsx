@@ -219,9 +219,11 @@ export function PetaFreezer({ penyakit, rak, boxes, peran, idSaya }: PropsPeta) 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent-soft px-4 py-3 text-sm">
           <p className="flex items-center gap-2 text-teks">
             <MoveRight className="size-4 text-teks" aria-hidden />
-            Pindah {pindah.tabung.no_sampel} {labelTabung(pindah.tabung)} dari{" "}
-            <span className="font-mono">{pindah.asal}</span>. 
-            {rakBoleh?.length ? `Pilih well kosong di ${labelRak(rakBoleh)}.` : "Penyakit ini belum punya rak. Hubungi admin."}
+            <span>
+              Pindah {pindah.tabung.no_sampel} {labelTabung(pindah.tabung)} dari{" "}
+              <span className="font-mono">{pindah.asal}</span>.{" "}
+              {rakBoleh?.length ? `Pilih well kosong di ${labelRak(rakBoleh)}.` : "Penyakit ini belum punya rak. Hubungi admin."}
+            </span>
           </p>
           <div className="flex flex-wrap gap-2">
             {rakBoleh && rakBoleh.length > 0 && !diRakBoleh(rakBoleh) && (

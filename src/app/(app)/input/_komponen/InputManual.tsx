@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
-import { kotakError } from "@/components/ui";
+import { kotakError, tombolKedua } from "@/components/ui";
 import type { FormInput, Konteks, PayloadInput } from "@/lib/inputManual";
 import { pesanErrorInput } from "@/lib/koreksi";
 import { createClient } from "@/lib/supabase/client";
@@ -23,18 +23,23 @@ export function InputManual({ idSaya, tahunAwal }: { idSaya: string; tahunAwal: 
   const [error, setError] = useState<string | null>(null);
   const [pesan, setPesan] = useState<string | null>(null);
   const [versi, setVersi] = useState(0);
+  const [percobaan, setPercobaan] = useState(0);
   const [dicentang, setDicentang] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     let batal = false;
     muatKonteks().then(
-      (d) => !batal && setData(d),
+      (d) => {
+        if (batal) return;
+        setError(null);
+        setData(d);
+      },
       (e) => !batal && setError(pesanErrorInput(pesanDari(e)).teks),
     );
     return () => {
       batal = true;
     };
-  }, []);
+  }, [percobaan]);
 
   async function simpan(isi: PayloadInput, tahun: number): Promise<HasilSimpan> {
     setPesan(null);
@@ -72,15 +77,24 @@ export function InputManual({ idSaya, tahunAwal }: { idSaya: string; tahunAwal: 
 
   return (
     <div className="space-y-10">
-      {error ? (
-        <p role="alert" className={kotakError}>
-          <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
-          Data freezer gagal dimuat. {error}
-        </p>
-      ) : data ? (
+      {error && (
+        <div className="flex flex-wrap items-center gap-3">
+          <p role="alert" className={kotakError}>
+            <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
+            Data freezer gagal dimuat. {error}
+          </p>
+          <button type="button" onClick={() => setPercobaan((n) => n + 1)} className={tombolKedua}>
+            Coba lagi
+          </button>
+        </div>
+      )}
+      {/* Form tetap tampil walau muat ulang gagal, supaya isian petugas tidak hilang. */}
+      {data ? (
         <FormSampel awal={awal} konteksAwal={data.konteks} penyakit={data.penyakit} mode="baru" saatSimpan={simpan} />
       ) : (
-        <div className="h-96 animate-pulse rounded-xl bg-sorot" aria-busy="true" aria-label="Memuat data freezer" />
+        !error && (
+          <div className="h-96 animate-pulse rounded-xl bg-sorot" aria-busy="true" aria-label="Memuat data freezer" />
+        )
       )}
 
       <p role="status" className="flex min-h-5 items-start gap-2 text-sm text-teks">

@@ -1,5 +1,5 @@
 /** Mengenali isi kotak pencarian: kode lokasi, ID tabung (scan label), atau nomor sampel. */
-import { parseIdTabung, type IdTabung } from "@/lib/idTabung";
+import { parseIdTabung, rapikanNomor, type IdTabung } from "@/lib/idTabung";
 import { parseKodeLokasi, type Lokasi } from "@/lib/lokasi";
 
 export type Pencarian =
@@ -15,5 +15,5 @@ export function kenaliPencarian(teks: string): Pencarian {
   if (lokasi) return { jenis: "lokasi", lokasi };
   const id = parseIdTabung(t);
   if (id) return { jenis: "idTabung", id };
-  return { jenis: "nomor", nomor: t.replace(/^(\d+)\.0+$/, "$1") };
+  return { jenis: "nomor", nomor: rapikanNomor(t) };
 }

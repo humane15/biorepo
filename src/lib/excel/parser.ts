@@ -4,7 +4,7 @@
  * dengan header: 1), sehingga bisa diuji tanpa browser.
  */
 import type { JenisTabung } from "@/types/database";
-import { URUTAN_JENIS } from "@/lib/idTabung";
+import { rapikanNomor, URUTAN_JENIS } from "@/lib/idTabung";
 
 export type KodePenyakit = "ILI" | "HPV" | "MAL" | "TB" | "PER" | "DIF" | "FIL";
 
@@ -63,7 +63,7 @@ function teksAtauNull(v: unknown): string | null {
   return t === "" ? null : t;
 }
 
-/** Nomor sampel dibaca sebagai teks tanpa ".0". Mengembalikan null bila kosong. */
+/** Nomor sampel dibaca sebagai teks dalam bentuk baku (lihat rapikanNomor). Mengembalikan null bila kosong. */
 export function normalisasiNomor(v: unknown): { nomor: string | null; error?: string } {
   if (v === null || v === undefined) return { nomor: null };
   if (typeof v === "number") {
@@ -73,9 +73,7 @@ export function normalisasiNomor(v: unknown): { nomor: string | null; error?: st
     }
     return { nomor: String(v) };
   }
-  const t = String(v).trim();
-  if (t === "") return { nomor: null };
-  return { nomor: t.replace(/^(\d+)\.0+$/, "$1") };
+  return { nomor: rapikanNomor(String(v)) || null };
 }
 
 /** Tanda tabung: "v" berarti ada; kosong atau spasi berarti tidak ada; selain itu error. */

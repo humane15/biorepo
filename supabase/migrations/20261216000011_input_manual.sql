@@ -17,6 +17,9 @@
 -- =====================================================
 
 alter table well_lama add column diganti_tabung_id uuid references tabung(id) on delete set null;
+-- Nomor urut tertinggi yang pernah dipakai per jenis tabung, contoh {"ALIQUOT": 3}.
+-- Nomor tabung yang dihapus tidak dipakai lagi, karena labelnya mungkin sudah tercetak.
+alter table sampel add column urutan_maks jsonb not null default '{}';
 create index well_lama_diganti_idx on well_lama (diganti_tabung_id) where diganti_tabung_id is not null;
 
 create table koreksi_sampel (
@@ -47,7 +50,8 @@ $$;
 create function periksa_isian_manual(p_tahun int, p_sampel jsonb, p_kecuali uuid)
 returns jsonb language plpgsql set search_path = public as $$
 declare
-  v_no text := btrim(regexp_replace(coalesce(p_sampel->>'no_sampel', ''), '\s+', ' ', 'g'));
+  -- Huruf besar tanpa spasi, sama dengan normalisasiNomor di src/lib/excel/parser.ts.
+  v_no text := upper(regexp_replace(coalesce(p_sampel->>'no_sampel', ''), '\s+', '', 'g'));
   v_penyakit_id int;
 begin
   if p_tahun is null or p_tahun < 2000 or p_tahun > 2100 then
@@ -99,7 +103,9 @@ begin
   end if;
   select no_sampel, penyakit_id into v_no, v_penyakit_id from sampel where id = p_sampel_id;
   v_kode := kode_lokasi_box(v_box, v_well);
-  if not rak_sesuai(v_box, v_penyakit_id) then
+  -- Posisi yang tidak berubah tetap sah walau raknya sudah diberikan ke penyakit lain.
+  if not rak_sesuai(v_box, v_penyakit_id)
+     and not exists (select 1 from tabung where id = v_id and box_id = v_box and well = v_well) then
     raise exception 'RAK_TIDAK_SESUAI:%', v_no;
   end if;
   if exists (
@@ -133,26 +139,36 @@ begin
   -- Tabung dipindah dari well data lama di tempat lain.
   if v_dari_box is not null and (v_dari_box, v_dari_well) is distinct from (v_box, v_well) then
     update well_lama
-    set dikosongkan_at = now(), dikosongkan_oleh = auth.uid(), diganti_tabung_id = v_id,
+    set dikosongkan_at = coalesce(dikosongkan_at, now()), dikosongkan_oleh = coalesce(dikosongkan_oleh, auth.uid()),
+        diganti_tabung_id = v_id,
         catatan_kosongkan = format('Dipindah ke %s, input manual %s', v_kode, v_no)
-    where box_id = v_dari_box and well = v_dari_well and dikosongkan_at is null
+    where box_id = v_dari_box and well = v_dari_well
+      -- Sudah dikosongkan oleh tabung ini sendiri, lalu well-nya dipakai tabung lain: tetap sah.
+      and (dikosongkan_at is null or diganti_tabung_id = v_id)
     returning kode_lama into v_kode_dari;
     if not found then
       raise exception 'WELL_LAMA_TIDAK_ADA:%', kode_lokasi_box(v_dari_box, v_dari_well);
     end if;
   end if;
 
+  -- Kaitan lama yang tidak lagi sesuai isian dilepas.
+  update well_lama set diganti_tabung_id = null
+  where diganti_tabung_id = v_id
+    and (box_id, well) is distinct from (v_box, v_well)
+    and (box_id, well) is distinct from (v_dari_box, v_dari_well);
+
   update tabung set kode_lama = coalesce(v_kode_dari, v_kode_lama) where id = v_id;
   return v_id;
 end $$;
 
 -- Mengembalikan data lama yang pernah diganti tabung-tabung ini,
--- kecuali well-nya sudah dipakai tabung lain.
+-- kecuali well-nya sudah dipakai tabung lain. Kaitan ke well yang tidak bisa dikembalikan
+-- dipertahankan, supaya asal tabung tidak hilang saat tabungnya dikoreksi.
 create function pulihkan_well_lama(p_tabung uuid[]) returns void
 language plpgsql set search_path = public as $$
 begin
   update well_lama w
-  set dikosongkan_at = null, dikosongkan_oleh = null, catatan_kosongkan = null
+  set dikosongkan_at = null, dikosongkan_oleh = null, catatan_kosongkan = null, diganti_tabung_id = null
   where w.diganti_tabung_id = any (p_tabung)
     and not exists (
       select 1 from tabung t
@@ -160,7 +176,6 @@ begin
         and t.status in ('MENUNGGU', 'TERSIMPAN', 'DIPINJAM')
         and t.id <> all (p_tabung)
     );
-  update well_lama set diganti_tabung_id = null where diganti_tabung_id = any (p_tabung);
 end $$;
 
 -- Isi sampel sebagai objek datar, untuk riwayat koreksi.
@@ -227,6 +242,8 @@ begin
       raise exception 'LEWAT_HARI';
     end if;
   end if;
+  -- aksi_tabung (pinjam, dst.) tidak memakai kunci penempatan; tunggu sampai selesai.
+  perform 1 from tabung where sampel_id = p_id for update;
   return s;
 end $$;
 
@@ -280,8 +297,9 @@ declare
   v_potret_baru jsonb;
   v_diberi uuid[];            -- id tabung lama yang masih ada di isian
   v_disentuh uuid[] := '{}';  -- tabung yang jenis, posisi, atau asalnya berubah
+  v_bergeser uuid[] := '{}';  -- tabung yang posisinya berubah
   v_dibuang uuid[];
-  v_maks jsonb;               -- urutan tertinggi per jenis sebelum diubah
+  v_maks jsonb;               -- urutan tertinggi per jenis yang pernah dipakai
   v_urutan int;
   v_cetak_ulang boolean;
 begin
@@ -303,6 +321,9 @@ begin
        or (lama.box_id, lama.well) is distinct from ((t->>'box_id')::int, (t->>'well')::int) then
       v_disentuh := v_disentuh || lama.id;
       v_cetak_ulang := true;
+      if (lama.box_id, lama.well) is distinct from ((t->>'box_id')::int, (t->>'well')::int) then
+        v_bergeser := v_bergeser || lama.id;
+      end if;
     elsif (
       case when t->'dari'->>'box_id' is null
              or ((t->'dari'->>'box_id')::int, (t->'dari'->>'well')::int) = (lama.box_id, lama.well)
@@ -330,11 +351,19 @@ begin
   end if;
 
   -- 2. Kosongkan dulu semua posisi yang berubah, supaya dua tabung bisa bertukar tempat.
-  select coalesce(jsonb_object_agg(jenis::text, n), '{}') into v_maks
-  from (select jenis, max(urutan) as n from tabung where sampel_id = p_id group by jenis) m;
+  select coalesce(jsonb_object_agg(jenis, n), '{}') into v_maks
+  from (
+    select jenis, max(n) as n
+    from (
+      select jenis::text as jenis, urutan as n from tabung where sampel_id = p_id
+      union all
+      select key, value::int from jsonb_each_text(s.urutan_maks)
+    ) x
+    group by jenis
+  ) m;
   perform pulihkan_well_lama(v_disentuh || v_dibuang);
   delete from tabung where id = any (v_dibuang);
-  update tabung set box_id = null, well = null where id = any (v_disentuh);
+  update tabung set box_id = null, well = null where id = any (v_bergeser);
 
   -- 3. Data sampel.
   update sampel
@@ -364,6 +393,8 @@ begin
     end if;
     perform pasang_tabung_manual(p_id, (t->>'id')::uuid, t, v_urutan);
   end loop;
+
+  update sampel set urutan_maks = v_maks where id = p_id;
 
   v_potret_baru := potret_sampel(p_id);
   if v_potret_baru <> v_potret then

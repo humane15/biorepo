@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { kotakError, tombolBahaya, tombolKedua, tombolUtama } from "@/components/ui";
 
@@ -28,6 +28,13 @@ export function DialogKonfirmasi(p: Props) {
     if (d && !d.open) d.showModal();
   }, []);
 
+  // Next menyembunyikan halaman lama tanpa melepasnya. Dialog modal yang masih terbuka di sana
+  // membuat seluruh aplikasi tidak bisa diklik, jadi tutup saat halamannya disembunyikan.
+  useLayoutEffect(() => {
+    const d = ref.current;
+    return () => d?.close();
+  }, []);
+
   const kirim = async (e: FormEvent) => {
     e.preventDefault();
     if (p.catatanWajib && !catatan.trim()) {
@@ -44,7 +51,8 @@ export function DialogKonfirmasi(p: Props) {
   return (
     <dialog
       ref={ref}
-      onClose={p.saatTutup}
+      // Strict Mode menutup lalu langsung membuka lagi; itu bukan penutupan oleh pengguna.
+      onClose={() => !ref.current?.open && p.saatTutup()}
       onCancel={(e) => proses && e.preventDefault()}
       className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-garis-kuat bg-permukaan p-0 text-teks backdrop:bg-navy/60"
     >

@@ -1,6 +1,6 @@
 /** Logika murni untuk halaman Audit Trail. */
 import { LABEL_AKSI } from "@/lib/aksi";
-import { labelTabung } from "@/lib/idTabung";
+import { labelTabung, rapikanNomor } from "@/lib/idTabung";
 import type { Database, JenisTabung } from "@/types/database";
 
 export const BARIS_PER_HALAMAN = 50;
@@ -56,7 +56,7 @@ export function bacaFilterAudit(p: Params): FilterAudit {
     sampai: sampai && TANGGAL.test(sampai) ? sampai : null,
     aksi: aksi && aksi in LABEL_AKSI_AUDIT ? aksi : null,
     pengguna: pengguna && UUID.test(pengguna) ? pengguna : null,
-    nomor: satu(p.nomor)?.slice(0, 50) ?? null,
+    nomor: rapikanNomor(satu(p.nomor)?.slice(0, 50) ?? "") || null,
     halaman: Number.isInteger(halaman) && halaman > 1 ? halaman : 1,
   };
 }

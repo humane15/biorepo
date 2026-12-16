@@ -17,6 +17,7 @@ describe("kenaliPencarian", () => {
 
   it("selain itu dianggap nomor sampel", () => {
     expect(kenaliPencarian(" 1116 ")).toEqual({ jenis: "nomor", nomor: "1116" });
+    expect(kenaliPencarian("hpv 12a")).toEqual({ jenis: "nomor", nomor: "HPV12A" });
     expect(kenaliPencarian("1116.0")).toEqual({ jenis: "nomor", nomor: "1116" });
     expect(kenaliPencarian("   ")).toEqual({ jenis: "kosong" });
   });

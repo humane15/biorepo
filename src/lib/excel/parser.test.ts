@@ -157,6 +157,8 @@ describe("helper", () => {
     expect(normalisasiNomor(1114)).toEqual({ nomor: "1114" });
     expect(normalisasiNomor("1114.0")).toEqual({ nomor: "1114" });
     expect(normalisasiNomor(" 1114 ")).toEqual({ nomor: "1114" });
+    expect(normalisasiNomor("1 116.0")).toEqual({ nomor: "1116" });
+    expect(normalisasiNomor(" hpv 12a ")).toEqual({ nomor: "HPV12A" }); // sama dengan hasil scan barcode
     expect(normalisasiNomor(null)).toEqual({ nomor: null });
     expect(normalisasiNomor(1114.5).error).toBeDefined();
   });

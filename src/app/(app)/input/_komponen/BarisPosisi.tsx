@@ -99,7 +99,7 @@ export function BarisPosisi(p: Props) {
         disabled={!p.bisaDihapus || p.terkunci}
         aria-label={`Hapus tabung ${p.nomor}`}
         title={`Hapus tabung ${p.nomor}`}
-        className="mt-6 flex size-10 items-center justify-center justify-self-start rounded-lg text-teks-redup hover:bg-sorot hover:text-bahaya disabled:cursor-not-allowed disabled:opacity-35"
+        className="flex size-10 sm:mt-6 items-center justify-center justify-self-start rounded-lg text-teks-redup hover:bg-sorot hover:text-bahaya disabled:cursor-not-allowed disabled:opacity-35"
       >
         <Trash2 className="size-4" aria-hidden />
       </button>

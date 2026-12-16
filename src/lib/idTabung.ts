@@ -14,6 +14,13 @@ export function labelTabung({ jenis, urutan }: { jenis: JenisTabung; urutan: num
   return urutan > 1 ? `${LABEL_JENIS[jenis]} ${urutan}` : LABEL_JENIS[jenis];
 }
 
+/**
+ * Bentuk baku nomor sampel: huruf besar, tanpa spasi, tanpa ".0" dari Excel. HARUS sama dengan
+ * periksa_isian_manual di migrasi 11. Scan barcode selalu huruf besar dan daftar kode dipisah
+ * oleh spasi, jadi nomor dengan bentuk lain tidak akan ditemukan.
+ */
+export const rapikanNomor = (teks: string) => teks.replace(/\s+/g, "").toUpperCase().replace(/^(\d+)\.0+$/, "$1");
+
 export type IdTabung = { tahun: number; no_sampel: string; jenis: JenisTabung; urutan: number };
 
 /**

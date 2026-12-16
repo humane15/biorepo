@@ -60,6 +60,11 @@ select uji.sama((select catatan_kosongkan from well_lama where box_id = uji.box(
   'Diganti input manual 1200', 'catatan data lama');
 select uji.sama((select kode_lama is not null from tabung where id = uji.tabung('1200', 'RAW')), true, 'kode lama tersalin');
 
+-- Nomor diseragamkan: huruf besar tanpa spasi, supaya barcode dan pencarian menemukannya
+select input_sampel_manual(2026, uji.s(' hp v12a ', 'HPV', uji.t('RAW', uji.box(3, 1), 60)));
+select uji.sama(uji.ringkas('HPV12A'), 'RAW1=C23143-60', 'nomor diseragamkan');
+select uji.gagal($$ select input_sampel_manual(2026, uji.s('HPV12a', 'HPV', uji.t('RAW', uji.box(3, 1), 61))) $$, 'DUPLIKAT:HPV12A');
+
 -- Dipindah dari well lama di Shelf 1 ke rak ILI
 select input_sampel_manual(2026, uji.s('1300', 'ILI',
   uji.t('RAW', uji.box(2, 4), 1, null, jsonb_build_object('box_id', uji.box(1, 1, 1, 1), 'well', 1))));
@@ -88,6 +93,14 @@ select ubah_sampel_manual(uji.sampel('1116'), 2026, uji.s('1116', 'HPV',
     uji.t('ALIQUOT', uji.box(3, 1), 3, uji.tabung('1116', 'ALIQUOT', 2)),
     uji.t('ALIQUOT', uji.box(3, 1), 4)));
 select uji.sama(uji.ringkas('1116'), 'DNA_RNA1=C23143-02 ALIQUOT2=C23143-03 ALIQUOT3=C23143-04', 'aliquot baru');
+
+-- Nomor aliquot terakhir yang dihapus juga tidak dipakai ulang di koreksi berikutnya
+select input_sampel_manual(2026, uji.s('1250', 'HPV', uji.t('ALIQUOT', uji.box(3, 1), 62), uji.t('ALIQUOT', uji.box(3, 1), 63)));
+select ubah_sampel_manual(uji.sampel('1250'), 2026, uji.s('1250', 'HPV',
+    uji.t('ALIQUOT', uji.box(3, 1), 62, uji.tabung('1250', 'ALIQUOT', 1))));
+select ubah_sampel_manual(uji.sampel('1250'), 2026, uji.s('1250', 'HPV',
+    uji.t('ALIQUOT', uji.box(3, 1), 62, uji.tabung('1250', 'ALIQUOT', 1)), uji.t('ALIQUOT', uji.box(3, 1), 63)));
+select uji.sama(uji.ringkas('1250'), 'ALIQUOT1=C23143-62 ALIQUOT3=C23143-63', 'nomor aliquot terakhir tidak dipakai ulang');
 
 -- Hanya hasil yang berubah: label tetap berlaku
 select uji.sama(ubah_sampel_manual(uji.sampel('1200'), 2026,
@@ -162,6 +175,38 @@ select hapus_sampel_manual(uji.sampel('1500'), 'salah');
 select uji.sama(uji.lama_aktif(uji.box(3, 1, 1, 1), 7), false, 'tidak menimpa tabung lain');
 select uji.sama(uji.ringkas('1501'), 'RAW1=C23111-07', 'tabung lain utuh');
 
+-- Well asal sudah dipakai sampel lain: tabung yang berasal dari sana tetap bisa dikoreksi
+select input_sampel_manual(2026, uji.s('1510', 'ILI', uji.t('RAW', uji.box(2, 4), 10, null,
+  jsonb_build_object('box_id', uji.box(1, 1, 1, 1), 'well', 8))));
+select input_sampel_manual(2026, uji.s('1511', 'TB', uji.t('RAW', uji.box(1, 1, 1, 1), 8)));
+select ubah_sampel_manual(uji.sampel('1510'), 2026, uji.s('1510', 'ILI', uji.t('RAW', uji.box(2, 4), 11, uji.tabung('1510', 'RAW'),
+  jsonb_build_object('box_id', uji.box(1, 1, 1, 1), 'well', 8))));
+select uji.sama(uji.ringkas('1510'), 'RAW1=C22443-11', 'posisi dikoreksi');
+select uji.sama((select kode_lama from tabung where id = uji.tabung('1510', 'RAW')), 'A108', 'kode lama tetap ada');
+select uji.sama(uji.ringkas('1511'), 'RAW1=C21111-08', 'tabung di well asal utuh');
+select uji.sama(uji.lama_aktif(uji.box(1, 1, 1, 1), 8), false, 'well asal tidak dipulihkan');
+-- Kolom Dari dikosongkan: kaitan ke well asal dilepas
+select ubah_sampel_manual(uji.sampel('1510'), 2026, uji.s('1510', 'ILI', uji.t('RAW', uji.box(2, 4), 11, uji.tabung('1510', 'RAW'))));
+select uji.sama((select count(*)::int from well_lama where diganti_tabung_id = uji.tabung('1510', 'RAW')), 0, 'kaitan dilepas');
+-- Tabung lain tetap tidak boleh mengaku berasal dari well itu
+select uji.gagal($$ select input_sampel_manual(2026, uji.s('1512', 'ILI', uji.t('RAW', uji.box(2, 4), 12, null,
+  jsonb_build_object('box_id', uji.box(1, 1, 1, 1), 'well', 8)))) $$, 'WELL_LAMA_TIDAK_ADA:C21111-08');
+
+-- Rak sudah berganti penyakit: jenis tabung tetap bisa dikoreksi selama posisinya tidak berubah
+select input_sampel_manual(2026, uji.s('1520', 'FIL', uji.t('RAW', uji.box(5, 3), 1)));
+select uji.masuk('admin');
+select atur_rak(5, 3, 'HPV');
+select uji.masuk('petugas');
+select ubah_sampel_manual(uji.sampel('1520'), 2026, uji.s('1520', 'FIL', uji.t('ALIQUOT', uji.box(5, 3), 1, uji.tabung('1520', 'RAW'))));
+select uji.sama((select jenis::text from v_tabung where no_sampel = '1520'), 'ALIQUOT', 'jenis dikoreksi di posisi yang sama');
+select uji.gagal($$ select ubah_sampel_manual(uji.sampel('1520'), 2026, uji.s('1520', 'FIL',
+  uji.t('ALIQUOT', uji.box(5, 3), 2, uji.tabung('1520', 'ALIQUOT')))) $$, 'RAK_TIDAK_SESUAI:1520');
+select uji.gagal($$ select ubah_sampel_manual(uji.sampel('1520'), 2026, uji.s('1520', 'DIF',
+  uji.t('RAW', uji.box(5, 3), 1, uji.tabung('1520', 'ALIQUOT')))) $$, 'RAK_TIDAK_SESUAI:1520');
+select uji.masuk('admin');
+select atur_rak(5, 3, 'FIL');
+select uji.masuk('petugas');
+
 -- ===== AUDIT DAN HAK =====
 select uji.gagal($$ update koreksi_sampel set alasan = 'x' $$, 'permission denied');
 select uji.gagal($$ delete from koreksi_sampel $$, 'permission denied');
@@ -171,6 +216,6 @@ select uji.sama((select count(*)::int from jsonb_array_elements(daftar_batch_imp
   'input manual tidak masuk daftar import');
 select uji.masuk('admin');
 select atur_rak(5, 4, 'HPV');
-select uji.sama((select kode_lokasi || ' ' || catatan from v_audit where aksi = 'ATUR_RAK'),
+select uji.sama((select kode_lokasi || ' ' || catatan from v_audit where aksi = 'ATUR_RAK' and kode_lokasi = 'Shelf 5 Rak 4'),
   'Shelf 5 Rak 4 Kultur bakteri → HPV', 'audit rak');
 rollback;

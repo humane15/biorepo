@@ -43,3 +43,6 @@ next-env.d.ts
 
 # data pasien: JANGAN di-commit (berisi nama, NIK, alamat)
 docs/KODE BIOREPO.xlsx
+
+# cadangan database (berisi hasil pemeriksaan)
+cadangan-*.sql

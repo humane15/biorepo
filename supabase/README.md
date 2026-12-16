@@ -132,6 +132,8 @@ select count(*) from v_tabung where perlu_pindah;
 
 -- 11: true
 select to_regprocedure('input_sampel_manual(int, jsonb)') is not null;
+-- 0 baris. Nomor lama dengan huruf kecil atau spasi tidak ditemukan oleh pencarian; rapikan dulu bila ada
+select no_sampel, tahun from sampel where no_sampel <> upper(regexp_replace(no_sampel, '\s+', '', 'g'));
 ```
 
 ## Menguji migrasi

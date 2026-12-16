@@ -9,7 +9,7 @@ describe("bacaFilterAudit", () => {
         sampai: "2026-12-05",
         aksi: "PINJAM",
         pengguna: "11111111-1111-1111-1111-111111111111",
-        nomor: " 1116 ",
+        nomor: " 11 16a ",
         halaman: "3",
       }),
     ).toEqual({
@@ -17,7 +17,7 @@ describe("bacaFilterAudit", () => {
       sampai: "2026-12-05",
       aksi: "PINJAM",
       pengguna: "11111111-1111-1111-1111-111111111111",
-      nomor: "1116",
+      nomor: "1116A",
       halaman: 3,
     });
   });

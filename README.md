@@ -37,6 +37,7 @@ Peran Anda tertulis di bawah nama Anda di pojok kiri bawah.
 Untuk sampel yang tidak punya file Excel, termasuk sampel lama yang letaknya sudah Anda ketahui.
 
 1. Menu **Input Manual**. Pilih penyakit dan isi nomor sampel. Bulan terima, hasil, dan subtipe boleh kosong.
+   Huruf kecil dan spasi dirapikan otomatis: `hpv 12a` disimpan sebagai `HPV12A`, supaya cocok dengan barcode.
 2. Di bagian **Tabung**, pilih jenisnya: DNA/RNA, sampel asli (RAW), aliquot, atau slide. Satu nomor sampel boleh
    punya beberapa tabung, juga yang jenisnya sama. Klik **Tambah tabung** untuk menambah.
 3. **Posisi** sudah diisi dengan well kosong di rak penyakit itu. Kalau tabungnya ada di tempat lain, ketik kode

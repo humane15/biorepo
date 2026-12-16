@@ -126,6 +126,7 @@ export function KoreksiSampel({ id, saya }: { id: string; saya: Saya }) {
     } catch (e) {
       return pesanErrorInput(pesanDari(e)).teks;
     }
+    setHapus(false);
     router.replace("/input");
     return null;
   }

@@ -119,7 +119,7 @@ export function InputHariIni({ idSaya, versi, dicentang, saatCentang }: Props) {
         </p>
       ) : (
         baris.length > 0 && (
-          <div className="overflow-x-auto rounded-xl border border-garis">
+          <div className="relative overflow-x-auto rounded-xl border border-garis">
             <table className="w-full min-w-[620px] text-left text-sm">
               <thead className="text-teks-redup">
                 <tr className="border-b border-garis">

@@ -179,7 +179,7 @@ export function susunPayload(
     return tolak("Tahun harus antara 2000 dan 2100.");
   }
   if (!form.penyakit_kode) return tolak("Pilih penyakit.");
-  const { nomor } = normalisasiNomor(form.no_sampel.replace(/\s+/g, " "));
+  const { nomor } = normalisasiNomor(form.no_sampel);
   if (!nomor) return tolak("Nomor sampel wajib diisi.");
   if (form.tabung.length === 0) return tolak("Tambahkan minimal satu tabung.");
 

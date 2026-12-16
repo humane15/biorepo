@@ -99,7 +99,7 @@ export function PerluDipindah({ data, saran, saatBerubah, saatHalaman }: Props) 
             {!catatan.trim() && <span className="mt-1 block text-xs text-bahaya">Catatan wajib diisi.</span>}
           </label>
 
-          <div className="overflow-x-auto rounded-xl border border-garis">
+          <div className="relative overflow-x-auto rounded-xl border border-garis">
             <table className="w-full min-w-[760px] text-left text-sm">
               <thead className="text-teks-redup">
                 <tr className="border-b border-garis">
