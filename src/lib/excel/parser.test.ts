@@ -169,3 +169,28 @@ describe("helper", () => {
     expect(bacaTanda("ok").error).toBeDefined();
   });
 });
+
+describe("kolom ALIQUOT dan penyakit baru", () => {
+  const header = ["NOMOR SAMPEL", "JENIS PEMERIKSAAN", "DNA/RNA", "SLIDE", "RAW SAMPEL"];
+
+  it("kolom ALIQUOT bertanda v menjadi tabung aliquot", () => {
+    const h = parseSheet("HPV", [
+      [...header, "ALIQUOT"],
+      [1116, "PCR HPV", "v", null, null, "v"],
+      [1117, "PCR HPV", null, null, null, "v"],
+      [1118, "PCR HPV", "v", null, null, null],
+    ]);
+    expect(h.masalah).toEqual([]);
+    expect(h.sampel.map((s) => s.tabung)).toEqual([["DNA_RNA", "ALIQUOT"], ["ALIQUOT"], ["DNA_RNA"]]);
+  });
+
+  it("file tanpa kolom ALIQUOT tetap bisa diimpor", () => {
+    const h = parseSheet("HPV", [header, [1116, "PCR HPV", "v", null, null]]);
+    expect([h.bisaDiimpor, h.masalah, h.sampel[0].tabung]).toEqual([true, [], ["DNA_RNA"]]);
+  });
+
+  it("mengenali difteri dan filaria", () => {
+    const h = parseSheet("REKAP", [header, [1, "PCR DIFTERI", "v"], [2, "PCR Filaria", "v"]]);
+    expect(h.sampel.map((s) => s.penyakit_kode)).toEqual(["DIF", "FIL"]);
+  });
+});

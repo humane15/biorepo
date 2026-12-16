@@ -6,7 +6,7 @@
 import type { JenisTabung } from "@/types/database";
 import { URUTAN_JENIS } from "@/lib/idTabung";
 
-export type KodePenyakit = "ILI" | "HPV" | "MAL" | "TB" | "PER";
+export type KodePenyakit = "ILI" | "HPV" | "MAL" | "TB" | "PER" | "DIF" | "FIL";
 
 /** Jenis pemeriksaan di file → kode penyakit di tabel penyakit. */
 const PEMETAAN_PEMERIKSAAN: Record<string, KodePenyakit> = {
@@ -15,6 +15,8 @@ const PEMETAAN_PEMERIKSAAN: Record<string, KodePenyakit> = {
   "PCR MALARIA": "MAL",
   "PCR TB": "TB",
   "PCR PERTUSIS": "PER",
+  "PCR DIFTERI": "DIF",
+  "PCR FILARIA": "FIL",
 };
 
 export type SampelExcel = {
@@ -27,7 +29,7 @@ export type SampelExcel = {
   bulan_terima: string | null;
   hasil: string | null;
   subtipe: string | null;
-  /** Tabung yang ada, urut DNA_RNA, RAW, SLIDE. */
+  /** Tabung yang ada, urut DNA_RNA, RAW, ALIQUOT, SLIDE. */
   tabung: JenisTabung[];
 };
 
@@ -89,12 +91,15 @@ export function petakanPemeriksaan(v: unknown): KodePenyakit | null {
   return PEMETAAN_PEMERIKSAAN[normalHeader(v)] ?? null;
 }
 
-const KOLOM_TABUNG: { header: string; jenis: JenisTabung; label: string }[] = [
+/** `opsional`: file lama tidak punya kolom ini. */
+const KOLOM_TABUNG: { header: string; jenis: JenisTabung; label: string; opsional?: boolean }[] = [
   { header: "DNA/RNA", jenis: "DNA_RNA", label: "DNA/RNA" },
   { header: "RAW SAMPEL", jenis: "RAW", label: "RAW SAMPEL" },
   { header: "SLIDE", jenis: "SLIDE", label: "SLIDE" },
+  { header: "ALIQUOT", jenis: "ALIQUOT", label: "ALIQUOT", opsional: true },
 ];
 
+const DAFTAR = new Intl.ListFormat("id");
 const BATAS_CARI_HEADER = 30;
 
 /**
@@ -132,7 +137,7 @@ export function parseSheet(nama: string, rows: unknown[][], barisAwal = 1): Hasi
     pemeriksaan: cari("JENIS PEMERIKSAAN"),
     hasil: cari("HASIL"),
     subtipe: -1,
-    tabung: KOLOM_TABUNG.map((k) => ({ ...k, i: cari(k.header) })),
+    tabung: KOLOM_TABUNG.map((k) => ({ ...k, i: cari(k.header) })).filter((k) => !k.opsional || k.i >= 0),
   };
   kolom.subtipe = kolom.hasil >= 0 ? cari("HASIL", kolom.hasil + 1) : -1;
 
@@ -205,7 +210,7 @@ export function parseSheet(nama: string, rows: unknown[][], barisAwal = 1): Hasi
       return;
     }
     if (tabung.length === 0) {
-      lapor("Tidak ada tabung (DNA/RNA, RAW SAMPEL, dan SLIDE kosong)", nomor);
+      lapor(`Tidak ada tabung (${DAFTAR.format(kolom.tabung.map((k) => k.label))} kosong)`, nomor);
       return;
     }
     tabung.sort((a, b) => URUTAN_JENIS.indexOf(a) - URUTAN_JENIS.indexOf(b));

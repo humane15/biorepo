@@ -200,7 +200,7 @@ export function LaporanEkspor({ penyakit, tahunTersedia, tahunAwal }: Props) {
                   {baris.slice(1, 11).map((r, i) => (
                     <tr key={i} className="border-b border-garis last:border-0">
                       {r.map((c, j) => (
-                        <td key={j} className={`whitespace-nowrap px-3 py-1.5 ${j >= 9 && j % 2 === 1 ? "font-mono" : ""} text-teks`}>
+                        <td key={j} className={`whitespace-nowrap px-3 py-1.5 ${String(baris[0][j]).startsWith("KODE LOKASI") ? "font-mono" : ""} text-teks`}>
                           {c ?? ""}
                         </td>
                       ))}

@@ -1,6 +1,7 @@
 /**
  * Laporan Excel dengan format file kiriman instalasi:
  * satu sheet per penyakit, kolom sama, ditambah kode lokasi dan status per jenis tabung.
+ * Kolom baru selalu ditambah di akhir, supaya rumus di file lama tidak bergeser.
  */
 import { LABEL_STATUS } from "@/lib/aksi";
 import { bulanTriwulan, LABEL_TRIWULAN, nomorBulan, type Triwulan } from "@/lib/bulan";
@@ -25,8 +26,11 @@ export const SHEET_PENYAKIT: Record<string, string> = {
   MAL: "MALARIA",
   HPV: "HPV",
   TB: "TB",
+  DIF: "DIFTERI",
+  FIL: "FILARIA",
+  KUL: "KULTUR BAKTERI",
 };
-const URUTAN_SHEET = ["ILI", "PER", "MAL", "HPV", "TB"];
+const URUTAN_SHEET = ["ILI", "PER", "MAL", "HPV", "TB", "DIF", "FIL", "KUL"];
 
 export const HEADER_LAPORAN = [
   "NO",
@@ -44,9 +48,12 @@ export const HEADER_LAPORAN = [
   "STATUS RAW",
   "KODE LOKASI SLIDE",
   "STATUS SLIDE",
+  "KODE LOKASI ALIQUOT",
+  "STATUS ALIQUOT",
+  "JUMLAH ALIQUOT",
 ] as const;
 
-export const LEBAR_KOLOM = [5, 18, 15, 19, 9, 7, 12, 28, 22, 20, 15, 18, 15, 19, 15];
+export const LEBAR_KOLOM = [5, 18, 15, 19, 9, 7, 12, 28, 22, 20, 15, 18, 15, 19, 15, 24, 22, 15];
 
 /** Sampel di triwulan tertentu (null = semua). Bulan yang tidak dikenali hanya ikut bila "semua". */
 export function saringLaporan(sampel: SampelLaporan[], triwulan: Triwulan | null): SampelLaporan[] {
@@ -58,12 +65,14 @@ export function saringLaporan(sampel: SampelLaporan[], triwulan: Triwulan | null
   });
 }
 
+/** Beberapa tabung berjenis sama digabung dalam satu sel, dengan urutan lokasi dan status yang sama. */
 function sel(s: SampelLaporan, jenis: JenisTabung) {
-  const t = s.tabung.find((x) => x.jenis === jenis);
+  const daftar = s.tabung.filter((x) => x.jenis === jenis);
   return {
-    ada: t ? "v" : null,
-    lokasi: t?.kode_lokasi ?? null,
-    status: t ? LABEL_STATUS[t.status] : null,
+    jumlah: daftar.length || null,
+    ada: daftar.length > 1 ? daftar.length : daftar.length === 1 ? "v" : null,
+    lokasi: daftar.length > 1 ? daftar.map((t) => t.kode_lokasi ?? "-").join(", ") : (daftar[0]?.kode_lokasi ?? null),
+    status: daftar.map((t) => LABEL_STATUS[t.status]).join(", ") || null,
   };
 }
 
@@ -74,6 +83,7 @@ export function barisSheet(sampel: SampelLaporan[]): (string | number | null)[][
     const dna = sel(s, "DNA_RNA");
     const raw = sel(s, "RAW");
     const slide = sel(s, "SLIDE");
+    const aliquot = sel(s, "ALIQUOT");
     const nomor = /^\d+$/.test(s.no_sampel) ? Number(s.no_sampel) : s.no_sampel;
     baris.push([
       i + 1,
@@ -91,6 +101,9 @@ export function barisSheet(sampel: SampelLaporan[]): (string | number | null)[][
       raw.status,
       slide.lokasi,
       slide.status,
+      aliquot.lokasi,
+      aliquot.status,
+      aliquot.jumlah,
     ]);
   });
   return baris;

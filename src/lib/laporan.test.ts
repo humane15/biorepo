@@ -56,13 +56,34 @@ describe("saringLaporan", () => {
 });
 
 describe("barisSheet", () => {
-  it("header seperti file instalasi + 6 kolom lokasi/status", () => {
+  it("header seperti file instalasi + kolom lokasi/status", () => {
     const b = barisSheet([DATA[0]]);
     expect(b[0]).toEqual([...HEADER_LAPORAN]);
     expect(b[1]).toEqual([
       1, "April", 1116, "PCR IS", "v", null, "v", "Negatif", "Positif Victoria",
-      "C21132-68", "Tersimpan", "C21132-69", "Dipinjam", null, null,
+      "C21132-68", "Tersimpan", "C21132-69", "Dipinjam", null, null, null, null, null,
     ]);
+  });
+
+  it("kolom aliquot di paling akhir, supaya kolom lama tidak bergeser", () => {
+    expect(HEADER_LAPORAN.slice(9, 15)).toEqual([
+      "KODE LOKASI DNA/RNA", "STATUS DNA/RNA", "KODE LOKASI RAW", "STATUS RAW", "KODE LOKASI SLIDE", "STATUS SLIDE",
+    ]);
+    expect(HEADER_LAPORAN.slice(15)).toEqual(["KODE LOKASI ALIQUOT", "STATUS ALIQUOT", "JUMLAH ALIQUOT"]);
+  });
+
+  it("beberapa tabung berjenis sama digabung dalam satu sel dan dihitung", () => {
+    const b = barisSheet([
+      s("4001", "Mei", "HPV", [
+        { jenis: "RAW", kode_lokasi: "C23111-03", status: "TERSIMPAN" },
+        { jenis: "RAW", kode_lokasi: "C23111-04", status: "TERSIMPAN" },
+        { jenis: "ALIQUOT", kode_lokasi: "C23111-05", status: "TERSIMPAN" },
+        { jenis: "ALIQUOT", kode_lokasi: "C23111-06", status: "DIPINJAM" },
+      ]),
+    ]);
+    expect(b[1][6]).toBe(2);
+    expect(b[1].slice(11, 13)).toEqual(["C23111-03, C23111-04", "Tersimpan, Tersimpan"]);
+    expect(b[1].slice(15)).toEqual(["C23111-05, C23111-06", "Tersimpan, Dipinjam", 2]);
   });
 
   it("dibaca kembali oleh parser import Tahap 2 tanpa error (format kompatibel)", () => {
@@ -81,6 +102,10 @@ describe("barisSheet", () => {
 describe("kelompokSheet dan namaFile", () => {
   it("urutan sheet seperti file instalasi", () => {
     expect(kelompokSheet(DATA).map((x) => x.nama)).toEqual(["ILI SARI", "HPV", "TB"]);
+  });
+  it("penyakit baru mendapat sheet sendiri setelah sheet lama", () => {
+    const data = ["KUL", "DIF", "TB", "FIL"].map((kode) => s(kode, "Mei", kode, []));
+    expect(kelompokSheet(data).map((x) => x.nama)).toEqual(["TB", "DIFTERI", "FILARIA", "KULTUR BAKTERI"]);
   });
   it("nama file sesuai filter", () => {
     expect(namaFile(2026, 2, null)).toBe("LAPORAN BIOREPOSITORI TW II 2026.xlsx");
