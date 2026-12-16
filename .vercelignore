@@ -1,0 +1,12 @@
+# Yang tidak boleh atau tidak perlu ikut terunggah saat deploy dengan `npx vercel`.
+# docs/ berisi data pasien dan hasil pemeriksaan (file Excel).
+/docs
+/supabase
+/scripts
+cadangan-*.sql
+.env*
+.git
+.next
+node_modules
+.superpowers
+.claude

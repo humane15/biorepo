@@ -26,7 +26,27 @@ Aplikasi hanya memakai *publishable key*; *secret key* Supabase tidak pernah dip
    Setelah ini, pengguna lain cukup diatur lewat menu **Pengguna** di aplikasi.
 6. **Project Settings, API Keys**: catat **Project URL** dan **Publishable key** (`sb_publishable_…`).
 
-## 2. Simpan kode di GitHub
+## Cara singkat: deploy dari laptop, tanpa GitHub
+
+Riwayat git memuat file Excel instalasi (nomor sampel dan hasil pemeriksaan), jadi cara ini lebih aman daripada GitHub.
+`.vercelignore` memastikan folder `docs/`, file `.env`, dan cadangan database tidak ikut terunggah.
+Setelah langkah 1 selesai, jalankan di folder proyek:
+
+```bash
+npx vercel login
+npx vercel link                                                          # buat proyek baru bernama sigap-bio
+npx vercel env add NEXT_PUBLIC_SUPABASE_URL production                   # tempel Project URL
+npx vercel env add NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY production       # tempel Publishable key
+npx vercel --prod
+```
+
+Lanjutkan ke langkah 4. Untuk memperbarui aplikasi nanti, cukup jalankan `npx vercel --prod` lagi.
+Langkah 2 dan 3 hanya untuk yang memakai GitHub.
+
+## 2. Simpan kode di GitHub (pilihan lain)
+
+Repositori **harus Private**, karena riwayat git memuat file Excel instalasi.
+
 
 ```bash
 git remote add origin https://github.com/<organisasi>/sigap-bio.git
